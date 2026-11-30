@@ -1384,7 +1384,7 @@
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v968</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v970</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -20239,7 +20239,7 @@ function renderOrders(keepFocus){
     /* v964 — HIS 28 Nov: "15 days late ki jagah delivery date ho jaye" — the date is how the shop tracks; late = the date in red */
     const _dLate=(st!=='delivered'&&dl!==null&&dl<0);
     if(_dLate){dcls='';dtxt='';}
-    else if(st!=='delivered'&&dl!==null&&dl<=4){dcls='soon';dtxt=dl+'d';}
+    else if(st!=='delivered'&&dl!==null&&dl<=4){dcls='soon';dtxt=dl===0?t('f_today'):dl+'d';}   /* v970: "0d" read as nothing — it is Today */
     const _mm=activeMembers(o).length>1;
     /* v841 — U12: a family order repeated each person's full name on every piece ("Arun Rathi · Kurta", "Arun Rathi ·
        Pyjama"…). One short tag per person now, the pieces as icons inside it; each icon still opens its own piece.
@@ -20629,9 +20629,9 @@ function renderCustomers(keepBar){
   const nmc={}; (DB.customers||[]).forEach(c=>{ const k=nameNorm(c.name); nmc[k]=(nmc[k]||0)+1; });
   el.innerHTML=pageSlice('cust',list).map(c=>{const cnt=cnts[c.id]||0,saved=Object.keys(c.m||{}).length;
     return (c.id===_cfz?`<div class="section-h" style="margin:14px 2px 6px">🔎 ${t('fz_similar')}</div>`:'')+`<div class="card" onclick="openCustomer('${c.id}')"><div style="display:flex;justify-content:space-between;align-items:center">
-      <div><b style="font-size:16px">${esc(c.name)}</b><div style="font-size:12px;color:var(--txt2)">📞 ${esc(c.phone||'—')}</div></div>
+      <div style="min-width:0"><b style="font-size:16px">${esc(c.name)}</b><div style="font-size:12px;color:var(--txt2)">📞 ${esc(c.phone||'—')}</div>
       ${nmc[nameNorm(c.name)]>1?`<div style="font-size:11px;color:var(--bad);margin-top:2px">\u26A0\uFE0F ${t('cu_same_name',{n:nmc[nameNorm(c.name)]})}</div>`:''}</div>
-      <div style="text-align:right;font-size:11px;color:var(--mut)">${cnt} ${t('orders_n')}${cnt!==1?'s':''}${bcnt[c.id]?`<br>🧾 ${t('cu_bills_n',{n:bcnt[c.id]})}`:''}${saved?`<br>📏 ${t('cu_meas_n',{n:saved})}`:''}</div></div></div>`;
+      <div style="text-align:right;font-size:12px;color:var(--mut);white-space:nowrap;flex:0 0 auto;margin-left:10px">${/* v970: name left, one quiet line + balance right — not three stacked lines under the name */''}${[cnt?'👔 '+cnt:'',bcnt[c.id]?'🧾 '+bcnt[c.id]:'',saved?'📏 '+saved:''].filter(Boolean).join(' · ')}<div style="margin-top:2px;font-size:14px">${custBalHTML(c)}</div></div></div></div>`;
   }).join('')+pageMoreBtn('cust',list.length);
 }
 /* the rare customer jobs, off the list and behind ⋯ */
@@ -20741,8 +20741,7 @@ function openCustomer(id){
     ${/* v883 — HIS 16 Oct: "Cash mein kiska measurement add kar sakta hoon?" A walk-in name (Cash, Walk-in, Counter)
          is not a person: no measurements, no orders section — only its bills. */''}
     ${custWalkIn(c)?'':`<div class="section-h" style="display:flex;justify-content:space-between;align-items:center">${t('meas_title')}
-      <span style="display:flex;gap:6px"><button class="btn sm ghost" style="padding:5px 10px" onclick="cuAddGarment('${id}')">+ ${t('cu_meas_add')}</button>
-      <button class="btn sm primary" style="padding:5px 12px" onclick="openNaapForm('${id}')">📏 ${t('nf_take')}</button></span></div>
+      ${/* v970: two buttons did one job ("+ Add measurements" and "Take measurements"); one stays */''}<span style="display:flex;gap:6px"><button class="btn sm primary" style="padding:5px 12px;min-height:44px" onclick="openNaapForm('${id}')">📏 ${t('nf_take')}</button></span></div>
     ${Object.keys(c.m||{}).length?`<button class="btn ghost block" style="margin:0 0 10px;min-height:46px" onclick="custMeasSend('${jq(id)}')">📤 ${t('cm_send')}</button>`:''}
     ${blocks||`<p class="hint">${t('cu_meas_none')}</p>`}`}
     ${(custWalkIn(c)||!tailorOn())&&!orders.length?'':`<div class="section-h">${t('cust_orders')} (${orders.length})</div>
@@ -21537,7 +21536,7 @@ function openOrderForm(editId){
     quietly pre-filled, so he could save an order having never once looked at the one date
     the whole production board runs on. Now it starts empty and Save refuses without it. */items:[],m:{},design:{},variant:{},notes:'',total:'',advance:'',photos:[],voiceNotes:[],itemPhotos:{},itemVoice:{},bodyType:[],shape:{},clothPlan:{},members:[],dispatch:null,source:'',sourceRef:'',sampleId:''};
   }
-  _noPhoneOK=false; _dupPhOK=false; _newPersonOK=false;
+  _noPhoneOK=false; _dupPhOK=false; _newPersonOK=false; _ordFocus='';
   form._did = form._did || ('d'+uid());
   if(_catSeed){                                  // came in from the catalogue
     const seed=_catSeed; _catSeed=null;
@@ -22365,6 +22364,7 @@ function obKeyFree(mid,gid){
   form.items.push(k); prefillGarment(k); return k;
 }
 function obBillHTML(f,mem){
+  if(_ordFocus)return '';   /* v970: adding a person / piece — the rate is set on the bill */
   const qk=(()=>{ try{ return qkItems(); }catch(e){ return []; } })();
   if(!qk.length && !(f.billLines||[]).length) return '';
   const mine=(f.billLines||[]).filter(b=>b.mid===mem.id);
@@ -22971,7 +22971,7 @@ function renderForm(){
   const memberBlocks=(_fm?[_fm]:mems)
     .map((m,i)=>memberBlockHTML(f,m,_fm?mems.indexOf(m):i,multi)).join('')
     /* v697: one orange button per screen — this one only closes the person, so it is quiet */
-    + (_fm?`<button class="btn ghost block" style="margin:12px 0 4px" onclick="memDone()">
+    + ((_fm&&!_ordFocus)?`<button class="btn ghost block" style="margin:12px 0 4px" onclick="memDone()">
         \u{1F465} ${t('mem_done')}</button>`:'');
   const itemsSection=`
     <datalist id="relList">${(DB.relLib||[]).map(r=>`<option value="${esc(r)}">`).join('')}</datalist>
@@ -22994,7 +22994,7 @@ function renderForm(){
          the measuring is done. An order that ALREADY has several people keeps the button
          here, because then it is not a new decision — it is the shape of the order he is
          already editing. */''}
-    ${(multi||(f.editId&&modOn('family')&&!_ordNextLoop))?`<button class="btn ghost block od-addm" style="margin-top:10px;min-height:48px" onclick="addMember()">👥 ${t('add_member')}</button>`:''}`;   /* v925: an edit of a one-person order too */
+    ${(!_ordFocus&&(multi||(f.editId&&modOn('family')&&!_ordNextLoop)))?`<button class="btn ghost block od-addm" style="margin-top:10px;min-height:48px" onclick="addMember()">👥 ${t('add_member')}</button>`:''}`;   /* v925: an edit of a one-person order too */
 
   /* v187 — HIS #9: "order number save karte samay customer name and delivery date chahiye,
      pehle kuch nahi, sirf order date (auto) and measuring steps."
@@ -23019,7 +23019,7 @@ function renderForm(){
     ? `<div class="cust-result" style="margin-bottom:10px"><div style="flex:1;min-width:0"><b>${esc(f.customerName)}</b>
          <div class="hint">${esc(f.phone||'')}${rcHas?' · ✅ '+t('rc_has_meas',{n:rcHas}):''}</div></div>
          <button class="btn sm ghost" onclick="clearCustomer()">${t('change')}</button></div>
-       ${savedMeasCard(f)}`
+       ${_ordFocus?'':savedMeasCard(f)}`
     : (!f.editId ? `<div class="field" style="margin-bottom:10px">
          <input id="f_cname" placeholder="🔍 ${t('ob_cust_opt')}" autocomplete="off"
            oninput="custSearch(this.value)" onfocus="custSearch(this.value)" value="${esc(f.customerName||'')}">
@@ -23041,7 +23041,7 @@ function renderForm(){
     <div id="draftHint" class="draft-hint" style="display:none"></div>
     ${rc}
     ${itemsSection}
-    ${(f.editId&&!f.naapOnly)?ordHoldsHTML(f)+czBoxHTML(f):''}
+    ${(f.editId&&!f.naapOnly&&!_ordFocus)?ordHoldsHTML(f)+czBoxHTML(f):''}
     ${/* v962 — HIS 26/27 Nov: "naya order bhi ek hi screen par". A new order was three screens: pick → measure → a last
          step for the delivery date and Save. The last step now sits at the foot of THIS page — delivery date, trial, advance —
          and Save is here, so: customer → pieces → (tap a piece to measure, it comes back here) → date → Save. The old last
@@ -23194,7 +23194,7 @@ function ordStripHTML(f){ try{ const o=(DB.orders||[]).find(x=>x.id===f.editId);
   const late=st!=='delivered'&&dl!==null&&dl<0, soon=st!=='delivered'&&dl!==null&&dl<=4;
   return `<div id="ordStrip" style="background:#05070c;border:2px solid var(--saffron);border-radius:14px;padding:10px 14px;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-weight:900;font-size:18px;color:#fff">
     <span style="color:var(--saffron)">#${esc(onoLabel(o))}</span>
-    <span>\u{1F69A} ${dd?esc(fmtDate(dd)):'\u2014'}${(late||soon)?` <span class="deliv soon" style="font-size:13px">${late?Math.abs(dl)+'d '+t('late'):dl+'d'}</span>`:''}</span>
+    <span>\u{1F69A} ${dd?esc(fmtDate(dd)):'\u2014'}${(late||soon)?` <span class="deliv soon" style="font-size:13px">${late?Math.abs(dl)+'d '+t('late'):(dl===0?t('f_today'):dl+'d')}</span>`:''}</span>
     <span style="color:${due>0.5?'var(--saffron2)':'var(--ok)'}">\u{1F4B0} ${due>0.5?t('due_lbl')+' '+money(due):t('due_none')}</span></div>`; }catch(e){ return ''; } }
 /* v941 — what the order holds, so nothing looks gone; tap to see it */
 function ordHoldsHTML(f){ try{
@@ -24116,7 +24116,10 @@ function prefillGarment(key){
   }}
 }
 /* keep a measurement to max 2 whole digits (+ optional .dd or fraction). No 3-digit values. */
-function sanitizeMeas(v){if(!v)return '';const m=String(v).match(/^(\d{0,2})([.][0-9]{0,2})?([½¼¾⅛])?/);return m?m[0]:'';}
+function sanitizeMeas(v){if(!v)return '';
+  /* v969: the iPad keyboard's dictation writes "32 3/4" or "323/4" into the box — the space/slash cut it to "32" */
+  v=String(v).replace(/^\s*(\d{1,2})\s*([13])\s*\/\s*([24])\s*$/,(x,a,b,c)=>a+({'1/2':'½','1/4':'¼','3/4':'¾'}[b+'/'+c]||''));
+  const m=String(v).match(/^(\d{0,2})([.][0-9]{0,2})?([½¼¾⅛])?/);return m?m[0]:'';}
 /* parse "18½" / "18.5" -> 18.5 ; format 17.5 -> "17½" (keeps tailor-friendly fractions) */
 function parseMeas(v){if(v==null)return null;v=String(v).trim();if(!v)return null;
   const map={'½':.5,'¼':.25,'¾':.75,'⅛':.125};let frac=0;
@@ -24184,6 +24187,7 @@ function msIsOdd(k,raw){
 function measQuarter(v){ return Math.round(v*4)/4; }
 document.addEventListener('change',function(e){ const inp=e.target; if(!inp||!inp.classList||!inp.classList.contains('mInput'))return;
   const raw=String(inp.value||'').trim();
+  if(raw && !/^\d+(\.\d+)?$/.test(raw) && !/^\d{1,2}[½¼¾⅛]$/.test(raw)){ try{ const pp=vmParse(raw); if(pp&&pp.val!=null&&!pp.err&&!pp.cmd&&!pp.rel){ inp.value=String(r2(measQuarter(pp.val))); try{ inp.dispatchEvent(new Event('input',{bubbles:true})); }catch(x){} } }catch(x){} }
   if(/^\d+(\.\d+)?$/.test(raw)){ const v=parseFloat(raw), q=measQuarter(v); if(Math.abs(q-v)>1e-9){ inp.value=String(r2(q)); try{ inp.dispatchEvent(new Event('input',{bubbles:true})); }catch(x){} } }
   try{ const k=inp.dataset.k; if(k&&msIsOdd(k,inp.value))toast('⚠️ '+(function(){ try{ return vmFieldName(G(inp.dataset.g),k); }catch(e){ return k; } })()+' '+inp.value+' — '+t('ms_check_typed'),'bad'); }catch(x){}
 },true);
@@ -24304,6 +24308,10 @@ function measStep(e,dir){ e.preventDefault();
 }
 
 let _noPhoneOK=false, _dupPhOK=false, _newPersonOK=false;
+/* v970 — HIS 28/29 Nov: adding a person or a piece from the order page opened the WHOLE edit form (saved measurements,
+   bill items, back-to-all-people, add-another-person, photos, customization). In this focused mode the form shows only
+   that person: name, relation, number, his pieces, and Save / Measure. Nothing is removed from the order. */
+let _ordFocus='';
 let _pastDelivOK=false;
 let _ordLastSave=0;
 /* ══════════════════ v409 — EVERY PERSON IN A FAMILY ORDER GETS HIS NUMBER ═══════════
@@ -24449,7 +24457,7 @@ function ordAfterSave(o){
   modal('✅ '+t('ord_saved_t',{n:o.orderNo||''}), `<p style="color:var(--txt2);font-size:14px;line-height:1.6">${bill?t('ord_after_qb'):t('ord_after_q')}</p>`, btns);
 }
 function ordNextPerson(id){
-  sheetReset(); openOrderForm(id); _ordNextLoop=id; addMember();
+  sheetReset(); openOrderForm(id); _ordNextLoop=id; _ordFocus='person'; addMember();
 }
 /* v927 — HIS 8 Nov: "free order ya aisa kuch chahiye hi kafi baar jarurat pad jati hai. bas data save ho jaye phone number
    mandatory nahi ho." A chip is a switch: second tap turns it off. Money is not touched. */
@@ -24499,12 +24507,14 @@ function saveOrder(){
   // a missing mobile is worth one question, never a wall: without it this customer
   // cannot be found again reliably and no WhatsApp update can reach him
   /* v828 — HIS 3 Oct: changed only the order DATE of an old order and was stopped with "No mobile number". The question belongs to taking a NEW order; editing a saved one never asks. */
-  /* v968 — HIS 29 Nov: "customer ka naam number nahi hai to wo order number nahi mile". A new order needs the name AND a
-     10-digit mobile before it is saved and gets its number (a free / ghar-ka order still needs none). Editing never asks. */
-  if(!ph10(f.phone) && !f.editId && !f.free){
-    toast('📞 '+t('ph_need_new'),'bad');
-    const el=$('#f_cphone'); if(el){ el.style.borderColor='var(--bad)'; el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus();
-      el.addEventListener('input',()=>{el.style.borderColor='';},{once:true}); } else ordStage(3);
+  /* v969 — HIS 29 Nov (2nd): "nahi save hoga wo situation mat rakho — pooch le, phir save ka option aaye; kaam beech mein
+     atak jaayega". Back to one question with "Save anyway" (v968's wall removed). A person added to a family order is an
+     edit of that order, so the family is asked once, never per person. */
+  if(!ph10(f.phone) && !_noPhoneOK && !f.editId && !f.free){
+    confirmModal('📞 '+t('ph_missing_title'), t('ph_missing_msg'),
+      ()=>{ _noPhoneOK=true; saveOrder(); },
+      ()=>{ const el=$('#f_cphone'); if(el){el.focus(); el.scrollIntoView({block:'center'});} else ordStage(3); },
+      {no:t('ph_add_now'), yes:t('ph_save_anyway')});
     return;
   }
   if(!f.deliveryDate){toast(t('t_no_deliv'),'bad');
@@ -24865,6 +24875,13 @@ function vmParse(raw){
   /* v967 — HIS 29 Nov: "handsfree har language mein, fraction mein bhi". Bengali: ৩৭ → 37, সাড়ে/সোয়া/পৌনে/হাফ, the
      field names and the commands, beside English and Hindi. */
   const _rawIn=String(raw||'');
+  /* v969 — HIS 29 Nov: "32¾ bola to 324 aa gaya", "30 3/2 — two different numbers". The iPad writes fractions its own way:
+     a glyph stuck to the number (32¾ — the ¾ was dropped, 32 written), or glued digits "323/4" / "331/2" (refused).
+     They are put into one plain shape first: 32 3/4. "3 by 4" too. */
+  raw=String(raw||'').replace(/[\u0966-\u096F]/g,d=>String(d.charCodeAt(0)-0x966))
+    .replace(/¾/g,' 3/4 ').replace(/½/g,' 1/2 ').replace(/¼/g,' 1/4 ')
+    .replace(/(\d{2})([13])\s*\/\s*([24])(?!\d)/g,'$1 $2/$3')
+    .replace(/(^|\s)([13])\s*(by|बाय|बटा|bata|बट्टा)\s*([24])(?=\s|$)/gi,'$1$2/$4');
   raw=String(raw||'').replace(/[\u09E6-\u09EF]/g,d=>String(d.charCodeAt(0)-0x9E6))
     .replace(/(সাড়ে|সাড়ে|সারে)/g,' saadhe ').replace(/(সোয়া|সওয়া|সোওয়া)/g,' sawa ').replace(/(পৌনে|পোনে)/g,' paune ')
     .replace(/(তিন\s*চতুর্থাংশ|থ্রি\s*কোয়ার্টার|থ্রি\s*ফোর্থ)/g,' three quarter ').replace(/(হাফ|অর্ধেক|আধা)/g,' half ').replace(/(কোয়ার্টার|সিকি)/g,' quarter ')
@@ -24895,6 +24912,9 @@ function vmParse(raw){
      पीछे, वापस, नहीं, कम — never matched. "आगे" was refused as "no number" and the walk stood still. */
   if(said(/(?:^|\s)(band|बंद|stop|रोको|bnd|বন্ধ|থামো|থামাও)(?=\s|$)/))return {cmd:'stop'};
   /* v967 Bengali: পরের/এগিয়ে = next · পিছনে/আগের/ফেরত = back (Bengali আগে means "before" — the opposite of Hindi आगे) */
+  /* v969 — he said "Lower body" to jump down; it was "no number heard". Upper / lower body now jump to that part. */
+  if(/(?:^|\s)(lower\s*body|lower|लोअर\s*बॉडी|लोअर|लोवर\s*बॉडी|लोवर|नीचे|neeche|পায়জামা|নিচে)(?=\s|$)/.test(s))return {cmd:'lower'};
+  if(/(?:^|\s)(upper\s*body|upper|अपर\s*बॉडी|अपर|ऊपर|upar|উপরে)(?=\s|$)/.test(s))return {cmd:'upper'};
   if(/(?:^|\s)(পরের|পরেরটা|এগিয়ে|স্কিপ|নেক্সট)(?=\s|$)/.test(s))return {cmd:'skip'};
   if(/(?:^|\s)(পিছনে|পেছনে|আগের|আগেরটা|ফেরত|ব্যাক)(?=\s|$)/.test(s))return {cmd:'prev'};
   if(/(?:^|\s)(সেভ|শেষ|হয়ে গেছে)(?=\s|$)/.test(s))return {cmd:'save'};
@@ -25087,6 +25107,11 @@ function vmHandle(txt){
   const p=vmParse(txt);
   if(p.cmd==='stop'){ vmSpeak(t('vm_stopped')); vmStop(); return; }
   if(vmFracOrField(p))return;
+  /* v969 — FOUND BY TESTING: a command this path did not know ("lower body" on a single piece card) fell through to the
+     writer and put the word "undefined" into Hip. Upper/lower belong to the Body screen; on a piece card they are refused,
+     and nothing that is not a number can ever reach a box. */
+  if((p.cmd==='lower'||p.cmd==='upper')&&!(vmLfInputs().length&&(_ordFlow==='body'||_ordFlow==='len'))){ vmRefuse(t('vm_nofield')); return; }
+  if(!p.cmd&&!p.err&&(p.val==null||!isFinite(p.val))){ vmRefuse(t('vm_nonum')); return; }
   if(_ordFlow && _ordStage===2 && p.cmd!=='undo'){ vmHandleLf(p); return; }   /* v912: Lengths / Body screens */
   /* v215 — HIS 17 Aug: "kisi measurement ko skip karna tha, samajh nahi paya." It DID
      understand — and jumped the whole garment, because skip moved to the next PIECE. He
@@ -25232,8 +25257,13 @@ function vmLfEnd(){
 }
 function vmHandleLf(p){
   if(vmFracOrField(p))return;
-  const L=vmLfInputs(); const cur=L.find(e=>e.dataset.g===_vmKey&&e.dataset.k===_vmField);
+  const L=vmLfInputs();
+  if((p.cmd==='lower'||p.cmd==='upper')&&!L.length){ vmRefuse(t('vm_nofield')); return; } const cur=L.find(e=>e.dataset.g===_vmKey&&e.dataset.k===_vmField);
   if(p.cmd==='skip'){ const n=L[L.indexOf(cur)+1]; if(cur&&n)vmLfSet(n); else vmLfEnd(); return; }
+  if(p.cmd==='lower'||p.cmd==='upper'){ const want=p.cmd;
+    const inPart=e=>{ const g=G(e.dataset.g); return g&&((want==='lower')===(g.cat==='lower')); };
+    const n=L.find(e=>inPart(e)&&!e.value.trim())||L.find(inPart);
+    if(n){ vmLfSet(n); vmSpeak(t(want==='lower'?'lf_lower':'lf_upper')); } else vmRefuse(t('vm_nofield')); return; }
   if(p.cmd==='prev'){ const i=L.indexOf(cur); if(i>0)vmLfSet(L[i-1]); return; }
   if(p.cmd==='save'){ try{ captureForm(); }catch(e){} vmLfEnd(); return; }
   const _here=k=>L.find(e=>e.dataset.g===_vmKey&&e.dataset.k===k)||L.find(e=>e.dataset.k===k&&!e.value.trim())||L.find(e=>e.dataset.k===k);   /* v918 */
@@ -25930,7 +25960,7 @@ async function openDetail__inner(id,focusGid){
 
     ${/* v829 — HIS 3 Oct: "edit ka part easy hona chahiye". The two dates people change most were one fold down (delivery) or not editable at all (order date). Both are now on the face of the order: tap, pick, saved. */''}
     <div class="row" style="margin-bottom:10px;gap:8px">
-      <div class="field" style="margin:0;flex:1"><label>🚚 ${t('delivery')}${dl!==null&&st!=='delivered'&&dl>=0&&dl<=4?` <span class="deliv soon" style="margin-left:4px">${dl+'d'}</span>`:''}</label>
+      <div class="field" style="margin:0;flex:1"><label>🚚 ${t('delivery')}${dl!==null&&st!=='delivered'&&dl>=0&&dl<=4?` <span class="deliv soon" style="margin-left:4px">${dl===0?t('f_today'):(dl===0?t('f_today'):dl+'d')}</span>`:''}</label>
         <input type="date" value="${esc(o.deliveryDate||'')}" onchange="odDateSet('${o.id}',this.value)" style="margin:0;${dl!==null&&dl<0&&st!=='delivered'?'color:var(--bad);border-color:var(--bad);font-weight:800':''}"></div>
       <div class="field" style="margin:0;flex:1"><label>📅 ${t('order_date')}</label>
         <input type="date" value="${esc(o.orderDate||'')}" max="${todayISO()}" onchange="odOrderDateSet('${o.id}',this.value)" style="margin:0"></div></div>
@@ -26584,7 +26614,7 @@ function renderAlterations(){
     const dl=daysLeft(a.deliveryDate),baaki=orderBaaki(a),st=a.status||'received';
     let dcls='',dtxt=a.deliveryDate?fmtDate(a.deliveryDate):'—';
     if(st!=='delivered'&&dl!==null&&dl<0){dcls='soon';dtxt='\u{1F69A} '+fmtDate(a.deliveryDate);}   /* v964: the date, in red */
-    else if(st!=='delivered'&&dl!==null&&dl<=2){dcls='soon';dtxt=dl+'d';}
+    else if(st!=='delivered'&&dl!==null&&dl<=2){dcls='soon';dtxt=dl===0?t('f_today'):(dl===0?t('f_today'):dl+'d');}
     const kname=a.karigarId?karigarName(a.karigarId):'';
     const origO=a.origOrderId?DB.orders.find(x=>x.id===a.origOrderId):null;
     return `<div class="card ocard" onclick="openAltDetail('${a.id}')">
@@ -40655,7 +40685,7 @@ function odSetAll(oid,s,mid){
 function odAddPiece(oid,mid){ openOrderForm(oid);
   /* v953 — HIS 24 Nov: "Safa reh gaya to add karna easy nahi." From a person's page the piece is his: the form opens on
      that person's own pick screen, so what he taps lands under him. */
-  if(mid){ setTimeout(()=>{ try{ if((form.members||[]).some(m=>m.id===mid)){ captureForm(); _memFocus=String(mid); _ordStage=1; renderForm();
+  if(mid){ setTimeout(()=>{ try{ if((form.members||[]).some(m=>m.id===mid)){ captureForm(); _memFocus=String(mid); _ordStage=1; _ordFocus='piece'; renderForm();
       /* no focus on the name box (it opened the keyboard over the tiles) — just bring his tiles up */
       setTimeout(()=>{ try{ const n=document.querySelector('#sheet .mem-name'); const c=n&&(n.closest('.card')||n.parentElement); if(c)c.scrollIntoView({block:'start'}); }catch(e){} },150); } }catch(e){} },300); return; }
   setTimeout(()=>{ try{ if(_ordStage!==1)ordStage(1);
