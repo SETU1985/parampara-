@@ -1384,7 +1384,7 @@
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v970</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v971</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -2386,6 +2386,7 @@ const T={
   lmx_title:'Unattached photos & recordings', lmx_sub:'These are in the app but on no order. Tap to put each one on its order.', lmx_none:'Every photo and recording is on its order', lmx_other:'Other order', lmx_kept_p:'Photo kept on the order', lmx_kept_v:'Recording kept on the order', lmx_why:'was on no piece after Save', lmx_by_hand:'attached by hand', lmx_kept_n:'{n} photo/recording kept on #{o}', rm_ask:'Remove {p}?', rm_ask_sub:'Its own {what} will also be removed.', rm_meas:'measurements', rm_ph:'{n} photo', rm_vc:'{n} recording',
   ki_qty:'Pieces', kr_came:'back', kr_now:'Came back now',
   rc2_due:'Balance due', rc2_adv:'Advance', rc2_clear:'Account settled', rc2_mode:'Mode', lg_stmt_pdf:'Statement PDF', kp_title:'Karigar payments', kp_find:'Karigar name', kp_none:'No payments in this period', kp_total:'Total paid', kp_month:'This month', kp_last:'Last month', kp_fy:'This FY', kp_all:'All',
+  ono_was_taken:'was taken meanwhile — this order is',
   ms_check_stay:'check the measurement — say it again, or say next', ms_check_typed:'check the measurement', ph_need_new:'Add the 10-digit mobile number — the order is saved with it', cs_new_here:'New customer “{n}” — add mobile number',
   vm_field_again:'Field not clear — say the name again (chest, belly, hip…)',
   qk_manage:'Shortcuts', qk_manage_hint:'⭐ always in the row · 👁 show or hide · ✏️ name, rate, includes · 🗑 delete. Bills already made keep their own lines.', qk_in_row:'in the row', qk_pin:'Always show', qk_hide:'Show or hide', qk_new:'New shortcut',
@@ -4833,6 +4834,7 @@ dl_show_hidden:'Show hidden ({n})',
   lmx_title:'बिना जुड़ी फ़ोटो और रिकॉर्डिंग', lmx_sub:'ये ऐप में हैं पर किसी ऑर्डर पर नहीं। टैप करके सही ऑर्डर पर लगाएँ।', lmx_none:'हर फ़ोटो और रिकॉर्डिंग अपने ऑर्डर पर है', lmx_other:'दूसरा ऑर्डर', lmx_kept_p:'फ़ोटो ऑर्डर पर रखी', lmx_kept_v:'रिकॉर्डिंग ऑर्डर पर रखी', lmx_why:'Save के बाद किसी पीस पर नहीं थी', lmx_by_hand:'हाथ से लगाई', lmx_kept_n:'{n} फ़ोटो/रिकॉर्डिंग #{o} पर रखी', rm_ask:'{p} हटाएँ?', rm_ask_sub:'इसका {what} भी हट जाएगा।', rm_meas:'नाप', rm_ph:'{n} फ़ोटो', rm_vc:'{n} रिकॉर्डिंग',
   ki_qty:'पीस', kr_came:'आए', kr_now:'अभी आए',
   rc2_due:'बाकी', rc2_adv:'एडवांस', rc2_clear:'हिसाब बराबर', rc2_mode:'तरीका', lg_stmt_pdf:'स्टेटमेंट PDF', kp_title:'कारीगर पेमेंट', kp_find:'कारीगर का नाम', kp_none:'इस समय में कोई पेमेंट नहीं', kp_total:'कुल दिया', kp_month:'इस महीने', kp_last:'पिछले महीने', kp_fy:'इस साल (FY)', kp_all:'सब',
+  ono_was_taken:'इस बीच ले लिया गया — यह ऑर्डर है',
   ms_check_stay:'नाप चेक करें — फिर से बोलें, या आगे बोलें', ms_check_typed:'नाप चेक करें', ph_need_new:'10 अंक का मोबाइल नंबर डालें — उसके साथ ही ऑर्डर सेव होगा', cs_new_here:'नया ग्राहक “{n}” — मोबाइल नंबर डालें',
   vm_field_again:'फ़ील्ड समझ नहीं आया — नाम फिर बोलें (चेस्ट, बेली, हिप…)',
   qk_manage:'शॉर्टकट', qk_manage_hint:'⭐ हमेशा लाइन में · 👁 दिखाएँ या छुपाएँ · ✏️ नाम, रेट, इंक्लूड्स · 🗑 हटाएँ। बने हुए बिल वैसे ही रहेंगे।', qk_in_row:'लाइन में', qk_pin:'हमेशा दिखाएँ', qk_hide:'दिखाएँ या छुपाएँ', qk_new:'नया शॉर्टकट',
@@ -22215,6 +22217,9 @@ function measSummary(f,key){
    same box (#f_ono) the last step uses, so the two can never disagree. */
 function ordNoPillHTML(f){
   if(f&&f.naapOnly)return `<span class="gtag" style="border-style:dashed">📏 ${esc(f.customerName||'')}</span>`;   /* v913 */
+  /* v971: a parked new order whose handed-out number was used meanwhile shows the next free one, not a taken one */
+  try{ if(f&&!f.editId&&!f._onoManual&&f.orderNo&&(DB.orders||[]).some(o=>orderNosOf(o).map(x=>String(x).trim()).includes(String(f.orderNo).trim()))){
+    const old=String(f.orderNo).trim(), nx=nextOrderNo(); const m0=(f.members||[])[0]; if(m0&&String(m0.ono||'').trim()===old)m0.ono=nx; f.orderNo=nx; } }catch(e){}
   const n=f.orderNo||nextOrderNo();
   return `<span class="gtag" style="border-style:dashed;display:inline-flex;align-items:center;gap:2px;padding:2px 8px">#
     <input id="f_ono" value="${esc(n)}" inputmode="numeric" autocomplete="off" aria-label="${t('ono_set')}"
@@ -22238,7 +22243,7 @@ function ordNoCheck(el){
   if(v && ((DB.orders||[]).some(o=>o.id!==form.editId && orderNosOf(o).includes(v))
         || (form.members||[]).slice(1).some(m=>String(m.ono||'')===v))){
     toast(t('t_dup'),'bad'); el.value=form.orderNo||nextOrderNo(); el.focus(); return; }
-  form.orderNo=v; try{ save(); }catch(e){}
+  form.orderNo=v; form._onoManual=!!v; try{ save(); }catch(e){}   /* v971: he chose this number himself */
 }
 /* ══════════ v614 — THE CUSTOMER LEFT A GARMENT INSTEAD OF A NAAP ══════════
    HIS 10 Sept, describing what actually happened: "customer ne ek sila silaya kurta aur
@@ -24557,6 +24562,18 @@ function saveOrder(){
         if(v && (seenNo.has(v) || usedAll.has(v))){ const nx=nextMemberNo(new Set([...usedAll,...seenNo])); if(nx){ m.ono=nx; seenNo.add(nx); } }
         if(m.ono)seenNo.add(String(m.ono).trim()); });
     } }catch(e){}
+  /* v971 — HIS 2 Dec: "Faiman ka order (2919) backup mein nahi; ek order number do baar ban raha hai; 2918 ka order bhi
+     bana aur uska draft bhi — draft mein photos hain". The number shown on a NEW order is handed out when the form
+     opens and travels inside its draft. Faiman's order was opened (#2918 shown), parked as a draft with its photos;
+     Sailesh's order was opened meanwhile, also shown #2918, and saved first. Faiman's draft then kept #2918, and its
+     Save was refused ("This order number already exists") — so it never entered the book.
+     A number the app handed out (not one he typed) is not his decision: if it was taken while the form was open, the
+     order simply takes the next free number, and says so. A number he typed himself is still refused. */
+  if(!f.editId && !f._onoManual){ const own=String(f.orderNo||'').trim();
+    if(own && (DB.orders||[]).some(o=>orderNosOf(o).map(x=>String(x).trim()).includes(own))){
+      const nx=nextOrderNo(); const m0=(f.members||[])[0]; if(m0&&String(m0.ono||'').trim()===own)m0.ono=nx;
+      f.orderNo=nx; try{ const el=$('#f_ono'); if(el)el.value=nx; }catch(e){}
+      toast('🔢 #'+own+' '+t('ono_was_taken')+' → #'+nx,'ok'); } }
   { const _own=String(f.orderNo||'').trim();
     const _ppl=(f.members||[]).filter((m,i)=>i>0 || String(m.ono||'').trim()!==_own).map(m=>String(m.ono||'').trim()).filter(Boolean);
     const _clash=[_own].concat(_ppl).filter(Boolean)
