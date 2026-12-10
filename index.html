@@ -1395,7 +1395,7 @@
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1001</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1002</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -8893,7 +8893,8 @@ function recFromNote(tab){
     let sheet=null, trail=null;
     try{ if(typeof sheetIsOpen==='function' && sheetIsOpen() && _sheetCur){ sheet=_sheetCur; trail=(_sheetStack||[]).slice(); } }catch(e){}
     try{ if(!sheet && _handoff && (Date.now()-_handoffAt)<600){ sheet=_handoff; trail=(_handoffTrail||[]).slice(); } }catch(e){}
-    _recFrom={tab:_curTab||'home', sheet, trail};
+    let y=0; try{ y=sheet?(_bodyY||0):(window.scrollY||0); if(sheet)_scSave(sheet); }catch(e){}   /* v1002: how far the list behind was scrolled */
+    _recFrom={tab:_curTab||'home', sheet, trail, y};
   }catch(e){ _recFrom=null; }
 }
 /* v841 — U8: on a list tab the arrow went Home while the phone's back went to ☰ All screens when the tab was opened
@@ -8913,8 +8914,11 @@ function recBack(fallback){
   const o=_recFrom; _recFrom=null;
   if(!o || !o.tab){ go(fallback); return; }
   go(o.tab);
+  /* v1002 — HIS 10 Dec: "back jaane par ऊपर aa jaata hai, order ke paas nahi." go() always scrolls to the top;
+     the page is put back where it was when the record was opened (list drawn in the same tick, so a few retries). */
+  try{ const y=o.y||0; if(y>0){ const put=()=>{ if(Math.abs((window.scrollY||0)-y)>2)window.scrollTo(0,y); }; put(); setTimeout(put,0); setTimeout(put,90); setTimeout(put,260); } }catch(e){}
   if(o.sheet){
-    try{ _sheetStack=(o.trail||[]).slice(); _sheetCur=null; o.sheet(); }
+    try{ _sheetStack=(o.trail||[]).slice(); _sheetCur=null; o.sheet(); _scBack(o.sheet); }
     catch(e){ try{ sheetReset(); }catch(e2){} }
   }
 }
@@ -54043,6 +54047,7 @@ function closeSheet(){
      in the SAME tick — a row whose onclick is closeSheet();nextScreen(). A sheet he really
      shuts with ✕ and walks away from clears everything as before, because the microtask
      below has already run by the time his next tap arrives. */
+  _scSave(_sheetCur);
   _handoff=_sheetCur; _handoffAt=Date.now(); _handoffTrail=_sheetStack.slice();
   _handoffSync=true;
   /* v717: a screen he really shut (no other sheet painted in this same tick) forgets its search */
@@ -54247,17 +54252,23 @@ function sheetAt(fn,name,args){
     _sheetStack.push(_handoff);          // he came from there — keep the way back
   }
   _handoff=null; _handoffTrail=null; _handoffSync=false;
-  if(_sheetCur && !_same(_sheetCur,fn))_sheetStack.push(_sheetCur);
+  if(_sheetCur && !_same(_sheetCur,fn)){ _scSave(_sheetCur); _sheetStack.push(_sheetCur); }
   _sheetCur=fn;
   _sheetName=name||(fn&&(fn._n||fn.name))||'';
 }
 var _sheetBackFrom='';                 /* v749: the page being stepped back FROM, while the one behind paints */
+/* v1002 — HIS 10 Dec: "back jaane par screen ऊपर पहुँच जाती है, order wahin nahi rehta."
+   Mechanism: sheetBack() re-runs the screen behind, which paints from the top, and nobody
+   remembered how far it had been scrolled. The place is now written onto the screen's own
+   entry as it is left (sheetAt / hand-off) and put back after it repaints. */
+function _scSave(fn){ try{ const sh=document.getElementById('sheet'); if(fn && sh)fn._sc=sh.scrollTop; }catch(e){} }
+function _scBack(fn){ try{ const y=fn && fn._sc; if(!y)return; const put=()=>{ const sh=document.getElementById('sheet'); if(sh && sh.scrollTop<y-2)sh.scrollTop=y; }; put(); setTimeout(put,0); setTimeout(put,90); setTimeout(put,260); }catch(e){} }
 function sheetBack(){
   const prev=_sheetStack.pop();
   if(!prev)return false;
   _sheetBackFrom=_sheetName||'';
   _sheetCur=null;                       // prev re-registers itself when it paints
-  try{ prev(); _sheetBackFrom=''; return true; }catch(e){ _sheetBackFrom=''; _sheetCur=null; return false; }
+  try{ prev(); _sheetBackFrom=''; _scBack(prev); return true; }catch(e){ _sheetBackFrom=''; _sheetCur=null; return false; }
 }
 function sheetReset(){ _sheetStack=[]; _sheetCur=null; _sheetName=''; }
 /* ══════════ v721 — SAVE THREW AWAY THE WAY BACK ══════════
