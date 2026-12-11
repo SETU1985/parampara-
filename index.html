@@ -1395,7 +1395,7 @@
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1002</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1006</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -3317,7 +3317,7 @@ const T={
   se_send:'Send status via WhatsApp', se_full_profile:'Full profile & measurements',
   se_wa_intro:'Status of your order:',
   kb_tab_hisab:'Summary', kb_tab_out:'In progress', kb_tab_made:'Completed', kb_tab_pays:'Payments',
-  kb_pieces_made:'Pieces completed', kb_by_item:'By garment', kb_pcs:'pcs',
+  ki1_go:'Issue to {k}', ki1_more:'{n} more pieces of this order', ki_same_last:'Same as last time', kr_tick_all:'Tick all {n}', kr_more:'More', kp_more_g:'More garments', kp_extras_old:'Extras on a piece', kf_all:'All', kf_settled:'Settled', kf_search:'Search karigar', kf_none:'No karigar matches.', kb_pieces_made:'Pieces completed', kb_by_item:'By garment', kb_pcs:'pcs',
   kb_range_month:'This month', kb_range_lmonth:'Last month', kb_range_all:'All time', kb_range_custom:'Custom',
   kb_avg_rate:'Average per piece', kb_no_pieces:'No work completed in this period.',
   kb_report:'Karigar report', kb_report_sub:'Every karigar, garment-wise pieces and value.',
@@ -5785,7 +5785,7 @@ dl_show_hidden:'Show hidden ({n})',
   se_send:'WhatsApp पर स्टेटस भेजें', se_full_profile:'पूरी प्रोफ़ाइल और नाप',
   se_wa_intro:'आपके ऑर्डर का स्टेटस:',
   kb_tab_hisab:'सारांश', kb_tab_out:'चालू', kb_tab_made:'पूरा हुआ', kb_tab_pays:'भुगतान',
-  kb_pieces_made:'बनाए पीस', kb_by_item:'आइटम-वार', kb_pcs:'पीस',
+  ki1_go:'{k} को दें', ki1_more:'इस ऑर्डर के {n} पीस और', ki_same_last:'पिछली बार जैसा', kr_tick_all:'सब {n} टिक करें', kr_more:'और', kp_more_g:'और आइटम', kp_extras_old:'पीस पर एक्स्ट्रा', kf_all:'सभी', kf_settled:'हिसाब पूरा', kf_search:'कारीगर खोजें', kf_none:'कोई कारीगर नहीं मिला।', kb_pieces_made:'बनाए पीस', kb_by_item:'आइटम-वार', kb_pcs:'पीस',
   kb_range_month:'इस महीने', kb_range_lmonth:'पिछले महीने', kb_range_all:'पूरा', kb_range_custom:'चुनें',
   kb_avg_rate:'औसत प्रति पीस', kb_no_pieces:'इस अवधि में कुछ नहीं बनाया।',
   kb_report:'कारीगर रिपोर्ट', kb_report_sub:'हर मास्टर, आइटम-वार पीस और रकम।',
@@ -23040,7 +23040,7 @@ function quickLenHTML(f,mine,only){
     const smp=!!((f.custSample||{})[k]);
     return `<div class="ql-row ${open?'ql-on':''}" id="ql_${cssId(k)}" onclick="ordStage(2,'${jq(k)}')">
       <span class="ql-nm">${g.ico} ${esc(g.n)}${instTagHTML(f.items,k)}${newTagHTML(f,k)}</span>
-      <span class="ql-sum ${(smp||sum)?'':'ql-empty'}">${(sum&&!_pcDone(k))?'<b style="color:var(--bad)">L — </b>':''}${/* v835: a sample never hides a naap he typed */''}${sum?((smp?'📦 ':'')+esc(sum)):(smp?('📦 '+t('smp_from')):t('ql_no_meas'))}</span>
+      <span class="ql-sum ${(smp||sum)?'':'ql-empty'}">${(sum&&!_pcDone(k))?'<b style="color:var(--bad)">L — </b>':''}${/* v835: a sample never hides a naap he typed */''}${sum?((smp?'📦 ':'')+esc(sum)):(smp?('📦 '+t('smp_from')):t('ql_no_meas'))}${(()=>{ try{ const _c=clothPlanOf(f,k); return _c?'<br><span class="hint" style="font-weight:700">🧵 '+esc(clothPlanLabel(_c))+'</span>':''; }catch(e){ return ''; } })()}</span>
       <span class="ql-ic ${pc?'has':''}" onclick="event.stopPropagation();pickItemPhotoQuick('${jq(k)}')" title="${t('photo_label')}">📷${pc>1?'<i>'+pc+'</i>':''}</span>
       <span class="ql-ic ${nt?'has':''}" onclick="event.stopPropagation();itemNoteQuick('${jq(k)}')" title="${t('item_notes')}">📝</span>
       <span class="ql-ic ${clothPlanOf(f,k)?'has':''}" onclick="event.stopPropagation();clothPick('f','${jq(k)}')" title="${t('cp_title')}">🧵</span>
@@ -26890,7 +26890,7 @@ async function openDetail__inner(id,focusGid){
            row now lives inside the Production fold with the karigar and urgent controls; the
            fold's own line already says the stage. */''}
       ${/* v964 — HIS 28 Nov: "bikhri hui screen". Note, body shape and cloth sit in one fold; its line says what is in it, so nothing is hidden */''}
-      <button class="btn sm ${_odCare[gid]?'pick':'ghost'} block od-care" style="margin-top:10px;text-align:left;min-height:46px" onclick="odCareToggle('${jq(gid)}')">📝 ${t('pc_note')} · 🧍 ${t('od_shape')} · 🧵 ${t('cp_title')}${(()=>{ const nt=String((o.design&&o.design[gid])||'').trim(); const cp=clothPlanOf(o,gid), ct=karClothCut(o,gid); const bits=[nt?('“'+esc(nt.slice(0,40))+'”'):'', ct?('🧵 #'+esc(ct.serial||'')):(cp?('🧵 '+esc(clothPlanLabel(cp))):'')].filter(Boolean); return bits.length?`<div class="hint" style="margin-top:3px;white-space:normal">${bits.join(' · ')}</div>`:''; })()} <span style="float:right">${_odCare[gid]?'▴':'▾'}</span></button>
+      <button class="btn sm ${_odCare[gid]?'pick':'ghost'} block od-care" style="margin-top:10px;text-align:left;min-height:46px" onclick="odCareToggle('${jq(gid)}')">📝 ${t('pc_note')} · 🧍 ${t('od_shape')}${(()=>{ const nt=String((o.design&&o.design[gid])||'').trim(); const bits=[nt?('“'+esc(nt.slice(0,40))+'”'):''].filter(Boolean); return bits.length?`<div class="hint" style="margin-top:3px;white-space:normal">${bits.join(' · ')}</div>`:''; })()} <span style="float:right">${_odCare[gid]?'▴':'▾'}</span></button>
       ${_odCare[gid]?dn+pieceCareHTML(o,gid,'fold'):''}
       ${pieceCareHTML(o,gid,'kar')}
       <button class="btn sm ghost block" style="margin-top:10px;text-align:left" onclick="odProdToggle('${jq(gid)}')">⚙️ ${t('od_production')} · ${sLabel(ist)}${_prodMark?` · ${_prodMark}`:''} ${_odProd[gid]?'▴':'▾'}</button>
@@ -41925,7 +41925,7 @@ function odAddPiece(oid,mid){ openOrderForm(oid);
     const h=[...document.querySelectorAll('#sheet .section-h')].find(e=>/items|cutting|कपड़े/i.test(e.innerText));
     const tg=(h&&h.nextElementSibling)||h; if(tg)tg.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },350); }
 async function openDetailWho(id,mid){ await openDetail(id); if(mid)odWhoOpen(mid); }
-function odWhoOpen(mid){ _odWho=mid||null; _odItem=null; if(_curDetailId)openDetail(_curDetailId); try{ window.scrollTo(0,0); }catch(e){} }
+function odWhoOpen(mid){ _odSaveSc(); _odWho=mid||null; _odItem=null; const k=_odKey(); if(_curDetailId)openDetail(_curDetailId); try{ window.scrollTo(0,0); }catch(e){} if(!mid)_odBackSc(k); }
 function odMemberName(oid,mid){
   const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return; const m=(o.members||[]).find(x=>x.id===mid); if(!m)return;
   modal('✏️ '+t('pp_name'), `<div class="field"><input id="odMemNm" value="${esc(m.name||'')}" placeholder="${t('pp_name')}"></div>`,
@@ -41944,7 +41944,14 @@ function odMemberNo(oid,mid){
     [{label:t('cancel'),cls:'ghost',fn:closeSheet},
      {label:t('save'),cls:'primary',fn:()=>{ if(!odMemberNoCommit(oid,mid,($('#odMNo')||{}).value)) return; closeSheet(); refreshDetail(oid); }}]);
   setTimeout(()=>{ try{ const e=$('#odMNo'); e.focus(); e.select(); }catch(e){} },120); }
-function odItemToggle(gid){ _odItem=(_odItem===gid)?null:gid; if(_curDetailId)openDetail(_curDetailId); }
+/* v1003 — HIS 10 Dec, #2912–2917: one family page, Piyush's Bandi opened, cut, ← → the page was back at Rohan, the top.
+   Mechanism: opening or closing a piece/person redraws the same tab and go() scrolls it to 0, and nothing remembered where the
+   page was. Each view of the order (list, one person, one piece) now remembers its own scroll and gets it back on return. */
+var _odSc={};
+function _odKey(){ return (_curDetailId||'')+'|'+(_odWho||'')+'|'+(_odItem||''); }
+function _odSaveSc(){ try{ _odSc[_odKey()]=window.scrollY||0; }catch(e){} }
+function _odBackSc(key){ try{ const y=_odSc[key]; if(!y)return; const put=()=>{ if(Math.abs((window.scrollY||0)-y)>2)window.scrollTo(0,y); }; [0,60,200,450].forEach(ms=>setTimeout(put,ms)); }catch(e){} }
+function odItemToggle(gid){ _odSaveSc(); _odItem=(_odItem===gid)?null:gid; const k=_odKey(); if(_curDetailId){ openDetail(_curDetailId); _odBackSc(k); } }
 /* Editing the order number from where he actually sees it — the detail header —
    instead of making him open the full Edit form just to fix a typo'd number. */
 /* v964 — HIS 28 Nov: "order number par click kiya to wo apne aap editable ho jaana chahiye". Tap the number (or a
@@ -42121,9 +42128,10 @@ function odRemovePiece(oid,gid){
   });
 }
 function refreshDetail(oid){
-  const sh=$('#sheet'); const y=sh?sh.scrollTop:0;
+  const sh=$('#sheet'); const y=sh?sh.scrollTop:0; const wy=window.scrollY||0; const k=_odKey();
   openDetail(oid);
   setTimeout(()=>{ const s2=$('#sheet'); if(s2)s2.scrollTop=y; },40);
+  try{ if(wy>0 && oid===_curDetailId){ [0,60,200,450].forEach(ms=>setTimeout(()=>{ if(_odKey()===k && Math.abs((window.scrollY||0)-wy)>2)window.scrollTo(0,wy); },ms)); } }catch(e){}   /* v1003: the order page is a tab — its own scroll, not the sheet's */
 }
 /* ══════════════ v412 — JUMPING STRAIGHT TO READY OR DELIVERED ══════════════
    The audit showed a piece going from Stitching to Delivered in one tap, skipping Checking
@@ -42635,7 +42643,7 @@ function kiTakeBack(oid,gid){ const o=(DB.orders||[]).find(x=>x.id===oid); if(!o
   undoOffer(t('ki_taken_back',{k:karigarName(kid)}), ()=>{ const i=DB.orders.findIndex(x=>x.id===oid); if(i>=0)DB.orders[i]=JSON.parse(snap);
     if(thSnap){ const t2=JSON.parse(thSnap); const j=DB.thaans.findIndex(x=>x.id===t2.id); if(j>=0)DB.thaans[j]=t2; } if(DB.moves&&DB.moves.length>mv)DB.moves.length=mv;
     try{ karCacheClear(); }catch(e){} save(oid); refreshDetail(oid); }); }
-function kiGiveOne(oid,gid){ _ki.oid=oid; _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.th={}; _ki.mtr={}; _ki.kind={}; _ki.pick[oid+'|'+gid]=true; _ki.open=oid+'|'+gid; _ki.sure=false; karIssue('',oid); }
+function kiGiveOne(oid,gid){ _ki.oid=oid; _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.th={}; _ki.mtr={}; _ki.kind={}; _ki.pick[oid+'|'+gid]=true; _ki.open=oid+'|'+gid; _ki.one=oid+'|'+gid; _ki.kindOpen=false; _ki.sure=false; karIssue('',oid); }
 function setItemKarigar(oid,gid,kid){const o=DB.orders.find(x=>x.id===oid);if(!o)return;
   if(kid==='__new__'){ _karAfterAdd={oid,gid}; karigarEdit(); return; }
   o.assign=o.assign||{};
@@ -42699,7 +42707,8 @@ function karIssue(kid,oid){
   /* v790 K-5: arriving from an order used to keep whatever cloth mode the LAST screen left behind while the
      toggle was hidden, so a piece could silently go out as "shop cloth" (or lose its roll box). A new order
      always starts on customer cloth, and the toggle is now visible from an order too. */
-  if(oid!==undefined){ if(oid && oid!==_ki.oid)_ki.cloth='shop';   /* v938 HIS: 90% is shop cloth */
+  if(oid!==undefined){ if(!oid||String(_ki.one||'').split('|')[0]!==oid)_ki.one='';   /* v1006: one-piece screen only for the order it was opened from */
+    if(oid && oid!==_ki.oid)_ki.cloth='shop';   /* v938 HIS: 90% is shop cloth */
     /* v874: ticks left from ANOTHER order stayed counted in "Issue N" — a new order starts with nothing ticked */
     if((oid||'')!==(_ki.oid||'')){ _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.th={}; _ki.mtr={}; _ki.kind={}; }
     _ki.oid=oid||''; if(!kid)_ki.sure=false; }   /* v926: from an order nobody is pre-chosen */
@@ -42757,6 +42766,7 @@ function karIssue(kid,oid){
      (This reverses v926's "pieces first, karigar after" — his call.) So: 1 karigar → 2 pieces (roll + metres on a
      ticked piece) → 3 check: every piece, his rate (filled when it is fixed, blank allowed), how many → Issue. */
   if(!_ki.sure){ kiKarFirst(ks); return; }
+  if(_ki.one&&_ki.oid&&String(_ki.one).split('|')[0]===_ki.oid&&_ki.pick[_ki.one]&&Object.keys(_ki.pick).filter(k=>_ki.pick[k]).length===1){ if(kiOneScreen(rows))return; }   /* v1006 */
   $('#sheet').innerHTML=`<div class="grip"></div>
     <div class="kv" style="margin-bottom:4px"><h2 style="margin:0">📤 ${t('ki_title')}</h2>
       <button class="btn sm ghost" onclick="closeSheet()">✕</button></div>
@@ -42782,11 +42792,82 @@ function kiRollPicked(key,th){ if(!th)return '';
     <b style="flex:1;min-width:0;color:var(--ok)">✅ ${esc(th.serial||'')} · ${esc(((FI(th.fabId)||{}).name)||'')} · ${thaanBal(th)} m ${t('ki_left')}</b>
     <input type="number" inputmode="decimal" step="0.1" min="0" placeholder="${t('ki_mtr')}" value="${_ki.mtr[key]!=null?esc(_ki.mtr[key]):''}"
       oninput="kiMtr('${jq(key)}',this.value)" style="flex:0 0 110px;text-align:right;border:2px solid var(--saffron);font-size:17px"><b>m</b></div>`; }
+/* ══════════ v1006 — HIS 10 Dec: "karigar ko dete waqt photo, recording, measurement dikhe, fabric attach dikhe; kam se kam button;
+   issue ya cut, jo sahi lage — sabse easy form mein." A piece handed over from its own page used to go list → tick → open →
+   roll → check → issue. Now: pick the man, then ONE screen shows what the master needs (measure, shape, note, photos, voice,
+   cloth) and ONE big button issues. "More pieces" leaves it for the normal list. ══════════ */
+function kiOneScreen(rows){
+  const key=_ki.one, r=(rows||[]).find(x=>x.key===key); if(!r){ _ki.one=''; return false; }
+  const i=key.indexOf('|'), oid=key.slice(0,i), gid=key.slice(i+1);
+  const o=(DB.orders||[]).find(x=>x.id===oid), g=G(gid); if(!o||!g){ _ki.one=''; return false; }
+  const kind=_ki.kind[key]||'silai', alt=String(kind).indexOf('alter')===0;
+  const v=(o.m&&o.m[gid])||{};
+  const meas=vcols(g).map(c=>{ const x=String(v[c.k]||'').trim(); return x?`<div class="ki-m"><label>${esc(c.n)}</label><div style="font-weight:700;padding:2px 0">${esc(x)}</div></div>`:''; }).join('');
+  let shape=[]; try{ shape=shapeOf(o,memberOf(gid),sideOf(gid))||[]; }catch(e){}
+  const nt=String((o.design&&o.design[gid])||'').trim();
+  const nPh=((o.itemPhotos||{})[gid]||[]).length, nVc=((o.itemVoice||{})[gid]||[]).length;
+  const cut=karClothCut(o,gid), cp=clothPlanOf(o,gid), th=(DB.thaans||[]).find(x=>x.id===_ki.th[key]), cust=!!(cp&&cp.cust);
+  const clothHTML=cut?`<div class="pc-sec"><b style="color:var(--ok)">🧵 ✂️ #${esc(cut.serial||'—')} · ${esc(cut.mtr)} m</b></div>`
+    :cust?`<div class="pc-sec"><b>🧵 ${esc(clothPlanLabel(cp))}</b></div>`
+    :`<div class="pc-sec"><div style="font-weight:700">🧵 ${cp?esc(clothPlanLabel(cp)):t('cp_none')}</div>
+        <input list="kiThaanAll" placeholder="🔍 ${t('ki_roll')}" autocomplete="off"
+          value="${th?esc((th.serial||'')+' · '+(((FI(th.fabId)||{}).name)||'')):''}" oninput="kiThaanType('${jq(key)}',this.value)" style="width:100%;margin:6px 0 0">
+        <div id="kiTh_${cssId(key)}">${kiRollPicked(key,th)}</div></div>`;
+  const def=r.rate||'', curVar=(_ki.var||{})[key]||'';
+  const others=rows.filter(x=>x.key!==key&&x.oid===oid).length;
+  $('#sheet').innerHTML=`<div class="grip"></div>
+    <div class="kv" style="margin-bottom:6px"><h2 style="margin:0">📤 ${t('ki_title')}</h2><button class="btn sm ghost" onclick="closeSheet()">✕</button></div>
+    <div class="card kv" style="padding:10px 12px;margin-bottom:8px;border:2px solid var(--saffron)"><b>👷 ${esc(karigarName(_ki.kid))}</b>
+      <button class="btn sm ghost" onclick="_ki.sure=false;karIssue('',_ki.oid)">${t('ki_change')}</button></div>
+    <div class="card" style="padding:10px 12px;margin-bottom:8px"><b style="font-size:17px">#${esc(r.ono)} · ${g.ico||''} ${esc(r.label)}</b>
+      <div class="hint">${esc(r.who||'')}${r.dd?' · '+ddTag(r.dd):''}</div>
+      ${meas?`<div class="ki-mgrid" style="margin-top:8px">${meas}</div>`:`<div class="hint" style="margin-top:8px">${t('ki_no_meas')}</div>`}
+      ${shape.length?`<div class="hint" style="margin-top:6px">🧍 ${esc(shape.join(', '))}</div>`:''}
+      ${nt?`<div style="margin-top:6px">📝 ${esc(nt)}</div>`:''}
+      ${(nPh||nVc)?`<div id="kiOneMedia" data-k="${esc(key)}" style="margin-top:8px"></div>`:''}</div>
+    ${clothHTML}
+    <div class="card" data-kc="${esc(key)}" style="padding:10px 12px;margin:8px 0">
+      <div class="row" style="gap:8px;align-items:center"><span style="flex:0 0 auto">👷 ₹</span>
+        ${alt?`<span class="hint" style="flex:1">${t('ki_alt_rate')}</span>`:`<input id="kcRate" class="kc-rate" type="number" inputmode="numeric" placeholder="${t('ki_rate_later')}" value="${esc(_ki.rate[key]!=null?_ki.rate[key]:def)}" data-def="${esc(def)}" oninput="kiRateDiff(this)" style="flex:1;min-width:0;text-align:right">`}
+        <span class="hint">${t('ki_pcs')}</span>
+        <input id="kcQty" class="kc-qty" type="number" inputmode="numeric" min="1" max="99" value="${Math.max(1,+(_ki.qty||{})[key]||1)}" style="flex:0 0 64px;text-align:center"></div>
+      ${alt?'':kvChipsHTML(_ki.kid,gid,curVar,'kiOneVar')}
+      <div class="hint kc-diff" style="margin-top:4px;min-height:16px;text-align:right"></div>
+      <div class="hint" style="cursor:pointer;min-height:36px;display:flex;align-items:center" onclick="_ki.kindOpen=!_ki.kindOpen;kiRe()">${kindLabel(kind)} ✏️</div>
+      ${_ki.kindOpen?`<div class="row" style="gap:6px;flex-wrap:wrap">${[['silai','🧵 '+t('ki_k_silai')],['emb','✨ '+t('ki_k_emb')],['alter_half','✂️ '+t('ki_k_alt_h')],['alter_full','✂️ '+t('ki_k_alt_f')]].map(([x,l])=>
+        `<button class="chip ${kind===x?'on':''}" style="min-height:40px" onclick="_ki.kind['${jq(key)}']='${x}';_ki.kindOpen=false;kiRe()">${l}</button>`).join('')}</div>`:''}</div>
+    <label style="display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700;min-height:44px"><input type="checkbox" id="kcSlip" ${_ki.slip===false?'':'checked'} onchange="_ki.slip=this.checked" style="width:24px;height:24px"> 💬 ${t('ki_send_slip')}</label>
+    ${others?`<button class="btn sm ghost block" style="margin-top:6px" onclick="kiOneAll()">＋ ${t('ki1_more',{n:others})}</button>`:''}
+    <datalist id="kiThaanAll"></datalist>
+    <div class="save-dock"><button class="btn primary" style="flex:1" onclick="kiOneGo()">📤 ${t('ki1_go',{k:esc(karigarName(_ki.kid))})}</button></div>
+    <div class="fab-pad"></div>`;
+  showSheet(); kiThaanFill(); kiOneMediaFill(oid,gid);
+  return true; }
+async function kiOneMediaFill(oid,gid){
+  const box=document.getElementById('kiOneMedia'); if(!box)return; const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
+  const ph=((o.itemPhotos||{})[gid]||[]), vc=((o.itemVoice||{})[gid]||[]); let h='';
+  const pic=[]; for(const id of ph){ let u=''; try{ u=await mURL(id); }catch(e){} pic.push(u?`<img class="thumb" src="${u}" onclick="viewPhoto(this.src)">`:`<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#c0392b;border:1px dashed #c0392b">⚠️</div>`); }
+  const aud=[]; for(const v of vc){ let u=''; try{ u=await mURL(v.voiceId); }catch(e){} if(u)aud.push(`<audio controls preload="none" src="${u}" style="width:100%;height:38px;margin-top:6px"></audio>`); }
+  if(document.getElementById('kiOneMedia')!==box)return;
+  box.innerHTML=(pic.length?`<div class="media-row" style="display:flex;gap:8px;flex-wrap:wrap">${pic.join('')}</div>`:'')+aud.join(''); }
+function kiOneVar(btn){ const key=_ki.one; if(!key)return; _ki.var=_ki.var||{}; _ki.var[key]=btn.dataset.vn;
+  const card=btn.closest('[data-kc]'); if(card){ card.querySelectorAll('.kv-chips .chip').forEach(c=>c.classList.toggle('on',c===btn));
+    const ri=card.querySelector('.kc-rate'); if(ri){ ri.value=btn.dataset.vr||''; kiRateDiff(ri); } } }
+function kiOneAll(){ _ki.one=''; kiRe(); }
+function kiOneGo(){ const key=_ki.one; if(!key||!_ki.pick[key])return;
+  const ri=document.getElementById('kcRate'), qi=document.getElementById('kcQty'); _ki.var=_ki.var||{};
+  if(ri){ const v=String(ri.value||'').trim(); if(v!==String(ri.dataset.def||'')||_ki.var[key])_ki.rate[key]=v; else delete _ki.rate[key]; }
+  if(qi){ _ki.qty=_ki.qty||{}; _ki.qty[key]=Math.max(1,Math.min(99,+qi.value||1)); }
+  _kiSendAfter=!!(($('#kcSlip')||{}).checked); kiIssue(); }
 /* v976 — step 1: the karigar, from a list he can search; what each one has waiting, and what he holds */
 function kiKarFirst(ks){
+  /* v1005 — the men who make THIS garment come first (their profile lists it), the rest follow in the same order */
+  const _want=new Set(Object.keys(_ki.pick||{}).filter(x=>_ki.pick[x]).map(x=>{ const g=G(String(x).split('|')[1]||''); return g&&g.id; }).filter(Boolean));
+  const _mk=k=>_want.size>0&&(k.specialties||[]).some(id=>_want.has(id));
+  if(_want.size){ ks=ks.slice().sort((a,b)=>(_mk(b)?1:0)-(_mk(a)?1:0)); }
   const rows=q=>ks.filter(k=>!q||String(k.name||'').toLowerCase().indexOf(String(q).toLowerCase())>=0).map(k=>{ const sp=(k.specialties||[]).map(id=>(allItems().find(g=>g.id===id)||{}).n||'').filter(Boolean);
-    return `<button class="btn ghost block" style="text-align:left;justify-content:flex-start;min-height:56px;margin-bottom:6px" onclick="kiPickKarigar('${jq(k.id)}')">
-      <span style="min-width:0;flex:1">\u{1F477} <b>${esc(k.name||'')}</b>${sp.length?`<div class="hint" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sp.slice(0,5).join(', '))}</div>`:''}</span>
+    return `<button class="btn ghost block" style="text-align:left;justify-content:flex-start;min-height:56px;margin-bottom:6px${_mk(k)?';border:2px solid var(--saffron)':''}" onclick="kiPickKarigar('${jq(k.id)}')">
+      <span style="min-width:0;flex:1">${_mk(k)?'✅ ':'\u{1F477} '}<b>${esc(k.name||'')}</b>${sp.length?`<div class="hint" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(sp.slice(0,5).join(', '))}</div>`:''}</span>
       <span class="hint">${t('kb_with_n',{n:karOutCount(k.id)})}</span></button>`; }).join('')||'<p class="hint">—</p>';
   window.__kiKF=rows;
   $('#sheet').innerHTML=`<div class="grip"></div>
@@ -42827,6 +42908,14 @@ function kiThaanFill(){ const dl=document.getElementById('kiThaanAll'); if(!dl)r
   if(!Object.keys(_ki.pick||{}).some(k=>_ki.pick[k])){ dl.innerHTML=''; return; }
   dl.innerHTML=(DB.thaans||[]).filter(th=>thaanBal(th)>0).map(th=>`<option value="${esc((th.serial||'')+' · '+(((FI(th.fabId)||{}).name)||''))}">${thaanBal(th)}m</option>`).join(''); }
 const KI_PAGE=30;
+/* v1006 — "pichhli baar jaisa": the same garments, in the same numbers and the same kind of work, from what is waiting now
+   (soonest delivery first). It only ticks — the check step still shows everything before anything is issued. */
+function kiSamePick(kk,rows){ const li=kk&&kk.lastIssue; if(!li||!li.g)return []; const need=Object.assign({},li.g), out=[];
+  (rows||[]).slice().sort((a,b)=>String(a.dd||'9999').localeCompare(String(b.dd||'9999'))).forEach(r=>{ const g=G(r.gid), id=g&&g.id; if(id&&need[id]>0){ need[id]--; out.push({r,id}); } });
+  return out; }
+function kiSameCount(kk,rows){ return kiSamePick(kk,rows).length; }
+function kiSameLast(){ const kk=(DB.karigars||[]).find(x=>x.id===_ki.kid); if(!kk)return; const li=kk.lastIssue||{};
+  kiSamePick(kk,karIssuePool()).forEach(x=>{ _ki.pick[x.r.key]=true; _ki.kind[x.r.key]=(li.k&&li.k[x.id])||'silai'; }); kiRe(); }
 function kiListHTML(rows,shown,n){
   rows=rows||karIssuePool(); shown=shown||kiShown(rows); if(n==null)n=Object.keys(_ki.pick).filter(k=>_ki.pick[k]).length;
   const lim=Math.max(KI_PAGE,+_ki.lim||KI_PAGE);
@@ -42837,6 +42926,7 @@ function kiListHTML(rows,shown,n){
   return `<p class="hint" style="margin-bottom:6px">${t('ki_waiting',{n:shown.length})}
       ${(()=>{ if(_ki.oid||!kk||!(kk.specialties||[]).length)return '';
         return `<a style="margin-left:8px;color:var(--saffron2);cursor:pointer;text-decoration:underline" onclick="_ki.all=!_ki.all;karIssue(_ki.kid,_ki.oid)">${_ki.all?'Only his':'Show all'}</a>`; })()}</p>
+    ${(()=>{ if(n||_ki.oid||!kk||!kk.lastIssue)return ''; const c=kiSameCount(kk,rows); return c?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="kiSameLast()">↻ ${t('ki_same_last')} · ${c}</button>`:''; })()}
     ${n?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="kiUntick()">✕ ${t('ki_untick')} (${n})</button>`
       :(shown.length>1&&shown.length<=20?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="kiTickAll()">☑️ ${t('ki_tick_all',{n:shown.length})}</button>`:'')}
     ${vis.length?vis.map(r=>kiRowHTML(r,kk)).join('')
@@ -42987,7 +43077,9 @@ function krRows(){ let rows=karHoldingPool(_ki.kid);
    cloth that came back, how many came (for a quantity job). 30 at a time. */
 function krListHTML(rows){ const lim=Math.max(KI_PAGE,+_ki.rlim||KI_PAGE);
   const vis=rows.slice(0,lim); const ids=new Set(vis.map(r=>r.key)); karHoldingPool(_ki.kid).forEach(r=>{ if(_ki.pick[r.key]&&!ids.has(r.key)){ vis.unshift(r); ids.add(r.key); } });
+  const _nk=Object.keys(_ki.pick).filter(k=>_ki.pick[k]).length;
   return `<p class="hint" style="margin-bottom:6px">${t('kr_holding',{n:rows.length})}</p>
+    ${_nk?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="_ki.pick={};karReceive(_ki.kid)">✕ ${t('ki_untick')} (${_nk})</button>`:(rows.length>1&&rows.length<=20?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="krTickAll()">☑️ ${t('kr_tick_all',{n:rows.length})}</button>`:'')}
     ${vis.length?vis.map(krRowHTML).join(''):`<div class="empty" style="padding:26px 10px"><div class="big">${_ki.rq?'🔍':'🎉'}</div><p>${t(_ki.rq?'ki_no_match':'kr_none')}</p></div>`}
     ${rows.length>lim?`<button class="btn ghost block" style="min-height:48px;margin:6px 0" onclick="_ki.rlim=${lim+KI_PAGE};karReceive(_ki.kid)">⬇️ ${t('ki_more',{n:Math.min(KI_PAGE,rows.length-lim)})} · ${rows.length-lim}</button>`:''}`; }
 function krRowHTML(r){ const o=(DB.orders||[]).find(x=>x.id===r.oid); const on=!!_ki.pick[r.key];
@@ -43003,6 +43095,8 @@ function krRowHTML(r){ const o=(DB.orders||[]).find(x=>x.id===r.oid); const on=!
           oninput="kiRate('${jq(r.key)}',this.value)" style="flex:1;min-width:0;text-align:right"></div>
       ${q>1?(()=>{ const left=karLeftOf(o,r.gid); return `<div class="row" style="gap:8px;margin-top:8px;align-items:center"><span style="font-weight:700">📥 ${t('kr_now')}</span>
           <input type="number" min="1" max="${left}" inputmode="numeric" value="${esc((_ki.got||{})[r.key]!=null?_ki.got[r.key]:left)}" oninput="_ki.got=_ki.got||{};_ki.got['${jq(r.key)}']=this.value" style="max-width:110px"><span class="hint">/ ${left}</span></div>`; })():''}
+      ${(()=>{ const _op=!!(+(_ki.extra[r.key]!=null?_ki.extra[r.key]:r.extra)||String(_ki.note[r.key]!=null?_ki.note[r.key]:(r.exNote||'')).trim()||(_ki.back[r.key]!=null&&_ki.back[r.key]!==''));
+        return `<button type="button" class="btn sm ghost block" style="margin-top:8px;text-align:left;min-height:40px" onclick="const m=this.nextElementSibling;m.style.display=m.style.display==='none'?'block':'none'">✏️ ${t('kr_more')}</button><div class="kr-more" style="display:${_op?'block':'none'}">`; })()}
       ${(()=>{ const g0=G(r.gid); return (g0&&karVarList(_ki.kid,g0.id).length)?'':krAddChips(r); })()}
       <div class="row" style="gap:6px;margin-top:8px">
         <input type="number" min="0" inputmode="numeric" placeholder="➕ ${t('ki_extra')} ₹" value="${_ki.extra[r.key]!=null?esc(_ki.extra[r.key]):(r.extra||'')}"
@@ -43011,7 +43105,7 @@ function krRowHTML(r){ const o=(DB.orders||[]).find(x=>x.id===r.oid); const on=!
           oninput="kiExNote('${jq(r.key)}',this.value)" style="flex:2 1 150px;min-width:0"></div>
       <button class="btn ghost block" style="margin-top:8px;color:var(--bad)" onclick="krNotMade('${jq(r.key)}')">↩️ ${t('kr_notmade')}</button>
       ${cl&&cl.src==='shop'&&+cl.mtr>0?`<div class="row" style="gap:8px;margin-top:8px;align-items:center"><span style="font-weight:700">🧵 ${t('kr_back')}</span>
-          <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" value="${_ki.back[r.key]!=null?esc(_ki.back[r.key]):''}" oninput="_ki.back['${jq(r.key)}']=this.value" style="max-width:110px"><span class="hint">m / ${cl.mtr}</span></div>`:''}`:''}
+          <input type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" value="${_ki.back[r.key]!=null?esc(_ki.back[r.key]):''}" oninput="_ki.back['${jq(r.key)}']=this.value" style="max-width:110px"><span class="hint">m / ${cl.mtr}</span></div>`:''}</div>`:''}
   </div></div>`; }
 /* ══════════ v988 — HIS 5/6 Dec: "Aster ka rate alag, designer pe 150-200 badhata hai — kab pata chalta hai? Designer ka rate
    karigar maal deta hai tab, astar 99% pehle se, kabhi karigar ke kehne pe." So both are tapped when the piece comes BACK.
@@ -43030,6 +43124,7 @@ function krAddTog(key,a){ const r=(karHoldingPool(_ki.kid)||[]).find(x=>x.key===
   _ki.note[key]=nt; _ki.extra[key]=amt?String(r2(amt)):''; karReceive(); }
 function krPickKarigar(v){ _ki.kid=v; _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.extra={}; _ki.note={}; _ki.back={}; karReceive(v); }
 function kiTick2(k,on){ _ki.pick[k]=!!on; karReceive(); }
+function krTickAll(){ krRows().forEach(r=>{ _ki.pick[r.key]=true; }); karReceive(_ki.kid); }   /* v1006: ticks only — nothing is received until the bottom button */
 /* ══════════ v541 — WORK TAKEN BACK WITH NO PRICE ON IT ══════════
    HIS 7 Sept: "pant mein rate nahi hai koi dikkat nahi hai, lekin receive karte time mein
    bhi rate na rahe to ek baar poochhna chahiye."
@@ -43547,6 +43642,7 @@ function kiIssue(only){
       text:(g?g.n+' → ':'')+'👷 '+kn,voiceId:null});
     touchOrder(o.id); n++;
   });
+  try{ const _k2=(DB.karigars||[]).find(x=>x.id===kid); if(_k2&&n>0){ const gm={}, km={}; keys.forEach(key=>{ const g0=G(key.split('|')[1]); if(!g0)return; gm[g0.id]=(gm[g0.id]||0)+1; km[g0.id]=_ki.kind[key]||'silai'; }); _k2.lastIssue={d:todayISO(),g:gm,k:km}; } }catch(e){}   /* v1006: what he was last given, for 'same as last time' */
   if(only){ [_ki.pick,_ki.rate,_ki.th,_ki.mtr,_ki.kind,_ki.qty||{}].forEach(m=>{ try{ delete m[only]; }catch(e){} }); }   /* the other ticks stay */
   else { _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.th={}; _ki.mtr={}; _ki.tot=''; _ki.kind={}; _ki.qty={}; }
   save();
@@ -43577,8 +43673,10 @@ function kiIssue(only){
   if(_kiNoCut){ const nn=_kiNoCut; setTimeout(()=>{ try{ toast('✂️ '+t('ki_nocut_toast',{n:nn}),'bad'); }catch(e){} },1400); }
   if(_kiSendAfter){ _kiSendAfter=false; try{ kiPendSend(); }catch(e){} }
   if(_ki.oid){ const _o=_ki.oid; let _left=0; try{ _left=karIssuePool().filter(r=>String(r.key).split('|')[0]===_o).length; }catch(e){}
-    if(_left>0){ karIssue(_ki.kid,_o); return; }   /* v942: more pieces on this order — stay here, next one, same karigar */
-    _ki.oid='';
+    if(_left>0){ if(_ki.one){ const _nx=karIssuePool().filter(r=>String(r.key).split('|')[0]===_o)[0];   /* v1006: next piece of this order opens by itself, same karigar, nothing issued until he taps */
+        if(_nx){ _ki.pick={}; _ki.pick[_nx.key]=true; _ki.one=_nx.key; _ki.open=_nx.key; } else _ki.one=''; }
+      karIssue(_ki.kid,_o); return; }   /* v942: more pieces on this order — stay here, next one, same karigar */
+    _ki.one=''; _ki.oid='';
     closeSheet(); sheetReset(); openDetail(_o); return; }
   karIssue(_ki.kid,_ki.oid);
 }
@@ -43857,15 +43955,22 @@ function pieceCareHTML(o,gid,part){ const mid=memberOf(gid), side=sideOf(gid), k
   const clTxt=cut?('#'+esc(cut.serial||'—')+' · '+cut.mtr+' m ✂️'):(cp?esc(clothPlanLabel(cp)):`<span class="hint">${t('cp_none')}</span>`);
   const canCut=!cut&&!out&&!done&&!(cp&&cp.cust);
   const _fold=`<div class="pc-sec"><div class="pc-h"><span>\u{1F9CD} ${t(side==='lo'?'sh_lo':'sh_up')}</span></div>
-      ${shapeRowHTML(o,mid,side,(m2,s2,v2)=>"shapeToggleO('"+jq(o.id)+"','"+jq(m2)+"','"+s2+"','"+jq(v2)+"')")}</div>
-    <div class="pc-sec"><div class="pc-h"><span>\u{1F9F5} ${t('cp_title')}: <b>${clTxt}</b></span>
-      ${cut?'':`<button class="btn sm ghost" onclick="clothPick('${jq(o.id)}','${jq(gid)}')">${cp?t('ki_change'):'\u{1F9F5} '+t('od_pick_cloth')}</button>`}</div>
-      ${canCut?`<button class="btn sm ghost block" style="margin-top:6px;min-height:44px" onclick="clothCutGo('${jq(o.id)}','${jq(gid)}')">✂️ ${t('cp_cut')}</button>`:''}</div>`;
-  const _kar=`${done?'':(out?`<div class="hint" style="margin-top:10px">\u{1F477} ${esc(t('ki_with',{k:karigarName(kid),d:fmtDate((o.issued||{})[gid]||'')}))}</div>
+      ${shapeRowHTML(o,mid,side,(m2,s2,v2)=>"shapeToggleO('"+jq(o.id)+"','"+jq(m2)+"','"+s2+"','"+jq(v2)+"')")}</div>`;
+  /* v1003 — HIS 10 Dec: "kapda kahin dikh hi nahi raha… pick alag, cut alag… cut cloth saamne hona chahiye."
+     Cloth was inside the Notes · Shape · Cloth fold, and Pick and Cut were two taps apart. The cloth line now sits on the
+     piece itself, and ONE big button follows the stage: Pick cloth → Cut cloth → Issue work. */
+  const _cust=!!(cp&&cp.cust), _needCut=!cut&&!_cust;
+  const _clothLine=`<div class="pc-sec pc-cloth"><div class="pc-h"><span>\u{1F9F5} ${t('cp_title')}: <b>${clTxt}</b></span>
+      ${(cut||out||done)?'':`<button class="btn sm ghost" onclick="clothPick('${jq(o.id)}','${jq(gid)}')">${cp?t('ki_change'):'\u{1F9F5} '+t('od_pick_cloth')}</button>`}</div></div>`;
+  const _stageBtn=(canCut||(!cut&&!out&&!done&&!cp))?(cp
+      ?`<button class="btn primary block" style="margin-top:8px;min-height:50px" onclick="clothCutGo('${jq(o.id)}','${jq(gid)}')">✂️ ${t('cp_cut')}</button>`
+      :`<button class="btn primary block" style="margin-top:8px;min-height:50px" onclick="clothPick('${jq(o.id)}','${jq(gid)}')">\u{1F9F5} ${t('od_pick_cloth')}</button>`):'';
+  const _giveCls=_stageBtn?'ghost':'primary';
+  const _kar=`${done?_clothLine:(out?_clothLine+`<div class="hint" style="margin-top:10px">\u{1F477} ${esc(t('ki_with',{k:karigarName(kid),d:fmtDate((o.issued||{})[gid]||'')}))}</div>
       <div class="row" style="margin-top:6px;gap:6px"><button class="btn ghost" style="flex:2;min-height:46px" onclick="itemWA('${o.id}','${jq(gid)}')">\u{1F4AC} ${t('ki_send_again')}</button>
         <button class="btn ghost" style="flex:1;min-height:46px" onclick="itemPrint('${o.id}','${jq(gid)}')">\u{1F5A8}️</button></div>`
-     :`<div class="row" style="margin-top:10px;gap:6px"><button class="btn primary" style="flex:2;min-height:48px" onclick="kiGiveOne('${o.id}','${jq(gid)}')">\u{1F4E4} ${t('ki_give_this')}</button>
-        <button class="btn ghost" style="flex:1;min-height:48px" onclick="itemPrint('${o.id}','${jq(gid)}')">\u{1F5A8}️ ${t('ki_print_slip')}</button></div>`)}`;
+     :_clothLine+_stageBtn+`<div class="row" style="margin-top:8px;gap:6px"><button class="btn ${_giveCls}" style="flex:3;min-height:${_stageBtn?46:50}px" onclick="kiGiveOne('${o.id}','${jq(gid)}')">\u{1F4E4} ${t('ki_give_this')}</button>
+        <button class="btn ghost" style="flex:1;min-height:${_stageBtn?46:50}px" title="${t('ki_print_slip')}" onclick="itemPrint('${o.id}','${jq(gid)}')">\u{1F5A8}️</button></div>`)}`;
   return part==='fold'?_fold:part==='kar'?_kar:(_fold+_kar); }
 /* receive: the karigar from a searchable list, not a drop-down that opened on the first name */
 function krChooseKar(){ const ks=karigarsActive().slice().sort((a,b)=>karOutCount(b.id)-karOutCount(a.id)||String(a.name).localeCompare(String(b.name)));
@@ -44214,14 +44319,14 @@ function karJobsCalc(kid){
         leg:(o.jobs[gid]||[]).indexOf(leg),
         ono:memberOno(o,memberOf(gid))||o.orderNo||'',
         label:`#${memberOno(o,memberOf(gid))||o.orderNo||'—'} · ${(g&&g.n)||''}`,
-        who:pieceWho(o,gid),amt:+leg.amt||0});
+        who:pieceWho(o,gid),amt:+leg.amt||0,v:leg.v||''});
     });
     if(((o.assign&&o.assign[gid])||'')!==kid)return;
     const d=karRecvDate(o,gid); if(!d)return;                 // not handed back yet
     out.push({kind:'order',id:o.id,gid,date:d,out:(o.issued&&o.issued[gid])||'',leg:-1,
       ono:memberOno(o,memberOf(gid))||o.orderNo||'',
       label:`#${memberOno(o,memberOf(gid))||o.orderNo||'—'} · ${(g&&g.n)||''}`,
-      who:pieceWho(o,gid),amt:r2(karRateFor(o,gid)*karLeftOf(o,gid))});
+      who:pieceWho(o,gid),amt:r2(karRateFor(o,gid)*karLeftOf(o,gid)),v:((o.karVar&&o.karVar[gid])||'')});
   }));
   (DB.rmJobs||[]).forEach(j=>{ if(j.kid!==kid||!j.back)return;   /* v988: R/M work for shop stock */
     out.push({kind:'rm',id:j.id,gid:'',date:j.back,out:j.out||'',leg:-1,ono:'R/M',label:`🏭 R/M · ${j.item||''} × ${+j.got||+j.qty||0}`,who:'',amt:r2((+j.got||+j.qty||0)*(+j.rate||0))}); });
@@ -44415,8 +44520,9 @@ function karPieceStats(kid){
     const key=g?g.id:(j.kind==='alt'?'__alt':'__other');
     const nm =g?g.n :(j.kind==='alt'?t('alterations'):'—');
     const ico=g?(g.ico||'▪'):'🔧';
-    map[key]=map[key]||{id:key,n:0,amt:0,nm,ico};
+    map[key]=map[key]||{id:key,n:0,amt:0,nm,ico,vars:{}};
     map[key].n++; map[key].amt+=(+j.amt||0);
+    const vn=j.v||(g&&key.indexOf('__')!==0?t('kv_normal'):''); if(vn){ const vv=map[key].vars[vn]=map[key].vars[vn]||{n:0,amt:0}; vv.n++; vv.amt+=(+j.amt||0); }   /* v1005: type-wise breakup */
   });
   const rows=Object.values(map).sort((a,b)=>b.n-a.n||b.amt-a.amt);
   const totalN=rows.reduce((s,r)=>s+r.n,0), totalAmt=r2(rows.reduce((s,r)=>s+r.amt,0));
@@ -45435,55 +45541,76 @@ function karigarLedger(kid,tab){
 }
 
 /* ============ ALL MASTERS, ITEM-WISE — one report ============ */
-function karigarReport(){
-  sheetAt(karigarReport);
-  const ks=DB.karigars||[];
-  const per=ks.map(k=>({k,st:karPieceStats(k.id)}))
+/* v1005 — HIS 9–10 Dec: "kya kya filter hai?" The report had only date chips. Now: name search, Payable/Settled, one garment,
+   and under each garment the type split (Normal / Aster / Designer …). Filters redraw only the body, so typing never loses focus. */
+let _krF={q:'',st:'all',item:''};
+function krFSet(k,v){ _krF[k]=v; if(k!=='q'){ karigarReport(); return; } krBodyDraw(); }
+function krFStats(k){
+  const st=karPieceStats(k.id); if(!_krF.item)return st;
+  const rows=st.rows.filter(r=>r.id===_krF.item);
+  return {rows,totalN:rows.reduce((s,r)=>s+r.n,0),totalAmt:r2(rows.reduce((s,r)=>s+r.amt,0)),jobs:st.jobs};
+}
+function krBodyHTML(){
+  const q=String(_krF.q||'').toLowerCase().trim(), onItem=!!_krF.item;
+  let per=(DB.karigars||[]).map(k=>({k,st:krFStats(k)}));
+  per=per.filter(({k,st})=>(!q||String(k.name||'').toLowerCase().indexOf(q)>=0)
+      && (_krF.st==='all'||(_krF.st==='due'?r2(karBalance(k.id))!==0:r2(karBalance(k.id))===0))
+      && (!onItem||st.totalN>0))
     .sort((a,b)=>b.st.totalN-a.st.totalN||b.st.totalAmt-a.st.totalAmt);
-  /* v225 — HIS 19 Aug: "karigar par total kitne kharch hue, aur Waseem ko kitne diye —
-     dono dekh sakun." The report counted pieces made and what they earned, but never what
-     actually left the shop. Earned is what he owes; PAID is what he spent. Both now sit
-     side by side, per man and for all of them together, with the balance that follows. */
   const grand={n:0,amt:0,paid:0}, byItem={};
-  per.forEach(({k,st})=>{ grand.paid+=karPaid(k.id); });
-  per.forEach(({st})=>{ grand.n+=st.totalN; grand.amt+=st.totalAmt;
-    st.rows.forEach(r=>{ byItem[r.id]=byItem[r.id]||{...r,n:0,amt:0};
-      byItem[r.id].n+=r.n; byItem[r.id].amt+=r.amt; }); });
+  per.forEach(({k,st})=>{ if(!onItem)grand.paid+=karPaid(k.id); grand.n+=st.totalN; grand.amt+=st.totalAmt;
+    st.rows.forEach(r=>{ const b=byItem[r.id]=byItem[r.id]||{...r,n:0,amt:0,vars:{}}; b.n+=r.n; b.amt+=r.amt;
+      Object.keys(r.vars||{}).forEach(vn=>{ const v=b.vars[vn]=b.vars[vn]||{n:0,amt:0}; v.n+=r.vars[vn].n; v.amt+=r.vars[vn].amt; }); }); });
   const itemRows=Object.values(byItem).sort((a,b)=>b.n-a.n);
-  const krExport=()=>({title:t('kb_report'), sub:krRangeLabel(),
-    head:[t('pt_name'),t('rp_items'),t('kb_earned'),t('kb_paid'),t('total')],
-    rows:per.map(({k,st})=>{ const p=karPaid(k.id);
-      return [k.name, st.totalN, r2(st.totalAmt), r2(p), r2(st.totalAmt-p)]; })});
-  $('#sheet').innerHTML=`<div class="grip"></div>
-    <h2 style="margin-bottom:4px">📊 ${t('kb_report')}</h2>
-    
-    ${krRangeChips('report')}
-    <p class="hint" style="margin:-4px 0 10px">${t('kb_period')}: <b>${krRangeLabel()}</b></p>
-    <div class="card pos-total" style="padding:12px 14px;margin-bottom:12px">
+  const split=r=>{ const ks=Object.keys(r.vars||{}); return ks.length>1||(ks.length===1&&ks[0]!==t('kv_normal'))
+      ? `<div class="hint" style="margin:0 0 6px 46px">${ks.sort((a,b)=>r.vars[b].n-r.vars[a].n).map(vn=>`${esc(vn)} ${r.vars[vn].n} · ${money(r2(r.vars[vn].amt))}`).join('  |  ')}</div>`:''; };
+  return `<div class="card pos-total" style="padding:12px 14px;margin-bottom:12px">
       <div class="il"><span>${t('kb_pieces_made')}</span><b style="font-size:18px">${grand.n} ${t('kb_pcs')}</b></div>
-      <div class="il"><span>${t('kb_earned')}</span><b>${money(r2(grand.amt))}</b></div>
-      <div class="il"><span>💸 ${t('kb_paid_total')}</span>
+      <div class="il"${onItem?' style="border-bottom:0"':''}><span>${t('kb_earned')}</span><b>${money(r2(grand.amt))}</b></div>
+      ${onItem?'':`<div class="il"><span>💸 ${t('kb_paid_total')}</span>
         <b style="color:var(--saffron2);font-size:17px">${money(r2(grand.paid))}</b></div>
       <div class="il" style="border-bottom:0"><span>${t('kb_due_total')}</span>
-        <b style="color:${r2(grand.amt-grand.paid)>0?'var(--bad)':'var(--ok)'}">${money(Math.abs(r2(grand.amt-grand.paid)))}</b></div></div>
+        <b style="color:${r2(grand.amt-grand.paid)>0?'var(--bad)':'var(--ok)'}">${money(Math.abs(r2(grand.amt-grand.paid)))}</b></div>`}</div>
     ${itemRows.length?`<div class="section-h" style="margin-top:0">${t('kb_by_item')}</div>
     <div class="card" style="padding:0;margin-bottom:12px">${itemRows.map(r=>`<div class="krow">
       <span class="kpc">${r.n}</span><span class="kn">${r.ico} ${esc(r.nm)}</span>
-      <b>${money(r2(r.amt))}</b></div>`).join('')}</div>`:''}
+      <b>${money(r2(r.amt))}</b></div>${split(r)}`).join('')}</div>`:''}
     <div class="section-h">👷 ${t('karigar_master')}</div>
     ${per.map(({k,st})=>`<div class="card fu-open" style="margin-bottom:8px;padding:12px 14px" onclick="karigarLedger('${k.id}','hisab')">
       <div class="kv"><div style="min-width:0;flex:1">
         <b>👷 ${esc(k.name)}</b>
         <div class="hint" style="margin-top:2px">${st.rows.length?st.rows.map(r=>`${r.ico} ${esc(r.nm)} ${r.n}`).join(' · '):t('kb_no_pieces')}</div>
       </div><div style="text-align:right;flex:0 0 auto">
-        <b style="font-size:17px;color:var(--saffron2)">${money(karPaid(k.id))}</b>
-        <div class="hint">${t('kb_paid')}</div>
+        ${onItem?'':`<b style="font-size:17px;color:var(--saffron2)">${money(karPaid(k.id))}</b>
+        <div class="hint">${t('kb_paid')}</div>`}
         <div class="hint" style="margin-top:2px">${st.totalN} ${t('kb_pcs')} · ${money(st.totalAmt)}</div>
-        ${karBalance(k.id)?`<div class="hint" style="color:var(--bad)">${t('kb_payable')} ${money(Math.abs(karBalance(k.id)))}</div>`:''}
+        ${(!onItem&&karBalance(k.id))?`<div class="hint" style="color:var(--bad)">${t('kb_payable')} ${money(Math.abs(karBalance(k.id)))}</div>`:''}
       </div></div></div>`).join('')
-      ||`<p class="hint">${t('no_karigars')}</p>`}
+      ||`<p class="hint">${(DB.karigars||[]).length?t('kf_none'):t('no_karigars')}</p>`}`;
+}
+function krBodyDraw(){ const el=$('#krBody'); if(el)el.innerHTML=krBodyHTML(); }
+function karigarReport(){
+  sheetAt(karigarReport);
+  const ks=DB.karigars||[];
+  const per=ks.map(k=>({k,st:karPieceStats(k.id)}));
+  const gItems={}; per.forEach(({st})=>st.rows.forEach(r=>{ const b=gItems[r.id]=gItems[r.id]||{id:r.id,ico:r.ico,nm:r.nm,n:0}; b.n+=r.n; }));
+  const gList=Object.values(gItems).sort((a,b)=>b.n-a.n);
+  if(_krF.item&&!gItems[_krF.item])_krF.item='';
+  const krExport=()=>({title:t('kb_report'), sub:krRangeLabel(),
+    head:[t('pt_name'),t('rp_items'),t('kb_earned'),t('kb_paid'),t('total')],
+    rows:per.map(({k,st})=>{ const p=karPaid(k.id);
+      return [k.name, st.totalN, r2(st.totalAmt), r2(p), r2(st.totalAmt-p)]; })});
+  const chip=(on,fn,lbl)=>`<span class="gtag ${on?'on-tag':''}" style="cursor:pointer" onclick="${fn}">${lbl}</span>`;
+  $('#sheet').innerHTML=`<div class="grip"></div>
+    <h2 style="margin-bottom:4px">📊 ${t('kb_report')}</h2>
+    ${krRangeChips('report')}
+    <p class="hint" style="margin:-4px 0 10px">${t('kb_period')}: <b>${krRangeLabel()}</b></p>
+    <input class="search-in" id="krQ" placeholder="🔍 ${t('kf_search')}" value="${esc(_krF.q)}" oninput="krFSet('q',this.value)" style="margin-bottom:8px">
+    <div class="gtags" style="margin-bottom:8px">${chip(_krF.st==='all',"krFSet('st','all')",t('kf_all'))}${chip(_krF.st==='due',"krFSet('st','due')",t('kb_payable'))}${chip(_krF.st==='ok',"krFSet('st','ok')",t('kf_settled'))}</div>
+    ${gList.length>1?`<div class="gtags" style="margin-bottom:10px">${chip(!_krF.item,"krFSet('item','')",t('kf_all'))}${gList.map(g=>chip(_krF.item===g.id,"krFSet('item','"+jq(g.id)+"')",g.ico+' '+esc(g.nm))).join('')}</div>`:''}
+    <div id="krBody">${krBodyHTML()}</div>
     ${per.length?exportBarHTML('rp_kar',krExport):''}
-    ${moreAdd('\u{1F4C4}',t('rp_pdf'),'karigarReportPdf()')}${moreAdd('\u{1F5A8}\uFE0F',t('print'),'karigarReportPrint()')}
+    ${moreAdd('\u{1F4C4}',t('rp_pdf'),'karigarReportPdf()')}${moreAdd('\u{1F5A8}️',t('print'),'karigarReportPrint()')}
     <div class="fab-pad"></div>`;
   showSheet();
 }
@@ -46091,7 +46218,7 @@ function krVarTap(btn){ const row=btn.closest('[data-kr]'); if(!row)return; cons
 let _krVars={};
 function krVarsHTML(gid){ const vs=_krVars[gid]||[];
   return `<div id="krv_${gid}" style="margin:0 0 6px 34px">${vs.map((v,i)=>`<div class="row" style="gap:8px;align-items:center;min-height:36px"><span style="flex:1;min-width:0;cursor:pointer" onclick="krVarEdit('${jq(gid)}',${i})">↳ ${esc(v.n)} <span class="hint">${v.rate?money(v.rate):'—'} ✏️</span></span></div>`).join('')}
-    <button type="button" class="btn sm ghost" onclick="krVarEdit('${jq(gid)}',-1)">➕ ${t('kv_add')}</button></div>`; }
+    <button type="button" class="btn sm ghost" style="min-height:30px;padding:0 10px;font-size:13px;opacity:.85" onclick="krVarEdit('${jq(gid)}',-1)">➕ ${t('kv_add')}</button></div>`; }
 function krVarRedraw(gid){ const el=document.getElementById('krv_'+gid); if(el)el.outerHTML=krVarsHTML(gid); }
 function krVarEdit(gid,i){ const vs=_krVars[gid]=_krVars[gid]||[]; const cur=i>=0?vs[i]:null;
   modal((cur?'✏️ ':'➕ ')+t('kv_add'),
@@ -46119,27 +46246,31 @@ function karigarEdit(id){
      the shop created carries a bin. The shipped ones do not: old orders are written with
      those names and would become unreadable. Unstarring takes them off the screen, which
      is what he actually wants from them. */
-  const rows=allItems().map(g=>{const on=_krSpec.has(g.id);
+  const hasTypes=Object.keys((ex&&ex.vars)||{}).some(k=>((ex.vars[k])||[]).length);
+  const _rowOf=g=>{const on=_krSpec.has(g.id);
     const custom=(DB.customItems||[]).some(c=>c.id===g.id);
     return `<div class="kr-row">
       <span class="kr-star ${on?'on':''}" data-spec="${g.id}" onclick="toggleKrSpec('${g.id}')">${on?'\u2605':'\u2606'}</span>
       <span class="kr-name" style="cursor:pointer" onclick="krRenameItem('${jq(g.id)}','${jq(id||'')}')">${g.ico} ${esc(g.n)} <span class="hint">\u270f\ufe0f</span></span>
       <div class="rate-in" style="flex:0 0 104px;max-width:104px"><span>\u20b9</span><input data-krate="${g.id}" type="number" inputmode="numeric" value="${rates[g.id]?esc(rates[g.id]):''}" placeholder="${t('karigar_rate')}"></div>
       ${custom?`<span class="tapx" style="cursor:pointer;color:var(--bad)" onclick="krDeleteItem('${jq(g.id)}','${jq(id||'')}')">\ud83d\uddd1\ufe0f</span>`:''}
-    </div>${(on||(_krVars[g.id]||[]).length||rates[g.id])?krVarsHTML(g.id):''}`;}).join('')
-    +`<button class="btn ghost block" style="margin-top:10px" onclick="krNewItem('${jq(id||'')}')">\u2795 ${t('kr_new_item')}</button>`;
+    </div>${(on||(_krVars[g.id]||[]).length||rates[g.id])?krVarsHTML(g.id):''}`;};
+  const _all=allItems(), _mine=_all.filter(g=>_krSpec.has(g.id)||(_krVars[g.id]||[]).length||rates[g.id]), _rest=_all.filter(g=>!_mine.includes(g));
+  const rowsMain=_mine.map(_rowOf).join(''), rowsRest=_rest.map(_rowOf).join(''), restN=_rest.length;
+  const rowsNew=`<button class="btn ghost block" style="margin-top:10px" onclick="krNewItem('${jq(id||'')}')">\u2795 ${t('kr_new_item')}</button>`;
   $('#sheet').innerHTML=`<div class="grip"></div><div class="kv" style="margin-bottom:10px"><h2 style="margin:0">${ex?t('edit'):t('add_karigar')}</h2><button class="btn sm ghost" onclick="_karAfterAdd=null;closeSheet()">✕</button></div>
     <div class="field"><label>${t('karigar_name')}</label><input id="kName" value="${ex?esc(ex.name):''}" placeholder="${t('karigar_name')}"${ex?'':` oninput="mstNameHits(this.value,'kHits','')" autocomplete="off"`}></div>
     ${ex?'':'<div id="kHits" style="margin:-6px 0 8px"></div>'}
     <div class="field" style="margin-top:10px"><label>${t('phone')}</label><input id="kPhone" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9+ ]/g,'');phWarn(this.value,'kPhW','${ex?'k:'+jq(ex.id):''}')" value="${ex?esc(ex.phone||''):''}" placeholder="${t('phone')}"><div id="kPhW"></div></div>
     ${(navigator.contacts&&navigator.contacts.select)?`<button class="btn sm ghost" style="margin-top:10px" onclick="pickKarigarContact()">📇 ${t('from_contacts')}</button>`:''}
     <div class="section-h" style="margin-top:16px">🧵 ${t('karigar_specialty')}</div>
-    <div class="kr-list">${rows}</div>
-    <div class="section-h" style="margin-top:16px">➕ ${t('kr_addons')}</div>
-    <div class="row" style="gap:8px">
+    <div class="kr-list">${rowsMain}${rowsRest?`<button type="button" class="btn ghost block" style="margin-top:8px" onclick="const m=document.getElementById('krMoreG');m.style.display=m.style.display==='none'?'block':'none'">▾ ${t('kp_more_g')} (${restN})</button><div id="krMoreG" style="display:none">${rowsRest}</div>`:''}${rowsNew}</div>
+    <button type="button" class="btn ghost block" style="margin-top:12px" onclick="const m=document.getElementById('krAddonBox');m.style.display=m.style.display==='none'?'block':'none'">➕ ${t('kp_extras_old')}${(ex&&ex.addOn&&(ex.addOn.aster||ex.addOn.designer))?' ✓':''}</button>
+    <div id="krAddonBox" style="display:${(ex&&ex.addOn&&(ex.addOn.aster||ex.addOn.designer)&&!hasTypes)?'block':'none'}">
+    <div class="row" style="gap:8px;margin-top:8px">
       <div class="field" style="flex:1;margin:0"><label>🧶 ${t('kr_aster')} ₹</label><input id="kAddAster" type="number" inputmode="numeric" value="${ex&&ex.addOn&&ex.addOn.aster?esc(ex.addOn.aster):''}" placeholder="0"></div>
       <div class="field" style="flex:1;margin:0"><label>✨ ${t('kr_designer')} ₹</label><input id="kAddDes" type="number" inputmode="numeric" value="${ex&&ex.addOn&&ex.addOn.designer?esc(ex.addOn.designer):''}" placeholder="0"></div></div>
-    <p class="hint" style="margin:6px 0 0">${t('kr_addons_hint')}</p>
+    <p class="hint" style="margin:6px 0 0">${t('kr_addons_hint')}</p></div>
     <div class="modal-actions"><button class="btn ghost" onclick="_karAfterAdd=null;if(_kiBack){_kiBack=false;karIssue(_ki.kid,_ki.oid);}else karigarMaster()">${t('cancel')}</button><button class="btn primary" onclick="karigarSave('${id||''}')">${t('save')}</button></div>`;
   showSheet();
 }
