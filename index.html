@@ -1395,7 +1395,7 @@
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1006</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1009</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -3769,6 +3769,7 @@ dl_show_hidden:'Show hidden ({n})',
   kr_on:'Received on', kr_holding:'{n} {n|piece|pieces} with him', kr_none:'He is holding nothing',
   kr_go:'Take back {n} {n|piece|pieces}', kr_done:'{n} {n|piece|pieces} taken back',
   kr_done_left:'{n} taken back · {r} still with him',
+  kr_next:'{a} done ✓ → {b} · {n}', kr_all_done:'All work is back ✓',
   lg_rename_src:'Rename this on its own screen — account, karigar, staff or customer',
   pty_kar:'Karigar payable', pty_stf:'Staff payable', pty_more:'Show {n} more',
   fu_search:'Search name, phone or amount...', fu_more:'{n} more — search to find them',
@@ -6234,6 +6235,7 @@ dl_show_hidden:'छुपे हुए दिखाएँ ({n})',
   kr_on:'वापस मिला', kr_holding:'{n} पीस उसके पास', kr_none:'उसके पास कुछ नहीं है',
   kr_go:'{n} पीस वापस लें', kr_done:'{n} पीस वापस लिए',
   kr_done_left:'{n} वापस लिए · {r} अब भी उसके पास',
+  kr_next:'{a} पूरा ✓ → {b} · {n}', kr_all_done:'सारा माल वापस आ गया ✓',
   lg_rename_src:'ये नाम इसकी अपनी स्क्रीन से बदलिए — खाता, कारीगर, स्टाफ़ या ग्राहक',
   pty_kar:'कारीगर को देने हैं', pty_stf:'स्टाफ़ को देने हैं', pty_more:'और {n} दिखाएँ',
   fu_search:'नाम, फ़ोन या रकम खोजें…', fu_more:'{n} और — खोजिए',
@@ -30027,13 +30029,14 @@ try{
   const vv=window.visualViewport;
   if(vv){
     const setKb=()=>{
+      /* v1007: HIS 11 Dec (iPad): typing 'Ma' in the karigar search put the keyboard over the shortlist — the sheet never moved. A tablet now also lifts the sheet, but only for a REAL keyboard (gap > 250px), so the v803 shortcut-bar/zoom false alarms still do nothing. */
       /* v803: HIS 1 Oct (iPad): after All screens the sheet came up HALF-size and the bottom bar
          jumped up. iPad Safari fires viewport resize/scroll for zoom, rubber-banding and the
          shortcut bar, which this read as "keyboard is up" and left --kb stuck. A keyboard is only
          real when a text box is focused, the page is not zoomed, and the screen is a phone (iPad: never shrink the sheet). */
       const ae=document.activeElement, typing=!!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||'')&&!/^(checkbox|radio|button|hidden)$/.test(ae.type||''));
       const gap=Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-      document.documentElement.style.setProperty('--kb', (typing&&window.innerWidth<700&&(vv.scale||1)<1.05&&gap>80?gap:0)+'px');
+      document.documentElement.style.setProperty('--kb', (typing&&(vv.scale||1)<1.05&&(window.innerWidth<700?gap>80:gap>250)?gap:0)+'px');
     };
     document.addEventListener('focusout',()=>setTimeout(setKb,350),true);
     /* v917 — HIS 4 Nov video: bottom bar in the middle of the iPad screen, bills below it. When no box is being typed
@@ -42775,13 +42778,11 @@ function karIssue(kid,oid){
     <p class="hint" style="margin:0 0 6px"><b>2 · ${t('ki_step2')}</b></p>
     ${_ki.oid?'':`${rows.length?`<div class="field" style="margin-bottom:8px">
       <input id="ki_q" value="${esc(_ki.q)}" placeholder="🔍 ${t('ki_search')}" oninput="kiSearch(this.value)" autocomplete="off"
-        style="border:2px solid var(--saffron);min-height:52px;font-size:17px"></div>
-      ${kiChipsHTML(rows)}`:''}`}
+        style="border:2px solid var(--saffron);min-height:52px;font-size:17px"></div>`:''}`}
     <div id="kiList">${kiListHTML(rows,shown,n)}</div>
     <datalist id="kiThaanAll"></datalist>
     ${n?`<div class="save-dock"><button class="btn ghost" style="flex:0 0 auto;padding:0 12px" onclick="kiShareSlips(Object.keys(_ki.pick).filter(k=>_ki.pick[k]))">💬 ${t('ki_meas_only')}</button><button class="btn primary" style="flex:1" onclick="kiConfirm()">
        3 · ${t('ki_check_n',{n:n})} \u2192</button></div>`:''}
-    ${kiAssignedHTML()}
     <div class="fab-pad"></div>`;
   showSheet();
   kiThaanFill();
@@ -42923,19 +42924,21 @@ function kiListHTML(rows,shown,n){
   const vis=shown.slice(0,lim); const ids=new Set(vis.map(r=>r.key));
   rows.forEach(r=>{ if(_ki.pick[r.key]&&!ids.has(r.key)){ vis.unshift(r); ids.add(r.key); } });
   const kk=_ki.sure?(DB.karigars||[]).find(x=>x.id===_ki.kid):null;
-  return `<p class="hint" style="margin-bottom:6px">${t('ki_waiting',{n:shown.length})}
+  const _sq=!!String(_ki.q||'').trim();   /* v1008: while he searches, only what the search found — no garment counts, no 'same as last time' */
+  return `${(!_ki.oid&&!_sq)?kiChipsHTML(rows):''}<p class="hint" style="margin-bottom:6px">${t('ki_waiting',{n:shown.length})}
       ${(()=>{ if(_ki.oid||!kk||!(kk.specialties||[]).length)return '';
         return `<a style="margin-left:8px;color:var(--saffron2);cursor:pointer;text-decoration:underline" onclick="_ki.all=!_ki.all;karIssue(_ki.kid,_ki.oid)">${_ki.all?'Only his':'Show all'}</a>`; })()}</p>
-    ${(()=>{ if(n||_ki.oid||!kk||!kk.lastIssue)return ''; const c=kiSameCount(kk,rows); return c?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="kiSameLast()">↻ ${t('ki_same_last')} · ${c}</button>`:''; })()}
+    ${(()=>{ if(n||_ki.oid||_sq||!kk||!kk.lastIssue)return ''; const c=kiSameCount(kk,rows); return c?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="kiSameLast()">↻ ${t('ki_same_last')} · ${c}</button>`:''; })()}
     ${n?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="kiUntick()">✕ ${t('ki_untick')} (${n})</button>`
       :(shown.length>1&&shown.length<=20?`<button class="btn sm ghost block" style="margin-bottom:8px" onclick="kiTickAll()">☑️ ${t('ki_tick_all',{n:shown.length})}</button>`:'')}
     ${vis.length?vis.map(r=>kiRowHTML(r,kk)).join('')
       :`<div class="empty" style="padding:26px 10px"><div class="big">👷</div><p>${t(rows.length?'ki_no_match':'ki_none')}</p></div>`}
     ${shown.length>lim?`<button class="btn ghost block" style="min-height:48px;margin:6px 0" onclick="_ki.lim=${lim+KI_PAGE};kiRe()">⬇️ ${t('ki_more',{n:Math.min(KI_PAGE,shown.length-lim)})} · ${shown.length-lim}</button>`:''}
-    ${!_ki.oid&&!String(_ki.q||'').trim()&&_ki.old?`<p class="hint ki-old" style="text-align:center;margin-top:8px">${t('tc_old',{n:_ki.old})}</p>`:''}`; }
+    ${!_ki.oid&&!String(_ki.q||'').trim()&&_ki.old?`<p class="hint ki-old" style="text-align:center;margin-top:8px">${t('tc_old',{n:_ki.old})}</p>`:''}
+    ${kiAssignedHTML()}`; }
 function kiRowHTML(r,kk){ const on=!!_ki.pick[r.key], kind=_ki.kind[r.key]||'silai', alt=String(kind).indexOf('alter')===0;
   const sp=(kk&&kk.specialties)||[];
-  const notHis=(kk&&sp.length&&!(sp.includes(r.gid)||sp.includes(garmentOf(r.gid))||sp.includes((G(r.gid)||{}).id)))?`<div class="hint">${t('ki_not_his',{k:esc(kk.name)})}</div>`:'';
+  const notHis=(kk&&sp.length&&!String(_ki.q||'').trim()&&!(sp.includes(r.gid)||sp.includes(garmentOf(r.gid))||sp.includes((G(r.gid)||{}).id)))?`<div class="hint">${t('ki_not_his',{k:esc(kk.name)})}</div>`:'';
   const th=(DB.thaans||[]).find(x=>x.id===_ki.th[r.key]);
   return `<div class="card" style="padding:10px 12px;margin-bottom:6px${on?';border:2px solid var(--saffron)':''}">
     <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
@@ -43016,7 +43019,7 @@ function karReceive(kid){
          holding thirty pieces gives thirty rows and no way into them; he is looking for one
          order that has come back and has to read the lot. Same search the issue screen has
          had all along — order number, customer, piece. */''}
-    ${karHoldingPool(_ki.kid).length>4?`<div class="field" style="margin-bottom:8px">
+    ${(karHoldingPool(_ki.kid).length>4||karigarsActive().reduce((n,k)=>n+karOutCount(k.id),0)>4)?`<div class="field" style="margin-bottom:8px">
       <input id="kr_q" value="${esc(_ki.rq||'')}" placeholder="\u{1F50D} ${t('ki_search')}" autocomplete="off"
         oninput="krSearch(this.value)" style="border:2px solid var(--saffron);min-height:52px;font-size:17px"></div>`:''}
     ${/* ══════════ v541 — HE WAS OFFERED WORK THIS MAN DOES NOT DO ══════════
@@ -43069,9 +43072,11 @@ function krNotMade(key){ const [oid,gid]=String(key).split('|'); const o=(DB.ord
   const msg=(cl&&cl.src==='shop'&&+cl.mtr>0&&th)?t('kr_notmade_cloth',{m:cl.mtr,s:esc(th.serial||'')}):t('kr_notmade_q');
   confirmModal('↩️ '+t('kr_notmade'), `<b>#${esc(memberOno(o,memberOf(gid))||o.orderNo||'')} · ${esc(((G(gid)||{}).n)||gid)}</b><br>${msg}`, ()=>{
     closeModal(); if(_ki.pick)delete _ki.pick[key]; kiTakeBack(oid,gid); try{ karReceive(_ki.kid); }catch(e){} }, null, {yes:t('kr_notmade_yes'), no:t('cancel'), cls:'primary'}); }
-function krRows(){ let rows=karHoldingPool(_ki.kid);
-  if(_ki.rq){ const q=String(_ki.rq).trim().toLowerCase();
-    rows=rows.filter(r=>[r.ono,r.cust,r.gname,r.label,r.who].some(v=>String(v||'').toLowerCase().includes(q))); }
+function krRows(){ let rows=karHoldingPool(_ki.kid).map(r=>Object.assign(r,{kid:_ki.kid}));
+  if(String(_ki.rq||'').trim()){ const q=String(_ki.rq).trim().toLowerCase();
+    /* v1009 — HIS 12 Dec: he rarely remembers WHICH karigar has the piece. A search looks at every karigar; the row says whose it is. */
+    rows=[]; karigarsActive().forEach(k=>{ if(k.id!==_ki.kid&&!karOutCount(k.id))return; karHoldingPool(k.id).forEach(r=>rows.push(Object.assign(r,{kid:k.id}))); });
+    rows=rows.sort((a,b)=>(a.kid===_ki.kid?0:1)-(b.kid===_ki.kid?0:1)).filter(r=>[r.ono,r.cust,r.gname,r.label,r.who].some(v=>String(v||'').toLowerCase().includes(q))); }
   return rows; }
 /* v975: one line per piece; ticking it opens what is known only when it comes back — his rate, any extra and why,
    cloth that came back, how many came (for a quantity job). 30 at a time. */
@@ -43088,7 +43093,7 @@ function krRowHTML(r){ const o=(DB.orders||[]).find(x=>x.id===r.oid); const on=!
     <div data-kr="${esc(r.key)}"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
       <input type="checkbox" ${on?'checked':''} onchange="kiTick2('${jq(r.key)}',this.checked)" style="width:24px;height:24px;flex:0 0 auto;margin-top:1px">
       <span style="min-width:0;flex:1"><b>#${esc(r.ono)} · ${esc(r.label)}${q>1?` ×${q}${karGotOf(o,r.gid)?` <span class="hint">(${karGotOf(o,r.gid)} ${t('kr_came')})</span>`:''}`:''}</b>
-        <div class="hint">${esc(r.who)}${r.dd?' · '+ddTag(r.dd):''} · ${kindLabel(((o&&o.karKind)||{})[r.gid])}</div></span></label>
+        <div class="hint">${esc(r.who)}${r.dd?' · '+ddTag(r.dd):''} · ${kindLabel(((o&&o.karKind)||{})[r.gid])}${(_ki.rq&&r.kid&&r.kid!==_ki.kid)?' · <b>👷 '+esc(karigarName(r.kid))+'</b>':''}</div></span></label>
     ${on?`${kvChipsHTML(_ki.kid,r.gid,((_ki.var||{})[r.key]!==undefined?(_ki.var||{})[r.key]:((o&&o.karVar&&o.karVar[r.gid])||'')),'krVarTap')}<div class="row" style="gap:8px;margin-top:10px;align-items:center">
         <span style="flex:0 0 auto;font-weight:700">👷 ${t('ki_kar_rate')}</span>
         <input type="number" inputmode="numeric" placeholder="₹" value="${_ki.rate[r.key]!=null?esc(_ki.rate[r.key]):(r.base||'')}"
@@ -43123,8 +43128,10 @@ function krAddTog(key,a){ const r=(karHoldingPool(_ki.kid)||[]).find(x=>x.key===
   else{ nt=nt?(nt+' + '+nm):nm; amt=amt+(+add[a]||0); }
   _ki.note[key]=nt; _ki.extra[key]=amt?String(r2(amt)):''; karReceive(); }
 function krPickKarigar(v){ _ki.kid=v; _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.extra={}; _ki.note={}; _ki.back={}; karReceive(v); }
-function kiTick2(k,on){ _ki.pick[k]=!!on; karReceive(); }
-function krTickAll(){ krRows().forEach(r=>{ _ki.pick[r.key]=true; }); karReceive(_ki.kid); }   /* v1006: ticks only — nothing is received until the bottom button */
+function kiTick2(k,on){ const fr=(_ki.rq&&on)?krRows().find(r=>r.key===k):null;
+  if(fr&&fr.kid&&fr.kid!==_ki.kid){ const q=_ki.rq; _ki.kid=fr.kid; _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.extra={}; _ki.note={}; _ki.back={}; _ki.got={}; _ki.rq=q; }   /* v1009: his piece is with another man → that man's account opens, then the tick lands */
+  _ki.pick[k]=!!on; karReceive(_ki.kid); }
+function krTickAll(){ krRows().forEach(r=>{ if(r.kid===_ki.kid)_ki.pick[r.key]=true; }); karReceive(_ki.kid); }   /* v1006: ticks only — nothing is received until the bottom button */
 /* ══════════ v541 — WORK TAKEN BACK WITH NO PRICE ON IT ══════════
    HIS 7 Sept: "pant mein rate nahi hai koi dikkat nahi hai, lekin receive karte time mein
    bhi rate na rahe to ek baar poochhna chahiye."
@@ -43202,6 +43209,11 @@ function krTakeDo(){
   _ki.pick={}; _ki.rate={}; _ki.var={}; _ki.extra={}; _ki.note={}; _ki.tot=''; _ki.back={}; _ki.got={}; try{ _karJobsCache=null; }catch(e){}
   save();
   toast(left?t('kr_done_left',{n:n,r:left}):t('kr_done',{n:n}),'ok');
+  _ki.rq='';
+  if(!left){   /* v1009 — HIS 12 Dec: nothing left with him → the next man who still holds work, and when nobody does, Home */
+    const _me=_ki.kid; const _nx=karigarsActive().filter(k=>k.id!==_me&&karOutCount(k.id)>0).sort((a,b)=>karOutCount(b.id)-karOutCount(a.id))[0];
+    if(_nx){ toast(t('kr_next',{a:karigarName(_me),b:karigarName(_nx.id),n:karOutCount(_nx.id)}),'ok'); krPickKarigar(_nx.id); return; }
+    toast(t('kr_all_done'),'ok'); closeSheet(); sheetReset(); try{ go('home'); }catch(e){} return; }
   karReceive();
 }
 /* ══════════════════ v790 — ISSUE SCREEN: chips, tick-all, what is already out, cloth already cut ══════════════════
@@ -43239,7 +43251,7 @@ function kiCutNote(r){
   return c?`<div class="hint" style="color:var(--saffron2)">${t('ki_cutnote',{m:c.mtr,s:esc(c.serial||'—')})}</div>`:'';
 }
 function kiAssignedRows(){
-  const out=[]; const only=_ki.oid||'';
+  const out=[]; const only=_ki.oid||''; const _q=String(_ki.q||'').trim().toLowerCase();   /* v1008: a search narrows this list too */
   (DB.orders||[]).filter(o=>!only||o.id===only).forEach(o=>(o.items||[]).forEach(gid=>{
     const kid=(o.assign&&o.assign[gid])||''; if(!kid||karRecvDate(o,gid))return;
     const g=G(gid), nm=(g&&g.n)||gid;
@@ -43247,13 +43259,14 @@ function kiAssignedRows(){
     out.push({oid:o.id, gid, ono:memberOno(o,memberOf(gid))||o.orderNo||'—', label:nm, who:pieceWho(o,gid), kid, kn:karigarName(kid), dd:o.deliveryDate||'',
       since:lg?String(lg.ts||'').slice(0,10):''});
   }));
+  if(_q&&!only){ for(let i=out.length-1;i>=0;i--){ const r=out[i]; if(!String(r.label+' '+r.who+' '+r.ono+' '+r.kn).toLowerCase().includes(_q))out.splice(i,1); } }
   return out.sort((a,b)=>String(a.kn).localeCompare(String(b.kn))||String(a.since).localeCompare(String(b.since)));
 }
 function kiAsgToggle(){ _ki.showAsg=!_ki.showAsg; karIssue(_ki.kid,_ki.oid); }
 function kiAssignedHTML(){
   const rows=kiAssignedRows(); if(!rows.length)return '';
   return `<div class="section-h" style="margin-top:14px;cursor:pointer" onclick="kiAsgToggle()">👷 ${t('ki_asg_h',{n:rows.length})} ${_ki.showAsg?'▾':'▸'}</div>`
-   +(_ki.showAsg?rows.map(r=>`<div class="card" style="padding:8px 12px;margin-bottom:6px"><div class="kv">
+   +((_ki.showAsg||String(_ki.q||'').trim())?rows.map(r=>`<div class="card" style="padding:8px 12px;margin-bottom:6px"><div class="kv">
       <div style="min-width:0"><b>#${esc(r.ono)} · ${esc(r.label)}</b><div class="hint">${esc(r.who)}</div>${r.dd?`<div class="hint">${ddTag(r.dd)}</div>`:''}</div>
       <div style="text-align:right"><b>👷 ${esc(r.kn)}</b>${r.since?`<div class="hint">${t('ki_asg_since',{d:fmtDate(r.since)})}</div>`:''}</div></div>
       <div class="row" style="gap:6px;margin-top:6px"><button class="btn sm ghost" style="flex:1" onclick="kiShareSlips(['${jq(r.oid)}|${jq(r.gid)}'])">💬 ${t('ki_meas_only')}</button>
@@ -43488,10 +43501,12 @@ function kiCloth(m){ _ki.cloth=(m==='shop'?'shop':'cust'); kiRe(); }
 function kiThaanType(key,val){
   const v=String(val||'').trim();
   const ser=v.split('\u00B7')[0].trim().toLowerCase();
-  const th=(DB.thaans||[]).filter(x=>thaanBal(x)>0)
+  /* v1007 — HIS 11 Dec: roll 0001 was 'chosen' though he chose nothing. An EMPTY box matched every serial by prefix, so any input
+     event with no text (a letter typed then deleted) picked the first roll — and the metres then came off real stock. Empty = no roll. */
+  const th=!ser?null:((DB.thaans||[]).filter(x=>thaanBal(x)>0)
     .find(x=>String(x.serial||'').trim().toLowerCase()===ser)
     || (DB.thaans||[]).filter(x=>thaanBal(x)>0)
-    .find(x=>String(x.serial||'').trim().toLowerCase().indexOf(ser)===0);
+    .find(x=>String(x.serial||'').trim().toLowerCase().indexOf(ser)===0));
   /* v897 - HIS 19 Oct: "roll me type karte hi cursor kahin aur chala jaata hai." Every letter redrew the whole screen, so the
      box he was typing in was thrown away. Typing now only remembers the roll and writes its name beside the box. */
   let _th=th; if(!_th&&v.length>=2){ const q=v.toLowerCase();   /* v928: fabric name / design / colour too */
@@ -43528,6 +43543,9 @@ function kiPendDrop(keys){ _kiPend.keys=_kiPend.keys.filter(k=>(keys||[]).indexO
 function kiPendClear(){ _kiPend={kid:'',kn:'',keys:[]}; kiPendDraw(); }
 function kiPendSend(){ const ks=_kiPend.keys.slice(); kiPendClear(); kiShareSlips(ks,false); }
 function kiPendDraw(){ let el=document.getElementById('kiBar');
+  /* v1008 — HIS 11 Dec: the green "Send slips" bar sat over the list after every Give and he had asked for it to stop. The slip is
+     decided ONCE, on the issue screen (💬 box); anything not sent later goes from the 'Given out' row. The bar is never drawn. */
+  if(1){ if(el)el.remove(); return; }
   if(!_kiPend.keys.length){ if(el)el.remove(); return; }
   if(!el){ el=document.createElement('div'); el.id='kiBar';
     el.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:100000;display:flex;align-items:center;gap:8px;border-radius:14px;padding:8px 10px;background:#0f2a1a;color:#fff;border:2px solid #3ddc84;box-shadow:0 4px 18px rgba(0,0,0,.55);font-weight:700;font-size:15px';
@@ -43671,13 +43689,16 @@ function kiIssue(only){
      The slip goes in ONE share for the whole hand-over (ticked on the check step) — not a popup per piece, which he had
      asked to stop on 19 Nov. */
   if(_kiNoCut){ const nn=_kiNoCut; setTimeout(()=>{ try{ toast('✂️ '+t('ki_nocut_toast',{n:nn}),'bad'); }catch(e){} },1400); }
-  if(_kiSendAfter){ _kiSendAfter=false; try{ kiPendSend(); }catch(e){} }
+  if(_kiSendAfter){ _kiSendAfter=false; try{ kiPendSend(); }catch(e){} } else { try{ kiPendClear(); }catch(e){} }
+  /* v1008 — HIS 11 Dec: after a Give, ← went back to the karigar picker (and again, and again). The picker is a step BEFORE the
+     work, not a place to return to. Drop it from the trail so ← leaves the issue flow the way he came in. */
+  try{ _sheetStack=_sheetStack.filter(f=>!(f&&f._n==='karIssue'&&/^karIssue\|\[""/.test(f._k||''))&&!(f&&f._n==='kiKarFirst')); }catch(e){}
   if(_ki.oid){ const _o=_ki.oid; let _left=0; try{ _left=karIssuePool().filter(r=>String(r.key).split('|')[0]===_o).length; }catch(e){}
     if(_left>0){ if(_ki.one){ const _nx=karIssuePool().filter(r=>String(r.key).split('|')[0]===_o)[0];   /* v1006: next piece of this order opens by itself, same karigar, nothing issued until he taps */
         if(_nx){ _ki.pick={}; _ki.pick[_nx.key]=true; _ki.one=_nx.key; _ki.open=_nx.key; } else _ki.one=''; }
       karIssue(_ki.kid,_o); return; }   /* v942: more pieces on this order — stay here, next one, same karigar */
-    _ki.one=''; _ki.oid='';
-    closeSheet(); sheetReset(); openDetail(_o); return; }
+    _ki.one=''; _ki.oid='';   /* v1008 — HIS 11 Dec: every piece of the order is out → Home, not the order page */
+    closeSheet(); sheetReset(); try{ go('home'); }catch(e){ openDetail(_o); } return; }
   karIssue(_ki.kid,_ki.oid);
 }
 function sendKarigarWA(oid,kid){const o=DB.orders.find(x=>x.id===oid);if(!o)return;
