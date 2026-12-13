@@ -1395,7 +1395,7 @@
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1012</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1014</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -3771,7 +3771,7 @@ dl_show_hidden:'Show hidden ({n})',
   kr_done_left:'{n} taken back · {r} still with him',
   kr_next:'{a} done ✓ → {b} · {n}', kr_all_done:'All work is back ✓',
   sy_title:'Live sync', sy_join_q:'Join live sync?', sy_join_msg:'This device and the cloud will be merged. Records only one side has are added to both. Records both sides have are taken from the cloud.', sy_join_yes:'Join', sy_st_off:'Off', sy_st_conn:'Connecting…', sy_st_live:'Live', sy_st_paused:'Paused — {n} records are missing here', sy_st_err:'Not connected',
-  mf_title:'Blank measurement form', mf_pick:'Pick the pieces', mf_print:'Print / PDF', mf_none:'Pick at least one piece',
+  mf_title:'Blank measurement form', mf_pick:'Pick the pieces', mf_print:'Print / PDF', mf_share:'WhatsApp', mf_none:'Pick at least one piece',
   lg_rename_src:'Rename this on its own screen — account, karigar, staff or customer',
   pty_kar:'Karigar payable', pty_stf:'Staff payable', pty_more:'Show {n} more',
   fu_search:'Search name, phone or amount...', fu_more:'{n} more — search to find them',
@@ -6239,7 +6239,7 @@ dl_show_hidden:'छुपे हुए दिखाएँ ({n})',
   kr_done_left:'{n} वापस लिए · {r} अब भी उसके पास',
   kr_next:'{a} पूरा ✓ → {b} · {n}', kr_all_done:'सारा माल वापस आ गया ✓',
   sy_title:'लाइव सिंक', sy_join_q:'लाइव सिंक जोड़ें?', sy_join_msg:'यह डिवाइस और क्लाउड का डेटा मिलाया जाएगा। जो रिकॉर्ड सिर्फ एक तरफ है वह दोनों जगह जुड़ेगा। जो दोनों जगह है वह क्लाउड से लिया जाएगा।', sy_join_yes:'जोड़ें', sy_st_off:'बंद', sy_st_conn:'जुड़ रहा है…', sy_st_live:'चालू', sy_st_paused:'रुका — {n} रिकॉर्ड यहाँ कम हैं', sy_st_err:'जुड़ा नहीं',
-  mf_title:'खाली नाप फॉर्म', mf_pick:'पीस चुनें', mf_print:'प्रिंट / PDF', mf_none:'कम से कम एक पीस चुनें',
+  mf_title:'खाली नाप फॉर्म', mf_pick:'पीस चुनें', mf_print:'प्रिंट / PDF', mf_share:'WhatsApp', mf_none:'कम से कम एक पीस चुनें',
   lg_rename_src:'ये नाम इसकी अपनी स्क्रीन से बदलिए — खाता, कारीगर, स्टाफ़ या ग्राहक',
   pty_kar:'कारीगर को देने हैं', pty_stf:'स्टाफ़ को देने हैं', pty_more:'और {n} दिखाएँ',
   fu_search:'नाम, फ़ोन या रकम खोजें…', fu_more:'{n} और — खोजिए',
@@ -6537,7 +6537,7 @@ const GLOBAL_MEAS=['H'];                                    // Hip is one body m
 const MEAS_DERIVE={waistcoat:{S:-0.5}, shirt:{S:0.5}, bandi:{S:-0.5}};   /* v931 HIS: bandi shoulder = body − ½ */
 /* v931: his own ± (⚙️ Fields → ±) wins over the starting values above; 0 is a real answer ("same as body") */
 function measDeriveOf(gid,k){ const u=(DB.measDerive||{})[gid]; if(u&&Object.prototype.hasOwnProperty.call(u,k))return +u[k]||0; return +((MEAS_DERIVE[gid]||{})[k])||0; }   /* v909 HIS: shirt shoulder = coat + ½ */
-/* v909 HIS: "shirt me length 1 inch hamesha plus — coat ke naap se". Length never flows between pieces, except this link. */
+/* v909 HIS: "shirt me length 1 inch hamesha plus — coat ke naap se". Length flowed nowhere except this link (v1013: now also coat/shirt/jacket/jodhpuri/bomber share it). */
 const LEN_LINK={shirt:{from:'coat',k:'L',d:1}};                     // Bandi/Waist Coat shoulder = upper shoulder − 0.5
 /* ══════════════ v483 — A LIFE JACKET FOR A BANDI ══════════════
    HIS 4 Sept, looking at the piece grid: "pyjama me photo dekho kya laga hai, bandi per
@@ -16044,8 +16044,8 @@ function ordersHub(){
     ['👗', t('trial_due'), "closeSheet();trialBoard()"],
     ['🔍', t('of_title'), "closeSheet();orderFilter()"],
     ['📝', t('enq_title'), "closeSheet();enqList()"],
-    ['🔧', t('home_alterations'), "closeSheet();go('alterations')"],
     ['📦', t('cu_title'), "closeSheet();courierHub()"],
+    ['📐', t('mf_title'), "closeSheet();measFormSheet('')"],   /* v1014: blank measurement form to print / WhatsApp; Alterations has its own door in All screens */
   ].filter(Boolean));
   showSheet();
 }
@@ -21660,10 +21660,12 @@ function formHasContent(f){
   /* v989 — HIS 6 Dec: "bina matlab ka draft." A name or a number alone is not work — the customer is kept by 💾 Save
      customer — and a salesman / source picked by habit is not either. A draft is kept once a PIECE is chosen, or a
      naap, photo, recording or note exists. */
-  if((f.items||[]).length)return true;
+  /* v1014 — HIS 13 Dec: "Coat select kiya, back, ✕ — phir bhi draft. Jab tak measurement ya form me kuch bhara nahi, draft ka koi matlab nahi."
+     (This changes v989: choosing a piece is no longer work by itself.) Work = a note, a photo/recording, a measurement HE typed
+     (a value, not one the app carried over), a design choice or a body type. */
   if(f.notes)return true;
   if((f.photos||[]).length||(f.voiceNotes||[]).length)return true;
-  if(f.m&&Object.keys(f.m).some(g=>Object.keys(f.m[g]||{}).length))return true;
+  if(f.m&&Object.keys(f.m).some(g=>Object.keys(f.m[g]||{}).some(k=>String((f.m[g]||{})[k]==null?'':(f.m[g]||{})[k]).trim()!==''&&!(((f.mAuto||{})[g]||{})[k])))) return true;
   if(f.design&&Object.values(f.design).some(v=>v))return true;
   if(f.bodyType&&f.bodyType.length)return true;
   return false;
@@ -24814,7 +24816,8 @@ function removeItem(key){
        copies from". The figures HE typed (not carried-over ones) are kept per person and family; prefillGarment reads them. */
     try{ const _sg=G(key), _sm=(form.m||{})[key]||{}, _sa=(form.mAuto||{})[key]||{}; const _fam=famOf(_sg);
       if(_sg&&(_fam==='upper'||_fam==='lower')){ const keep={}; commonOf(_sg).forEach(k=>{ const v=String(_sm[k]||'').trim(); if(v&&!_sa[k])keep[k]=v; });
-        if(Object.keys(keep).length){ form.mStash=form.mStash||{}; form.mStash[memberOf(key)+'|'+_fam]={gid:_sg.id,m:keep}; } } }catch(e){}
+        if(Object.keys(keep).length){ form.mStash=form.mStash||{}; form.mStash[memberOf(key)+'|'+_fam]={gid:_sg.id,m:keep}; } }
+      const _L=String(_sm.L||'').trim(); if(_sg&&lenGroup(_sg)&&_L&&!_sa.L){ form.mStash=form.mStash||{}; form.mStash[memberOf(key)+'|len']={L:_L}; } }catch(e){}
     delete form.m[key]; delete form.design[key];
     if(form.itemPhotos)delete form.itemPhotos[key];
     if(form.itemVoice)delete form.itemVoice[key];
@@ -24904,6 +24907,8 @@ function toggleItem(key){_sheetScroll=$('#sheet')?$('#sheet').scrollTop:0;captur
   renderForm();}
 
 /* live prefill: copy BODY columns (not length) from any same-category garment already filled */
+const LEN_SAME={coat:1,shirt:1,jacket:1,jodhpuri:1,waistcoat:0};
+function lenGroup(g){ return !!g&&(!!LEN_SAME[g.id]||(g.cat!=null&&/(bomber|jodhpuri|^coat$|^shirt$|^jacket$)/i.test(String(g.n||''))&&famOf(g)==='upper')); }
 function prefillGarment(key){
   const f=form,g=G(key); if(!g)return; const common=commonOf(g); if(!f.m[key])f.m[key]={};
   const mid=memberOf(key), gid=g.id;
@@ -24928,6 +24933,13 @@ function prefillGarment(key){
   }
   /* v1012 — body figures of a piece he just took OFF this order (same person, same family) — today's naap beats the old file */
   try{ const st=(f.mStash||{})[mid+'|'+famOf(g)]; if(st&&st.m){ common.forEach(k=>{ if(st.m[k])putDeriv(k,st.m[k],st.gid); }); } }catch(e){}
+  /* v1013 — HIS 13 Dec: "coat, shirt, bomber jacket, jodhpuri — sabka length ek hi hota hai; edit karna hua to kar denge."
+     So Length is carried between these short upper pieces (same person), marked carried-over so it is checked, and editable.
+     Long pieces (kurta, sherwani, achkan, indo-western) are NOT in the group — their length is a different thing.
+     The shirt = coat + 1 link above still wins when a coat is present. */
+  try{ if(lenGroup(g)&&!f.m[key].L){
+    for(const ok of f.items){ if(ok===key||memberOf(ok)!==mid)continue; const og=G(ok); if(!og||!lenGroup(og))continue; const v=(f.m[ok]||{}).L; if(v){ putRaw('L',v); break; } }
+    if(!f.m[key].L){ const st=(f.mStash||{})[mid+'|len']; if(st&&st.L)putRaw('L',st.L); } } }catch(e){}
   // the saved customer's own measurements only help the first (main) member
   const isMain = !mid || (f.members&&f.members[0]&&f.members[0].id===mid);
   if(isMain && f.customerId){const c=custById(f.customerId); if(c&&c.m){
@@ -48369,7 +48381,8 @@ function measFormSheet(cid){
     <p class="hint" style="margin:0 0 8px">${t('mf_pick')}</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">${gs.map(chip).join('')}</div>
     <div class="modal-actions"><button class="btn ghost" onclick="closeSheet()">${t('close')}</button>
-      <button class="btn primary" onclick="measFormPrint()">🖨 ${t('mf_print')}</button></div>
+      <button class="btn ghost" onclick="measFormPrint()">🖨 ${t('mf_print')}</button>
+      <button class="btn primary" onclick="measFormShare()">💬 ${t('mf_share')}</button></div>
     <div class="fab-pad"></div>`;
   showSheet();
 }
@@ -48393,6 +48406,38 @@ function measFormHTML(ids,c){
     <div class="sub" style="font-weight:bold;color:#111;font-size:14px">MEASUREMENT FORM</div>
     <div class="id"><div><span>Name</span><br>${e(c&&c.name||'')}</div><div><span>Phone</span><br>${e(c&&c.phone||'')}</div><div><span>Date</span></div></div>
     ${blocks}</body></html>`;
+}
+/* v1014 — HIS 13 Dec: "3 dots me measurement performa — click kiya aur WhatsApp kar dun jisko chahun." The same page drawn as a picture,
+   handed to the phone's share sheet (WhatsApp is in it); no share sheet → the picture is saved to the device. */
+function measFormCanvas(ids,c){
+  const si=DB.shopInfo||{}, W=1240, M=50, cols=4, gap=16, cw=(W-2*M-gap*(cols-1))/cols;
+  const gs=ids.map(id=>allItems().find(x=>x.id===id)).filter(Boolean).map(g=>({g,cols:vcols(g)}));
+  const gh=x=>56+Math.ceil(x.cols.length/cols)*92+86;
+  let H=M+250; gs.forEach(x=>{ H+=gh(x)+18; }); H+=M;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const k=cv.getContext('2d');
+  k.fillStyle='#fff'; k.fillRect(0,0,W,H); k.fillStyle='#111'; k.textAlign='center';
+  k.font='bold 46px Arial'; k.fillText(String(si.name||''),W/2,M+40);
+  k.font='22px Arial'; k.fillStyle='#555'; k.fillText([si.address,si.phone].filter(Boolean).join(' · '),W/2,M+76);
+  k.fillStyle='#111'; k.font='bold 30px Arial'; k.fillText('MEASUREMENT FORM',W/2,M+126);
+  k.textAlign='left'; k.font='22px Arial'; k.fillStyle='#555';
+  const idw=(W-2*M-2*30)/3; [['Name',c&&c.name],['Phone',c&&c.phone],['Date','']].forEach((a,i)=>{ const x=M+i*(idw+30); k.fillStyle='#555'; k.font='20px Arial'; k.fillText(a[0],x,M+176); k.fillStyle='#111'; k.font='26px Arial'; k.fillText(String(a[1]||''),x+70,M+176); k.strokeStyle='#111'; k.lineWidth=2; k.beginPath(); k.moveTo(x,M+186); k.lineTo(x+idw,M+186); k.stroke(); });
+  let y=M+230;
+  gs.forEach(x=>{ const h=gh(x); k.strokeStyle='#111'; k.lineWidth=2; k.strokeRect(M,y,W-2*M,h);
+    k.fillStyle='#111'; k.font='bold 30px Arial'; k.fillText(String(x.g.n||''),M+18,y+40);
+    x.cols.forEach((col,i)=>{ const cx=M+18+(i%cols)*((W-2*M-36-gap*(cols-1))/cols+gap), cy=y+62+Math.floor(i/cols)*92, w=(W-2*M-36-gap*(cols-1))/cols;
+      k.fillStyle='#444'; k.font='20px Arial'; let lb=String(col.n||''); while(lb.length>2&&k.measureText(lb).width>w)lb=lb.slice(0,-1); k.fillText(lb,cx,cy+16);
+      k.strokeStyle='#777'; k.lineWidth=1.5; k.strokeRect(cx,cy+24,w,46); });
+    const ny=y+62+Math.ceil(x.cols.length/cols)*92; k.fillStyle='#444'; k.font='20px Arial'; k.fillText('Notes',M+18,ny+14); k.strokeStyle='#777'; k.strokeRect(M+18,ny+22,W-2*M-36,46);
+    y+=h+18; });
+  return cv; }
+async function measFormShare(){
+  const ids=Object.keys(_mfSel).filter(k=>_mfSel[k]);
+  if(!ids.length){ toast(t('mf_none'),'bad'); return; }
+  const c=_mfCid?custById(_mfCid):null; const cv=measFormCanvas(ids,c);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png')); if(!blob){ toast(t('pdf_failed'),'bad'); return; }
+  const file=new File([blob],'Measurement-form.png',{type:'image/png'});
+  try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'Measurement form'}); return; } }catch(e){ if(e&&e.name==='AbortError')return; }
+  try{ bkDownload(file,file.name); toast(t('pdf_saved'),'ok'); }catch(e){}
 }
 function measFormPrint(){
   const ids=Object.keys(_mfSel).filter(k=>_mfSel[k]);
