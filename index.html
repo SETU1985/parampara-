@@ -1395,7 +1395,7 @@
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1009</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1012</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -3770,6 +3770,8 @@ dl_show_hidden:'Show hidden ({n})',
   kr_go:'Take back {n} {n|piece|pieces}', kr_done:'{n} {n|piece|pieces} taken back',
   kr_done_left:'{n} taken back · {r} still with him',
   kr_next:'{a} done ✓ → {b} · {n}', kr_all_done:'All work is back ✓',
+  sy_title:'Live sync', sy_join_q:'Join live sync?', sy_join_msg:'This device and the cloud will be merged. Records only one side has are added to both. Records both sides have are taken from the cloud.', sy_join_yes:'Join', sy_st_off:'Off', sy_st_conn:'Connecting…', sy_st_live:'Live', sy_st_paused:'Paused — {n} records are missing here', sy_st_err:'Not connected',
+  mf_title:'Blank measurement form', mf_pick:'Pick the pieces', mf_print:'Print / PDF', mf_none:'Pick at least one piece',
   lg_rename_src:'Rename this on its own screen — account, karigar, staff or customer',
   pty_kar:'Karigar payable', pty_stf:'Staff payable', pty_more:'Show {n} more',
   fu_search:'Search name, phone or amount...', fu_more:'{n} more — search to find them',
@@ -6236,6 +6238,8 @@ dl_show_hidden:'छुपे हुए दिखाएँ ({n})',
   kr_go:'{n} पीस वापस लें', kr_done:'{n} पीस वापस लिए',
   kr_done_left:'{n} वापस लिए · {r} अब भी उसके पास',
   kr_next:'{a} पूरा ✓ → {b} · {n}', kr_all_done:'सारा माल वापस आ गया ✓',
+  sy_title:'लाइव सिंक', sy_join_q:'लाइव सिंक जोड़ें?', sy_join_msg:'यह डिवाइस और क्लाउड का डेटा मिलाया जाएगा। जो रिकॉर्ड सिर्फ एक तरफ है वह दोनों जगह जुड़ेगा। जो दोनों जगह है वह क्लाउड से लिया जाएगा।', sy_join_yes:'जोड़ें', sy_st_off:'बंद', sy_st_conn:'जुड़ रहा है…', sy_st_live:'चालू', sy_st_paused:'रुका — {n} रिकॉर्ड यहाँ कम हैं', sy_st_err:'जुड़ा नहीं',
+  mf_title:'खाली नाप फॉर्म', mf_pick:'पीस चुनें', mf_print:'प्रिंट / PDF', mf_none:'कम से कम एक पीस चुनें',
   lg_rename_src:'ये नाम इसकी अपनी स्क्रीन से बदलिए — खाता, कारीगर, स्टाफ़ या ग्राहक',
   pty_kar:'कारीगर को देने हैं', pty_stf:'स्टाफ़ को देने हैं', pty_more:'और {n} दिखाएँ',
   fu_search:'नाम, फ़ोन या रकम खोजें…', fu_more:'{n} और — खोजिए',
@@ -7139,7 +7143,8 @@ function save(oid){ aiDirty();
   _uiEcho=setTimeout(()=>{ try{ if(!sheetIsOpen())refreshBehind(); }catch(e){} },180);
   /* v631: and the cloud is told, quietly and late. Debounced, so a run of twenty saves
      sends once; silent, so a shop with no internet never sees a failure it cannot act on. */
-  try{ clPushSoon(6000); }catch(e){}
+  try{ if(!_syApplying)clPushSoon(6000); }catch(e){}
+  try{ if(!_syApplying)sySoon(); }catch(e){}   /* v1010 */
   try{ autoBackupSoon(); }catch(e){}      /* v574: something was written — the day's backup is due */
   clearTimeout(_dbTimer);
   _dbTimer=setTimeout(flushDB,400);
@@ -19873,7 +19878,8 @@ function menuHome(){
       row('➕',t('mst_add_new'),"mastersHome()"),
       row('📦',t('item_master'),"itemMaster()"),
       row('🧩',t('garment_master'),"garmentMaster()"),
-      row('📏',t('ms_title'),"measRangeEdit()")])}
+      row('📏',t('ms_title'),"measRangeEdit()"),
+      row('🖨',t('mf_title'),"measFormSheet('')")])}
     ${sec('👥 '+t('pty_hub_title'),[
       row('👥',t('pty_hub_title'),"partyHub()")])}
     ${/* ══════════ v492 — THE LEDGER HAD NO DOOR ══════════
@@ -21263,7 +21269,7 @@ function openCustomer(id){
     ${/* v883 — HIS 16 Oct: "Cash mein kiska measurement add kar sakta hoon?" A walk-in name (Cash, Walk-in, Counter)
          is not a person: no measurements, no orders section — only its bills. */''}
     ${custWalkIn(c)?'':`<div class="section-h" style="display:flex;justify-content:space-between;align-items:center">${t('meas_title')}
-      ${/* v970: two buttons did one job ("+ Add measurements" and "Take measurements"); one stays */''}<span style="display:flex;gap:6px"><button class="btn sm primary" style="padding:5px 12px;min-height:44px" onclick="openNaapForm('${id}')">📏 ${t('nf_take')}</button></span></div>
+      ${/* v970: two buttons did one job ("+ Add measurements" and "Take measurements"); one stays */''}<span style="display:flex;gap:6px"><button class="btn sm primary" style="padding:5px 12px;min-height:44px" onclick="openNaapForm('${id}')">📏 ${t('nf_take')}</button><button class="btn sm ghost" style="padding:5px 12px;min-height:44px" onclick="measFormSheet('${jq(id)}')">🖨</button></span></div>
     ${Object.keys(c.m||{}).length?`<button class="btn ghost block" style="margin:0 0 10px;min-height:46px" onclick="custMeasSend('${jq(id)}')">📤 ${t('cm_send')}</button>`:''}
     ${blocks||`<p class="hint">${t('cu_meas_none')}</p>`}`}
     ${(custWalkIn(c)||!tailorOn())&&!orders.length?'':`<div class="section-h">${t('cust_orders')} (${orders.length})</div>
@@ -24803,6 +24809,12 @@ function removeItem(key){
       photos:(form.itemPhotos||{})[key], voice:(form.itemVoice||{})[key],
       notes:(form.itemNotes||{})[key], variant:(form.variant||{})[key],
       auto:(form.mAuto||{})[key] };
+    /* v1012 — HIS 12 Dec: suit → coat measured, coat taken off, Bomber Jacket ticked instead: only Hip came, the rest was gone.
+       Fault: "the body figures lived only inside the piece, so taking the piece off threw away the one thing the next upper piece
+       copies from". The figures HE typed (not carried-over ones) are kept per person and family; prefillGarment reads them. */
+    try{ const _sg=G(key), _sm=(form.m||{})[key]||{}, _sa=(form.mAuto||{})[key]||{}; const _fam=famOf(_sg);
+      if(_sg&&(_fam==='upper'||_fam==='lower')){ const keep={}; commonOf(_sg).forEach(k=>{ const v=String(_sm[k]||'').trim(); if(v&&!_sa[k])keep[k]=v; });
+        if(Object.keys(keep).length){ form.mStash=form.mStash||{}; form.mStash[memberOf(key)+'|'+_fam]={gid:_sg.id,m:keep}; } } }catch(e){}
     delete form.m[key]; delete form.design[key];
     if(form.itemPhotos)delete form.itemPhotos[key];
     if(form.itemVoice)delete form.itemVoice[key];
@@ -24914,6 +24926,8 @@ function prefillGarment(key){
     else { GLOBAL_MEAS.forEach(k=>{if(f.m[ok][k])putDeriv(k,f.m[ok][k],og.id);}); }   // Hip flows upper<->lower
     const ln=LEN_LINK[gid]; if(ln&&og.id===ln.from&&f.m[ok][ln.k]){ const n=parseMeas(f.m[ok][ln.k]); if(n!=null)putRaw(ln.k,fmtMeas(n+ln.d)); }   /* v909 */
   }
+  /* v1012 — body figures of a piece he just took OFF this order (same person, same family) — today's naap beats the old file */
+  try{ const st=(f.mStash||{})[mid+'|'+famOf(g)]; if(st&&st.m){ common.forEach(k=>{ if(st.m[k])putDeriv(k,st.m[k],st.gid); }); } }catch(e){}
   // the saved customer's own measurements only help the first (main) member
   const isMain = !mid || (f.members&&f.members[0]&&f.members[0].id===mid);
   if(isMain && f.customerId){const c=custById(f.customerId); if(c&&c.m){
@@ -48207,7 +48221,8 @@ function clLoad(){
     _clFns={app,auth,fs};
     auth.onAuthStateChanged(_clAuth,u=>{ _clUser=u||null; _clKnown=1; clSetSeen(!!u);
       try{ if(_sheetCur===cloudScreen)cloudScreen(); }catch(e){}
-      if(u)clPushSoon(300); });
+      if(u)clPushSoon(300);
+      try{ if(u&&syOn())syStart(); else if(!u)syStop(); }catch(e){} });
     return _clFns;
   })().catch(e=>{ _clLoading=null; throw e; });
   return _clLoading;
@@ -48317,6 +48332,203 @@ async function clPull(){
   }catch(e){ toast(t('cl_load_fail'),'bad'); }
 }
 
+/* ══════════ v1010 — LIVE SYNC: EVERY RECORD TRAVELS ALONE ══════════
+   HIS 12 Dec: "mera mobile, staff ke mobile aur laptop — sab par ek saath, jaise Vyapar."
+   The ☁️ button above sends the WHOLE book as one lump and downloading is by hand, so two devices would bury each
+   other. This layer sends only what changed, one record at a time, and every other device applies it.
+   Four kinds of cloud document:
+     r  one record of an array whose rows carry an id (orders, customers, ledger, thaans …)
+     e  one entry of a map (attend, docSeq, shopInfo …) — so two people changing different entries both survive
+     v  a whole small value (an array with no ids) — the later write wins
+     s  a counter (payVchSeq) — the larger number wins
+   Rules that protect the books:
+   · a record changed HERE and not yet sent is never replaced by a cloud copy — the next send carries it;
+   · a record changed on both sides at once: the later save wins (local clock), nothing is merged half-and-half;
+   · the very first time this device meets the cloud, a cloud copy replaces a different local one, and the local copy is
+     kept in pb_sy_conf so nothing is lost;
+   · a deletion travels as a tombstone — but if this device suddenly misses many records (a smaller backup restored),
+     sync PAUSES instead of deleting them everywhere;
+   · applying a cloud change never fires a send back (no echo), and never redraws a screen he is typing in (save()
+     already leaves open sheets alone).
+   The whole transport is one small object (push / listen) so the logic is tested against a fake cloud, with two
+   real browsers, without Firebase. */
+
+/* ══════════ v1011 — BLANK MEASUREMENT FORM ══════════
+   HIS 12 Dec: "kisi ko measurement ka performa dena hai — app me kuch arrangement hai?" There was none.
+   Pick the pieces, press one button: a clean page (shop name, name / phone / date, one box per measurement of each piece)
+   to print or save as PDF and hand over. The boxes are the SAME list the app measures with (vcols), so a field he renamed
+   or hid in ⚙️ Fields is renamed or hidden here too. Nothing is saved — it is a blank paper. */
+let _mfSel={}, _mfCid='';
+function measFormSheet(cid){
+  if(typeof cid==='string')_mfCid=cid; else if(cid===undefined)_mfCid=_mfCid;
+  sheetAt(measFormSheet);
+  const gs=allItems().filter(g=>{ try{ return vcols(g).length>0; }catch(e){ return false; } });
+  const chip=g=>`<button class="chip ${_mfSel[g.id]?'on':''}" data-mf="${esc(g.id)}" onclick="mfTog('${jq(g.id)}',this)" style="min-height:44px">${g.ico||''} ${esc(g.n)}</button>`;
+  $('#sheet').innerHTML=`<div class="grip"></div>
+    <h2 style="margin-bottom:10px">🖨 ${t('mf_title')}</h2>
+    <p class="hint" style="margin:0 0 8px">${t('mf_pick')}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">${gs.map(chip).join('')}</div>
+    <div class="modal-actions"><button class="btn ghost" onclick="closeSheet()">${t('close')}</button>
+      <button class="btn primary" onclick="measFormPrint()">🖨 ${t('mf_print')}</button></div>
+    <div class="fab-pad"></div>`;
+  showSheet();
+}
+function mfTog(id,el){ _mfSel[id]=!_mfSel[id]; if(el)el.classList.toggle('on',!!_mfSel[id]); }
+function measFormHTML(ids,c){
+  const si=DB.shopInfo||{}; const e=x=>esc(String(x==null?'':x));
+  const blocks=ids.map(id=>{ const g=allItems().find(x=>x.id===id); if(!g)return '';
+    const cols=vcols(g);
+    return `<div class="g"><h3>${e(g.n)}</h3><div class="grid">${cols.map(k=>`<div class="f"><span>${e(k.n)}</span><i></i></div>`).join('')}</div>
+      <div class="f wide"><span>Notes</span><i></i></div></div>`; }).join('');
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Measurement form</title><style>
+    @page{size:A4;margin:12mm} *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0;font-size:13px}
+    h1{margin:0;font-size:22px;text-align:center} .sub{text-align:center;color:#555;margin:2px 0 10px;font-size:12px}
+    .id{display:flex;gap:14px;margin:10px 0 14px} .id div{flex:1;border-bottom:1px solid #111;padding:6px 0 2px;min-height:26px}
+    .id span{color:#555;font-size:11px} .g{border:1px solid #111;border-radius:6px;padding:8px 10px;margin-bottom:10px;break-inside:avoid}
+    h3{margin:0 0 6px;font-size:15px} .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px}
+    .f{display:flex;flex-direction:column;gap:2px} .f span{font-size:11px;color:#444} .f i{display:block;height:24px;border:1px solid #777;border-radius:3px}
+    .f.wide{margin-top:8px} .f.wide i{height:30px}
+  </style></head><body>
+    <h1>${e(si.name||'')}</h1><div class="sub">${e([si.address,si.phone].filter(Boolean).join(' · '))}</div>
+    <div class="sub" style="font-weight:bold;color:#111;font-size:14px">MEASUREMENT FORM</div>
+    <div class="id"><div><span>Name</span><br>${e(c&&c.name||'')}</div><div><span>Phone</span><br>${e(c&&c.phone||'')}</div><div><span>Date</span></div></div>
+    ${blocks}</body></html>`;
+}
+function measFormPrint(){
+  const ids=Object.keys(_mfSel).filter(k=>_mfSel[k]);
+  if(!ids.length){ toast(t('mf_none'),'bad'); return; }
+  const c=_mfCid?custById(_mfCid):null;
+  const ifr=document.createElement('iframe'); ifr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+  document.body.appendChild(ifr); const d=ifr.contentWindow.document; d.open(); d.write(measFormHTML(ids,c)); d.close();
+  setTimeout(()=>{ try{ ifr.contentWindow.focus(); ifr.contentWindow.print(); }catch(e){} setTimeout(()=>ifr.remove(),2000); },400);
+}
+
+let _syApplying=false, _sySt=null, _syBusy=false, _syT=null, _syTr=null, _syUnsub=null, _syListening=false,
+    _syReady=false, _syStat='off', _syPausedN=0, _syTick=null, _syStSaveT=null;
+const SY_MAX={docSeq:1}, SY_SMAX={payVchSeq:1,payVchSeqIn:1}, SY_SKIP={lastVer:1,bkSent:1,meta:1};
+function syHash(s){ let h1=0xdeadbeef,h2=0x41c6ce57; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); h1=Math.imul(h1^c,2654435761); h2=Math.imul(h2^c,1597334677); }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36); }
+function sySt(){ if(_sySt)return _sySt;
+  try{ const s=JSON.parse(localStorage.getItem('pb_sy')||'null'); if(s&&s.h){ _sySt=s; return s; } }catch(e){}
+  _sySt={on:0,dev:'d'+(()=>{ try{ return Array.from(crypto.getRandomValues(new Uint8Array(6))).map(x=>x.toString(36)).join(''); }catch(e){ return Math.random().toString(36).slice(2,9)+Date.now().toString(36); } })(),cur:0,h:{},kinds:{}}; return _sySt; }
+function sySaveSt(){ try{ localStorage.setItem('pb_sy',JSON.stringify(sySt())); }catch(e){} }
+function sySaveStLate(){ clearTimeout(_syStSaveT); _syStSaveT=setTimeout(sySaveSt,1200); }   /* after flushDB (400ms) has written the book */
+function syOn(){ return !!sySt().on; }
+function syParse(id){ const p=String(id).split('~'); return {t:p[0],k:p[1],i:decodeURIComponent(p.slice(2).join('~'))}; }
+function syIsIdArr(v){ return Array.isArray(v)&&v.length>0&&v.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&x.id!=null&&x.id!==''); }
+function syCollect(){
+  const st=sySt(), out=new Map();
+  Object.keys(DB).forEach(k=>{
+    if(SY_SKIP[k]||k.indexOf('~')>=0)return; const v=DB[k];
+    if(Array.isArray(v)){
+      if(syIsIdArr(v)||st.kinds[k]==='r'){ st.kinds[k]='r';
+        v.forEach(r=>{ if(r&&typeof r==='object'&&r.id!=null&&r.id!==''){ const i=String(r.id); out.set('r~'+k+'~'+encodeURIComponent(i),{k,t:'r',i,d:JSON.stringify(r)}); } }); }
+      else out.set('v~'+k,{k,t:'v',i:'',d:JSON.stringify(v)});
+    }else if(v&&typeof v==='object'){
+      Object.keys(v).forEach(ek=>{ out.set('e~'+k+'~'+encodeURIComponent(ek),{k,t:'e',i:ek,d:JSON.stringify(v[ek])}); });
+    }else if(typeof v==='number'&&SY_SMAX[k]){ out.set('s~'+k,{k,t:'s',i:'',d:String(v)}); }
+  });
+  return out; }
+function syLocal(t,k,i){
+  const v=DB[k];
+  if(t==='r'){ if(!Array.isArray(v))return null; const r=v.find(x=>x&&String(x.id)===i); return r?JSON.stringify(r):null; }
+  if(t==='e'){ return (v&&typeof v==='object'&&!Array.isArray(v)&&Object.prototype.hasOwnProperty.call(v,i))?JSON.stringify(v[i]):null; }
+  if(t==='v')return v===undefined?null:JSON.stringify(v);
+  if(t==='s')return typeof v==='number'?String(v):null;
+  return null; }
+function syWrite(r){      /* put one cloud document into DB */
+  const {t,k,i}=r; let val; if(!r.x){ try{ val=JSON.parse(r.d); }catch(e){ return false; } }
+  if(t==='r'){ if(!Array.isArray(DB[k]))DB[k]=[]; const a=DB[k]; const ix=a.findIndex(x=>x&&String(x.id)===i);
+    if(r.x){ if(ix>=0)a.splice(ix,1); } else if(ix>=0)a[ix]=val; else a.push(val);
+    /* tell the writer this record is already as the cloud has it — else it stamps a new updatedAt and sends it straight back */
+    try{ if(_fpMap){ const fk=k+'\u0001'+i; if(r.x)_fpMap.delete(fk); else _fpMap.set(fk,JSON.stringify(val)); } }catch(e){} }
+  else if(t==='e'){ if(!DB[k]||typeof DB[k]!=='object'||Array.isArray(DB[k]))DB[k]={}; if(r.x)delete DB[k][i]; else DB[k][i]=val; }
+  else if(t==='v'){ if(r.x)delete DB[k]; else DB[k]=val; }
+  else if(t==='s'){ if(!r.x)DB[k]=val; }
+  return true; }
+let _syConfBuf=[];
+function syConflict(r,loc){ _syConfBuf.push({at:Date.now(),id:r.id,d:String(loc).slice(0,8000)}); }   /* written once per batch, last 60 kept */
+function syConfFlush(){ if(!_syConfBuf.length)return; try{ const a=JSON.parse(localStorage.getItem('pb_sy_conf')||'[]').concat(_syConfBuf.slice(-60)); while(a.length>60)a.shift(); localStorage.setItem('pb_sy_conf',JSON.stringify(a)); }catch(e){} _syConfBuf=[]; }
+function syApply(docs){
+  const st=sySt(); let n=0;
+  (docs||[]).forEach(r=>{
+    if(!r||!r.id||r.v===st.dev)return;
+    if(r.s&&r.s>st.cur)st.cur=r.s;
+    const rs=r.x?null:String(r.d); const loc=syLocal(r.t,r.k,r.i); const h=st.h[r.id];
+    const hh=rs==null?'':syHash(rs);
+    if(loc===rs){ st.h[r.id]=[hh,r.u,r.x?1:0]; return; }
+    const isMax=(r.t==='e'&&SY_MAX[r.k])||r.t==='s';
+    if(isMax){ const a=+loc||0,b=+rs||0; if(b>a){ if(syWrite(Object.assign({},r))){ n++; } } st.h[r.id]=[hh,r.u,0]; return; }
+    const dirty=h?(loc==null?!h[2]:syHash(loc)!==h[0]):false;     /* changed here since it last matched the cloud */
+    if(dirty)return;                                              /* ours is newer and waiting to be sent */
+    if(!h&&loc!=null)syConflict(r,loc);                           /* first meeting: cloud wins, local copy kept aside */
+    if(syWrite(r)){ st.h[r.id]=[hh,r.u,r.x?1:0]; n++; }
+  });
+  syConfFlush();
+  if(n){ _syApplying=true; try{ save(); }catch(e){} finally{ _syApplying=false; } }
+  sySaveStLate();
+  return n; }
+function syDiff(){
+  const st=sySt(), cur=syCollect(), up=[], del=[];
+  cur.forEach((o,id)=>{ o.hash=syHash(o.d); const h=st.h[id]; if(!h||h[0]!==o.hash)up.push([id,o]); });
+  const kn={}, dn={}; Object.keys(st.h).forEach(id=>{ if(!st.h[id][2]){ const k=id.split('~')[1]; kn[k]=(kn[k]||0)+1; if(!cur.has(id)){ del.push(id); dn[k]=(dn[k]||0)+1; } } });
+  /* a normal day deletes a handful. A quarter of one list vanishing at once is a smaller backup restored or a bad screen — stop, do not tell the cloud */
+  for(const k in dn){ if(dn[k]>Math.max(20,Math.floor(kn[k]*0.25)))return {paused:true,n:dn[k]}; }
+  return {up,del}; }
+async function syPush(){
+  if(_syBusy||!_syReady||!syOn()||!_syTr)return;
+  if(_dbReadFailed||_schemaNewer)return;
+  _syBusy=true;
+  try{
+    const d=syDiff();
+    if(d.paused){ _syStat='paused'; _syPausedN=d.n; syRedraw(); return; }
+    if(_syStat==='paused'){ _syStat='live'; }
+    const st=sySt(), now=Date.now(), docs=[];
+    d.up.forEach(([id,o])=>{ if(o.d.length>900000)return; docs.push({id,k:o.k,t:o.t,i:o.i,d:o.d,x:0,u:now,v:st.dev}); });
+    d.del.forEach(id=>{ const p=syParse(id); docs.push({id,k:p.k,t:p.t,i:p.i,d:'',x:1,u:now,v:st.dev}); });
+    for(let a=0;a<docs.length;a+=300){ const ch=docs.slice(a,a+300); await _syTr.push(ch);
+      ch.forEach(x=>{ st.h[x.id]=[x.x?'':syHash(x.d),x.u,x.x?1:0]; }); }
+    if(docs.length){ sySaveSt(); if(_syStat!=='live'){ _syStat='live'; } try{ localStorage.setItem('pb_sy_at',String(now)); }catch(e){} syRedraw(); }
+  }catch(e){ _syStat='error'; syRedraw(); }
+  finally{ _syBusy=false; } }
+function sySoon(ms){ if(!syOn())return; clearTimeout(_syT); _syT=setTimeout(()=>{ syPush(); },ms==null?2000:ms); }
+function syRedraw(){ try{ if(_sheetCur===cloudScreen)cloudScreen(); }catch(e){} }
+async function syRealT(){
+  const {fs}=await clLoad(); const uid=_clUser.uid; const col=fs.collection(_clDb,'shops',uid,'rec');
+  return {
+    push:async docs=>{ const b=fs.writeBatch(_clDb);
+      docs.forEach(r=>{ b.set(fs.doc(col,r.id),{k:r.k,t:r.t,i:r.i,d:r.d,x:r.x,u:r.u,v:r.v,s:fs.serverTimestamp()}); }); await b.commit(); },
+    listen:(cursorMs,cb,err)=>{ const q=fs.query(col,fs.where('s','>',fs.Timestamp.fromMillis(cursorMs)));
+      return fs.onSnapshot(q,snap=>{ const docs=[];
+        snap.docChanges().forEach(c=>{ if(c.type==='removed')return; const x=c.doc.data(); if(!x||!x.s)return;
+          docs.push({id:c.doc.id,k:x.k,t:x.t,i:x.i,d:x.d,x:x.x,u:x.u,v:x.v,s:x.s.toMillis()}); });
+        cb(docs); },err); } }; }
+async function syStart(){
+  if(!syOn()||_syListening)return;
+  if(!_clUser)await clReady(); if(!_clUser)return;
+  if(_dbReadFailed||_schemaNewer)return;
+  _syListening=true; _syStat='connecting'; _syReady=false; syRedraw();
+  try{
+    _syTr=window.SY_T||await syRealT();
+    _syUnsub=_syTr.listen(Math.max(0,sySt().cur-600000),docs=>{
+      try{ syApply(docs); }catch(e){}
+      if(!_syReady){ _syReady=true; if(_syStat==='connecting')_syStat='live'; syRedraw(); }
+      sySoon(300); },
+      e=>{ _syStat='error'; _syListening=false; syRedraw(); });
+    clearInterval(_syTick); _syTick=setInterval(()=>{ if(syOn()&&_syReady)sySoon(0); },30000);
+  }catch(e){ _syStat='error'; _syListening=false; syRedraw(); } }
+function syStop(){ try{ if(_syUnsub)_syUnsub(); }catch(e){} _syUnsub=null; _syListening=false; _syReady=false; clearInterval(_syTick); _syStat='off'; syRedraw(); }
+function syToggle(){
+  if(syOn()){ sySt().on=0; sySaveSt(); syStop(); return; }
+  confirmModal('🔄 '+t('sy_join_q'), t('sy_join_msg'), ()=>{ closeModal(); sySt().on=1; sySaveSt(); syStart(); }, closeModal, {yes:t('sy_join_yes'), cls:'primary'}); }
+function syStatusText(){
+  if(!syOn())return t('sy_st_off');
+  if(_syStat==='paused')return t('sy_st_paused',{n:_syPausedN});
+  if(_syStat==='error')return t('sy_st_err');
+  if(_syStat==='connecting')return t('sy_st_conn');
+  return t('sy_st_live'); }
+
 /* ─── the screen ─── */
 async function cloudSignInGoogle(){
   try{ const {auth}=await clLoad();
@@ -48363,6 +48575,7 @@ function cloudScreen(){
            job it does when pressed, not the state it enters. */''}
       <button class="btn primary block" style="margin-bottom:8px" onclick="clPush(0)">☁️ ${t('cl_send_now')}</button>
       <button class="btn ghost block" style="margin-bottom:8px" onclick="cloudToggleAuto()">${clOn()?'✅':'⬜'} ${t('cl_auto')}</button>
+      <button class="btn ghost block" style="margin-bottom:8px" onclick="syToggle()">${syOn()?'✅':'⬜'} 🔄 ${t('sy_title')} · ${syStatusText()}</button>
       <p class="hint" style="margin:10px 2px">${t('cl_photos_soon')}</p>
       <button class="btn ghost block" style="margin-top:14px" onclick="cloudSignOut()">${t('cl_signout')}</button>
     `:waiting?`
