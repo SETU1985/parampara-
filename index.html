@@ -278,7 +278,7 @@ function pbDbName(base){ return window.PB_CO?base+'@'+window.PB_CO:base; }
   .vInput:focus{border-color:var(--saffron)}
   .mem-block{border:1px solid var(--line2); border-radius:14px; padding:12px; margin-bottom:12px; background:rgba(255,255,255,.012)}
   .mem-head{display:flex; align-items:center; gap:8px; margin-bottom:10px}
-  .mem-num{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--saffron);color:#1a1206;
+  .mem-num{min-width:26px;height:26px;flex:0 0 auto;padding:0 8px;border-radius:13px;white-space:nowrap;background:var(--saffron);color:#1a1206;
     font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
   .mem-name{flex:2;min-width:0;background:var(--card);border:1px solid var(--line2);color:var(--txt);
     border-radius:9px;padding:9px 10px;font-size:14px;font-weight:700;outline:none}
@@ -776,8 +776,8 @@ function pbDbName(base){ return window.PB_CO?base+'@'+window.PB_CO:base; }
   .back{font-size:22px; padding:4px 6px; margin-left:-6px}
   .thumb{width:72px; height:72px; border-radius:var(--r2); object-fit:cover; border:1px solid var(--line2)}
   .ortab{width:100%;border-collapse:collapse;font-size:13px} .ortab th{background:var(--card2,rgba(127,127,127,.12));font-weight:800;padding:9px 8px;border:1px solid var(--line);white-space:nowrap} .ortab td{padding:9px 8px;border:1px solid var(--line);vertical-align:top} .ortab tfoot td{font-weight:800;background:var(--card2,rgba(127,127,127,.12))} .ortab tbody tr:active{background:rgba(245,166,35,.15)}
-  .thumb-wrap{position:relative; display:inline-block; padding-bottom:38px; margin-right:4px}
-  .thumb-x{position:absolute; top:auto; bottom:0; right:auto; left:50%; transform:translateX(-50%); width:40px; height:32px; border-radius:10px; background:var(--bad); color:#fff; font-size:14px; cursor:pointer; display:grid; place-items:center; border:2px solid var(--bg)}
+  .thumb-wrap{position:relative; display:inline-block; margin-right:4px}
+  .thumb-x{position:absolute; top:-8px; right:-8px; width:30px; height:30px; border-radius:50%; background:rgba(0,0,0,.72); color:#fff; font-size:0; cursor:pointer; display:grid; place-items:center; border:2px solid var(--bg)} .thumb-x::before{content:'\2715'; font-size:14px; font-weight:800}   /* v1035: small ✕, not a big red bin */
 
   .scrim{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:90; display:none; align-items:flex-end; justify-content:center}
   .scrim.show{display:flex; animation:fade .15s}
@@ -1059,7 +1059,8 @@ function pbDbName(base){ return window.PB_CO?base+'@'+window.PB_CO:base; }
   .ln-inc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0 0}
   .ln-inc:empty{display:none}
   .ln-inc .incl-lbl{font-size:11px;color:var(--mut)}
-  .ln-nums{display:grid;grid-template-columns:68px 56px minmax(0,1fr) auto;gap:6px;align-items:end;margin:8px 0 0 0}
+  .ln-who{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 2px 6px;padding:8px 10px;border-left:4px solid var(--saffron);background:var(--card2,rgba(0,0,0,.04));border-radius:8px;font-size:15px}
+  .ln-nums{display:grid;grid-template-columns:64px 72px minmax(0,1fr) auto;gap:6px;align-items:end;margin:8px 0 0 0}
   @media(min-width:600px){ .ln-nums{grid-template-columns:96px 90px 170px 1fr} }
   .ln-nums label{display:flex;flex-direction:column;min-width:0}
   .ln-nums label>span,.ln-amt>span{font-size:11px;color:var(--mut);line-height:1.2}
@@ -1410,13 +1411,15 @@ function pbDbName(base){ return window.PB_CO?base+'@'+window.PB_CO:base; }
 .od-rd-row:last-of-type{border-bottom:0}
 .tc-src.on{border-color:var(--saffron)!important}
 body.staff-mode nav button.add,body.staff-mode #nav-invoices,body.staff-mode #nav-menu{display:none!important}
+.od-rd-row .od-rd-all{display:none}.od-rd-row.open .od-rd-all{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.od-rd-row.open .od-rd-more{display:none}
+.od-flash{box-shadow:0 0 0 3px var(--saffron)!important;transition:box-shadow .3s}
 </style>
 </head>
 <body class="t-home">
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1032</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1037</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -2100,7 +2103,7 @@ const T={
   dg_lastbk:'Last backup file: {w}',
   dg_nobk:'No backup file has ever been taken from this device',
   dg_open:'Reset or replace book',
-  od_edit_no:'Change the order number',
+  od_fam_nos:'Family', ln_add_for:'Add item for {n}', ln_other:'Other items', ln_person:'For', od_edit_no:'Change the order number',
   rp_summary:'Sales summary',
   rps_summary_sec:'SUMMARY',
   om_title:'Measurements for this order', mm_every:'every order', mm_pin:'this order only',
@@ -2435,7 +2438,7 @@ const T={
   ki_qty:'Pieces', kr_came:'back', kr_now:'Came back now',
   rc2_due:'Balance due', rc2_adv:'Advance', rc2_clear:'Account settled', rc2_mode:'Mode', lg_stmt_pdf:'Statement PDF', kp_title:'Karigar payments', kw_title:'Karigar Work', ki_send_slip:'Send the slip (with measurements) to the karigar', ki_nocut_toast:'{n} {n|piece|pieces} went without cloth cut — see ✂️ To cut', tc_kar:'With karigar, cloth not cut', hd_nocut:'With karigar, cloth not cut',
   kr_notmade:'Came back unmade', kr_notmade_q:'It goes back to waiting, as before it was given.', kr_notmade_cloth:'It goes back to waiting, and {m} m goes back on roll {s}.', kr_notmade_yes:'Yes, take it back', ki_step1:'Choose the karigar', ki_step2:'Find the order and tick the pieces', ki_search_kar:'Karigar name', ki_check_n:'Check & issue ({n})', ki_left:'left',
-  ki_confirm_t:'Issue {n} to {k}?', ki_issue_go:'Issue {n}', ki_rate_later:'Rate (can add later)', ki_std:'Standard', kv_normal:'Normal', kv_add:'Add type', kv_name_ph:'e.g. Aster, Designer, Full fusing', kv_rate_opt:'Rate (optional)', kv_types:'Types & rates', kv_edit:'Edit', kv_which:'Which type?',  ki_pcs:'Pieces', ki_roll_none:'No roll with that number', kb_with_n:'holding {n}', ki_kar_rate:'Karigar ₹ / piece', ki_cloth_line:'Cloth: pick the roll only if you are cutting it now', kw_issue:'Issue work', kw_recv:'Receive work', kw_pay:'Pay karigar', kw_karigars:'Karigars',
+  ki_confirm_t:'Issue {n} to {k}?', ki_issue_go:'Issue {n}', ki_rate_later:'Rate (can add later)', ki_std:'Standard', kv_normal:'Normal', kv_add:'Add type', kv_name_ph:'e.g. Aster, Designer, Full fusing', kv_rate_opt:'Rate (optional)', kv_types:'Types & rates', kv_edit:'Edit', kv_which:'Which type?',  ki_pcs:'Pieces', ki_roll_none:'No roll with that number', kb_with_n:'{n} with him', ki_kar_rate:'Karigar ₹ / piece', ki_cloth_line:'Cloth: pick the roll only if you are cutting it now', kw_issue:'Issue work', kw_recv:'Receive work', kw_pay:'Pay karigar', kw_karigars:'Karigars',
   ki_steps:'1. Tick the pieces  →  2. Choose the karigar', ki_issue_all:'Issue all ({n})', ki_issue_one:'Issue', ki_more:'Show {n} more', ki_roll:'Roll (serial or cloth)', kp_find:'Karigar name', kp_none:'No payments in this period', kp_total:'Total paid', kp_month:'This month', kp_last:'Last month', kp_fy:'This FY', kp_all:'All',
   lo_title:'Find lost orders', lo_sub:'These orders were saved on this iPad but are not in the book now (and not in the Recycle bin). Bring back the ones that are real.', lo_bring:'Bring back', lo_none:'No lost orders found', lo_already:'Already in the book', lo_log:'Brought back (was lost)', lo_inv_clash:'bill {n} is also on another record — check it',
   oc_title:'The app is open in another window', oc_msg:'To keep your data safe only one copy works at a time. Tap reload — this copy will open with everything saved in the other.', oc_reload:'Reload',
@@ -2510,7 +2513,7 @@ const T={
   bk_word:'BACKUP',
   ki_k_silai:'Stitching', ki_k_emb:'Embroidery',
   ki_emb_hint:'Embroidery is priced on the work \u2014 fill the rate when it comes back.',
-  jr_title:'This piece so far', jr_now:'with {n} now', jr_since:'{n}d',
+  jr_title:'This piece so far', jr_now:'with {n} now', jr_since:'{n} days',
   pos_added_in:'added to the bill',
   sr_ot_days:'days', sr_ot_worth:'Overtime is worth',
   pn_ask_in:'Mark arrival at {t}?', pn_ask_out:'Mark leaving at {t}?',
@@ -3267,7 +3270,7 @@ const T={
   ki_by_order:'Grouped by order', ki_by_item:'Flat list', ki_pick_order:'tap to take all',
   ki_after:'after {n}',
   jw_title:'Karigar', jw_sub:'Every karigar, what he is holding, and what is waiting to go out.',
-  jw_holding:'holding {n} {n|piece|pieces}',
+  jw_holding:'{n} {n|piece|pieces} with him',
   stk_cut_items:'Which pieces is this cloth for?', stk_cut_items_hint:'Tick every piece cut from this roll — one cut covers all of them.',
   stk_cut_pick:'Tick at least one piece', cu_used_title:'Cloth used', cu_used_none:'No cloth issued against this order yet.',
   au_title:'Stock check & recovery', au_sub:'What is actually stored on this device, and what is missing.',
@@ -3439,7 +3442,7 @@ const T={
   ws_saved_t:'Bill {n} saved', ws_send:'Send on WhatsApp', ws_to:'to {p}', ws_later:'Not now', ws_need_no:'Customer mobile number',
   ws_q:'Send the bill to the customer on WhatsApp?', ws_bad_no:'Enter a 10-digit mobile number', ws_note_q:'Send it on WhatsApp?',
   mm_tile:'Fields', ew_back:'Your unfinished changes to order #{n} are back — Save to keep them', nm_warn:'No name for {p}. Tap Save again to keep it without a name.',
-  sh_body:'Body shape', sh_up:'Upper body shape', sh_lo:'Lower body shape', cp_title:'Cloth', cb_neg_since:'Below ₹0 since {d} — an entry is missing or in the wrong account. Tap to check that day', rm_to_stock:'Into readymade stock', rm_stk_item:'Item', rm_stk_size:'Size', rm_stk_need:'Write the item name', rm_stk_done:'{n} pcs into stock — {i}', rm_in_stock:'{n} pcs in readymade stock — {i}', rm_del_stk:'{n} pcs of {i} also come out of stock.', ocx_btn:'Mark these old orders delivered', ocx_none:'Nothing old is open', ocx_title:'Close old orders', ocx_msg:'{o} orders from before 10 Nov ({p} pieces) will be marked Delivered, on their own delivery date.', ocx_money:'Money is not touched — no payment, bill or balance changes.', ocx_due:'{m} still due on {n} of them stays in their accounts.', ocx_nobill:'{n} of them have no bill — they leave the "Bill not made" list.', ocx_go:'Mark {n} delivered', ocx_log:'Delivered (old order, closed together)', ocx_done:'{n} old orders marked delivered', dd_late:'{n}d late', rd_with:'With {k}', rd_since:'since {d}', rd_working:'Being made', rd_cloth_wait:'Cloth awaited from {p}', rd_cut_only:'Cloth cut, not given to a karigar', rd_not_given:'Not given to a karigar yet', rd_all_dlv:'All delivered', rd_all_ready:'All ready — in the shop', rd_in_shop:'{n} in the shop', cp_party_lbl:'From party: {p}', cp_party:'Order from party', cp_party_who:'Party', cp_party_ph:'Party name', cp_party_on:'Ordered on', cp_party_need:'Write the party name', tc_came:'Cloth came · Cut', tc_party:'Ordered', tc_s_shop:'Stock', tc_s_party:'Party', tc_s_cust:'Customer', tc_old:'{n} pieces of orders before 10 Nov are not shown — search to find them', cp_clear:'Remove', cp_none:'No cloth chosen', cp_cut:'Cut cloth', cp_mis_t:'Different cloth?', cp_said:'Order says', cp_giving:'giving', cp_mis_yes:'Yes, give this', cp_mis_no:'Change', ki_meas_only:'Send to karigar', ki_send_again:'Send to karigar again', ki_share_go:'Send measurements', ki_share_t:'Send on WhatsApp', tc_title:'To cut', tc_sub:'{n} pieces — cloth not cut yet', tc_shop:'Shop cloth', tc_cust:'Customer\'s cloth', tc_nocl:'No cloth chosen', tc_all:'All', tc_empty:'Nothing waiting to be cut', tc_mark:'Cut', tc_search:'Order no, name, piece, cloth', tc_marked:'{p} marked Cut', kr_back:'Cloth back (m)', kr_back_log:'cloth back', kr_back_big:'More cloth back than was cut', pv_inorder:'In order of', pp_noname:'No name', pp_name:'Name', ki_choose:'Choose karigar', ki_choose_n:'Choose karigar → {n}', ki_change:'Change', ki_k_alt_h:'Half alter', ki_k_alt_f:'Full alter', ki_alt_rate:'Rate when he brings it back', ki_undo_done:'{n} given to {k}', ki_take_back:'Wrong karigar — take back', ki_taken_back:'Taken back from {k}', ki_send_meas:'Send measurements to karigar', ki_print_slip:'Print slip', ki_with:'With {k} since {d}', ki_give_this:'Issue work', disc_recv:'Discount received', disc_allow:'Discount allowed', vch_disc_big:'Discount is more than the {m} still due', disc_need_bill:'A discount goes on a bill — make the bill first', vch_row_over:'A linked amount is more than that bill\'s due', vch_edit_kind:'This payment stays with a party. To make it an expense, delete it and enter it again.', ord_free:'Free / Ghar ka', ord_free_hint:'No bill reminder and no phone question for this order.', vch_title:'Payment', vch_disc:'Discount', vch_ref:'Ref No', vch_ref_ph:'Cheque / UPI no.', vch_link:'Link bills', vch_unused:'Unused', vch_linked:'Went to', vch_adv:'Advance — no bill yet', vch_open:'Opening balance', vch_join:'Join split payments', vch_join_none:'No split payments found', vch_join_btn:'Join as one', vch_joined:'{n} entries joined into one payment', vch_del_q:'Delete payment {a} to {p}? The bills it paid will show due again.', vch_over:'Linked more than paid + discount', vch_n_bills:'{n} linked · {a}', vch_auto:'Not linked: oldest bills first', vch_due:'Due', vch_bill:'Bill', vch_paid:'Paid', vch_total_set:'Paid + discount', vch_join_hint:'Same party, same day, same account. Join only the ones that were ONE payment.', mm_only:'{g} only', mm_sec_title:'Fields on this screen', st_row:'Status', st_set:'{s}: {n} pieces', od_add_piece:'Add piece', fz_similar:'Similar names', wk_back:'People & pieces', wk_stage3:'Last step',
+  sh_body:'Body shape', sh_up:'Upper body shape', sh_lo:'Lower body shape', cp_title:'Cloth', cb_neg_since:'Below ₹0 since {d} — an entry is missing or in the wrong account. Tap to check that day', rm_to_stock:'Into readymade stock', rm_stk_item:'Item', rm_stk_size:'Size', rm_stk_need:'Write the item name', rm_stk_done:'{n} pcs into stock — {i}', rm_in_stock:'{n} pcs in readymade stock — {i}', rm_del_stk:'{n} pcs of {i} also come out of stock.', ocx_btn:'Mark these old orders delivered', ocx_none:'Nothing old is open', ocx_title:'Close old orders', ocx_msg:'{o} orders from before 10 Nov ({p} pieces) will be marked Delivered, on their own delivery date.', ocx_money:'Money is not touched — no payment, bill or balance changes.', ocx_due:'{m} still due on {n} of them stays in their accounts.', ocx_nobill:'{n} of them have no bill — they leave the "Bill not made" list.', ocx_go:'Mark {n} delivered', ocx_log:'Delivered (old order, closed together)', ocx_done:'{n} old orders marked delivered', dd_late:'{n}d late', rd_with:'With {k}', rd_since:'since {d}', rd_working:'Being made', rd_cloth_wait:'Cloth awaited from {p}', rd_cut_only:'Cloth cut, not given to a karigar', rd_not_given:'Not given to a karigar yet', rd_all_dlv:'All delivered', rd_all_ready:'All ready — in the shop', rd_in_shop:'{n} in the shop', cp_party_lbl:'From party: {p}', cp_party:'Order from party', cp_party_who:'Party', cp_party_ph:'Party name', cp_party_on:'Ordered on', cp_party_need:'Write the party name', tc_came:'Cloth came · Cut', tc_party:'Ordered', tc_s_shop:'Stock', tc_s_party:'Party', tc_s_cust:'Customer', tc_old:'{n} pieces of orders before 10 Nov are not shown — search to find them', cp_clear:'Remove', cp_none:'No cloth chosen', cp_cut:'Cut cloth', cp_mis_t:'Different cloth?', cp_said:'Order says', cp_giving:'giving', cp_mis_yes:'Yes, give this', cp_mis_no:'Change', ki_meas_only:'Send to karigar', ki_send_again:'Send to karigar', pc_send:'Send', pc_s_meas:'Measurements + design', pc_s_cust:'Customer', pc_s_kar:'Karigar', pc_s_none:'Pick at least one', ki_share_go:'Send measurements', ki_share_t:'Send on WhatsApp', tc_title:'To cut', tc_sub:'{n} pieces — cloth not cut yet', tc_shop:'Shop cloth', tc_cust:'Customer\'s cloth', tc_nocl:'No cloth chosen', tc_all:'All', tc_empty:'Nothing waiting to be cut', tc_mark:'Cut', tc_search:'Order no, name, piece, cloth', tc_marked:'{p} marked Cut', kr_back:'Cloth back (m)', kr_back_log:'cloth back', kr_back_big:'More cloth back than was cut', pv_inorder:'In order of', pp_noname:'No name', pp_name:'Name', ki_choose:'Choose karigar', ki_choose_n:'Choose karigar → {n}', ki_change:'Change', ki_k_alt_h:'Half alter', ki_k_alt_f:'Full alter', ki_alt_rate:'Rate when he brings it back', ki_undo_done:'{n} given to {k}', ki_take_back:'Wrong karigar — take back', ki_taken_back:'Taken back from {k}', ki_send_meas:'Send measurements to karigar', ki_print_slip:'Print slip', ki_with:'With {k} since {d}', ki_give_this:'Issue work', disc_recv:'Discount received', disc_allow:'Discount allowed', vch_disc_big:'Discount is more than the {m} still due', disc_need_bill:'A discount goes on a bill — make the bill first', vch_row_over:'A linked amount is more than that bill\'s due', vch_edit_kind:'This payment stays with a party. To make it an expense, delete it and enter it again.', ord_free:'Free / Ghar ka', ord_free_hint:'No bill reminder and no phone question for this order.', vch_title:'Payment', vch_disc:'Discount', vch_ref:'Ref No', vch_ref_ph:'Cheque / UPI no.', vch_link:'Link bills', vch_unused:'Unused', vch_linked:'Went to', vch_adv:'Advance — no bill yet', vch_open:'Opening balance', vch_join:'Join split payments', vch_join_none:'No split payments found', vch_join_btn:'Join as one', vch_joined:'{n} entries joined into one payment', vch_del_q:'Delete payment {a} to {p}? The bills it paid will show due again.', vch_over:'Linked more than paid + discount', vch_n_bills:'{n} linked · {a}', vch_auto:'Not linked: oldest bills first', vch_due:'Due', vch_bill:'Bill', vch_paid:'Paid', vch_total_set:'Paid + discount', vch_join_hint:'Same party, same day, same account. Join only the ones that were ONE payment.', mm_only:'{g} only', mm_sec_title:'Fields on this screen', st_row:'Status', st_set:'{s}: {n} pieces', od_add_piece:'Add piece', fz_similar:'Similar names', wk_back:'People & pieces', wk_stage3:'Last step',
   wk_none:'Pick at least one item first', wk_pick_first:'Pick an item to begin',
   wk_no_cust:'No customer name yet',
   kx_title:'Payments not in a karigar account', kx_card:'{n} karigar payments (₹{a}) are not in any karigar account — link them', kx_link_all:'Link all ({n})', kx_none:'Every karigar payment is in his account', kx_choose:'Choose karigar', kx_done:'{n} payments linked', kx_from:'from', ex_karigar:'Karigar', ex_staff:'Staff', mm_off_t:'Body \u00B1 — {f}', mm_off_hint:'How much this garment differs from the body size. -0.5 = half inch less, 0.5 = half inch more. Empty = same as body.', lf_dict_ph:'Tap, then the keyboard mic: chest 29 forward chest 30', lf_dict_done:'{n} filled', due_lbl:'Due', due_none:'Nothing due', cz_title:'Customization', cz_speak:'Speak', cz_ph:'Everything the customer wants — buttons, collar, pocket, lining, work, fit… Tap 🎤 and keep talking.', t_ph_wait:'Photo still going in — saving the moment it is in', ki_cloth:'Cloth', od_group:'Send to order group', od_group_t:'One PDF of this order (measurements, photos, notes) + its recordings, to your WhatsApp group', og_making:'Making the order PDF…', ord_page:'Save · Order page', od_add_photo:'Add photo', od_pick_cloth:'Pick cloth', inv_oo_hint:'This customer has an order with no bill. Tap it to put this bill on that order — the order no. and delivery date then show on the bill. Amounts stay the same.', it_new:'New', gm_hint:'Your own garments and add-ons. Coat, Kurta, Pant and the rest: change their boxes from ⚙️ Fields while measuring.', od_s_cloth:'Cloth', od_s_log:'History', od_s_voice:'Voice notes', mm_off_bad:'Write a number like -0.5 or 1', lf_lengths:'Lengths', lf_body:'Body', lf_upper:'Upper body', lf_lower:'Lower body', lf_next_body:'Next: Body ›', lf_one_by_one:'Item by item', lf_back_len:'← Lengths', lf_hint:'Same for every piece. Change one piece later by tapping it.', mb_manage:'Manage', pu_no_gstin:'This supplier has no GSTIN saved — IGST / CGST cannot be set. Add GSTIN', ob_bill_items:'Bill items', ob_parts:'Parts of {n}', ob_cust_opt:'Old customer? Name or number', ob_no_parts:'No piece to measure', src_rename:'Rename', acc_upi_into:'Online (UPI) goes into', ln_del:'Remove', ord_add_item:'Add item', ord_done:'Done', ord_add_pick:'Which item?', pu_courier_gst:'GST on courier', pu_freight:'Freight / courier', pu_other:'Other charges', pu_chg_nogst:'No GST', bs_susp_jv:'Journal adjustments', cud_title:'Duplicate customers', cud_phone:'Same phone', cud_name:'Same name', cud_none:'No duplicate customers', cud_not:'Not the same', cud_join:'Join', cud_recs:'{n} records', cud_kept:'Marked as different people', date:'Date', pc_photos:'Photos', pc_voice:'Recordings', pc_note:'Notes', pc_rec:'Record', ln_acc:'Includes', ln_more:'More', ln_new_item:'Add new item “{n}”', ln_new_item0:'Add new item', ln_search:'Search item',
@@ -4585,7 +4588,7 @@ dl_show_hidden:'Show hidden ({n})',
   dg_lastbk:'आख़िरी बैकअप फ़ाइल: {w}',
   dg_nobk:'इस डिवाइस से कभी बैकअप फ़ाइल नहीं ली गई',
   dg_open:'किताब रीसेट / बदलें',
-  od_edit_no:'ऑर्डर नंबर बदलें',
+  od_fam_nos:'परिवार', ln_add_for:'{n} के लिए आइटम जोड़ें', ln_other:'बाकी आइटम', ln_person:'किसके लिए', od_edit_no:'ऑर्डर नंबर बदलें',
   rp_summary:'बिक्री का सार',
   rps_summary_sec:'सार',
   om_title:'इस ऑर्डर का नाप', mm_every:'हर ऑर्डर', mm_pin:'सिर्फ़ इस ऑर्डर में',
@@ -5914,7 +5917,7 @@ dl_show_hidden:'Show hidden ({n})',
   ws_saved_t:'बिल {n} सेव हुआ', ws_send:'व्हाट्सएप पर भेजें', ws_to:'{p} पर', ws_later:'अभी नहीं', ws_need_no:'ग्राहक का मोबाइल नंबर',
   ws_q:'ग्राहक को व्हाट्सएप पर बिल भेजें?', ws_bad_no:'10 अंकों का मोबाइल नंबर डालें', ws_note_q:'व्हाट्सएप पर भेजें?',
   mm_tile:'फ़ील्ड', ew_back:'ऑर्डर #{n} के अधूरे बदलाव वापस आ गए — रखने के लिए Save करें', nm_warn:'{p} का नाम नहीं है। बिना नाम रखना है तो Save फिर दबाएँ।',
-  sh_body:'बॉडी शेप', sh_up:'ऊपर की बॉडी शेप', sh_lo:'नीचे की बॉडी शेप', cp_title:'कपड़ा', cb_neg_since:'{d} से ₹0 से नीचे — कोई एंट्री छूटी है या गलत खाते में है। उस दिन को देखने के लिए टैप करें', rm_to_stock:'रेडीमेड स्टॉक में', rm_stk_item:'आइटम', rm_stk_size:'साइज़', rm_stk_need:'आइटम का नाम लिखें', rm_stk_done:'{n} पीस स्टॉक में — {i}', rm_in_stock:'{n} पीस रेडीमेड स्टॉक में — {i}', rm_del_stk:'{i} के {n} पीस स्टॉक से भी निकलेंगे।', ocx_btn:'ये पुराने ऑर्डर डिलीवर मार्क करें', ocx_none:'कोई पुराना ऑर्डर खुला नहीं', ocx_title:'पुराने ऑर्डर बंद करें', ocx_msg:'10 नवंबर से पहले के {o} ऑर्डर ({p} पीस) अपनी डिलीवरी तारीख़ पर डिलीवर मार्क होंगे।', ocx_money:'पैसे में कुछ नहीं बदलेगा — कोई पेमेंट, बिल या बाकी नहीं बदलेगा।', ocx_due:'इनमें से {n} पर {m} बाकी, उनके खाते में ही रहेगा।', ocx_nobill:'इनमें से {n} का बिल नहीं बना — ये "बिल नहीं बना" लिस्ट से हट जाएँगे।', ocx_go:'{n} डिलीवर मार्क करें', ocx_log:'डिलीवर (पुराना ऑर्डर, एक साथ बंद)', ocx_done:'{n} पुराने ऑर्डर डिलीवर मार्क हुए', dd_late:'{n} दिन लेट', rd_with:'{k} के पास', rd_since:'{d} से', rd_working:'बन रहा है', rd_cloth_wait:'{p} से कपड़ा आना बाकी', rd_cut_only:'कपड़ा कटा, कारीगर को नहीं दिया', rd_not_given:'अभी कारीगर को नहीं दिया', rd_all_dlv:'सब दे दिया', rd_all_ready:'सब तैयार — दुकान में', rd_in_shop:'{n} दुकान में', cp_party_lbl:'पार्टी से: {p}', cp_party:'पार्टी से मँगवाया', cp_party_who:'पार्टी', cp_party_ph:'पार्टी का नाम', cp_party_on:'कब मँगवाया', cp_party_need:'पार्टी का नाम लिखें', tc_came:'कपड़ा आया · काटें', tc_party:'मँगवाया', tc_s_shop:'स्टॉक', tc_s_party:'पार्टी', tc_s_cust:'ग्राहक', tc_old:'10 नवंबर से पहले के ऑर्डर के {n} पीस नहीं दिख रहे — सर्च करके ढूँढें', cp_clear:'हटाएँ', cp_none:'कपड़ा नहीं चुना', cp_cut:'कपड़ा काटें', cp_mis_t:'कपड़ा अलग है?', cp_said:'ऑर्डर में', cp_giving:'दे रहे हैं', cp_mis_yes:'हाँ, यही दें', cp_mis_no:'बदलें', ki_meas_only:'कारीगर को भेजें', ki_send_again:'कारीगर को फिर भेजें', ki_share_go:'नाप भेजें', ki_share_t:'WhatsApp पर भेजें', tc_title:'काटना बाकी', tc_sub:'{n} कपड़े — कपड़ा अभी नहीं कटा', tc_shop:'दुकान का कपड़ा', tc_cust:'ग्राहक का कपड़ा', tc_nocl:'कपड़ा नहीं चुना', tc_all:'सब', tc_empty:'काटने को कुछ बाकी नहीं', tc_mark:'कटा', tc_search:'ऑर्डर नं, नाम, कपड़ा', tc_marked:'{p} कटा हुआ', kr_back:'वापस कपड़ा (मी)', kr_back_log:'कपड़ा वापस', kr_back_big:'जितना कटा उससे ज़्यादा वापस', pv_inorder:'इनके ऑर्डर में', pp_noname:'नाम नहीं', pp_name:'नाम', ki_choose:'कारीगर चुनें', ki_choose_n:'कारीगर चुनें → {n}', ki_change:'बदलें', ki_k_alt_h:'हाफ़ अल्टर', ki_k_alt_f:'फ़ुल अल्टर', ki_alt_rate:'रेट माल वापस आने पर', ki_undo_done:'{n} {k} को दिए', ki_take_back:'गलत कारीगर — वापस लें', ki_taken_back:'{k} से वापस लिया', ki_send_meas:'कारीगर को नाप भेजें', ki_print_slip:'स्लिप प्रिंट', ki_with:'{k} के पास, {d} से', ki_give_this:'काम देना', disc_recv:'मिली छूट', disc_allow:'दी गई छूट', vch_disc_big:'छूट बाकी {m} से ज़्यादा है', disc_need_bill:'छूट बिल पर लगती है — पहले बिल बनाइए', vch_row_over:'जोड़ी गई रकम उस बिल के बाकी से ज़्यादा है', vch_edit_kind:'यह पेमेंट पार्टी के साथ ही रहेगा। खर्च बनाना हो तो इसे डिलीट करके फिर से डालें।', ord_free:'फ़्री / घर का', ord_free_hint:'इस ऑर्डर का बिल रिमाइंडर नहीं आएगा और फ़ोन नंबर नहीं पूछा जाएगा।', vch_title:'पेमेंट', vch_disc:'छूट', vch_ref:'रेफ़ नंबर', vch_ref_ph:'चेक / UPI नंबर', vch_link:'बिल जोड़ें', vch_unused:'बचा हुआ', vch_linked:'कहाँ गया', vch_adv:'एडवांस — बिल अभी नहीं', vch_open:'ओपनिंग बैलेंस', vch_join:'टूटे पेमेंट जोड़ें', vch_join_none:'कोई टूटा पेमेंट नहीं मिला', vch_join_btn:'एक करें', vch_joined:'{n} एंट्री एक पेमेंट में जुड़ीं', vch_del_q:'{p} का {a} का पेमेंट मिटाएँ? जिन बिलों पर गया था वो फिर बाकी दिखेंगे।', vch_over:'पेमेंट + छूट से ज़्यादा जोड़ा', vch_n_bills:'{n} जुड़े · {a}', vch_auto:'नहीं जोड़ा: पुराने बिल पहले', vch_due:'बाकी', vch_bill:'बिल', vch_paid:'दिया', vch_total_set:'पेमेंट + छूट', vch_join_hint:'एक ही पार्टी, एक ही दिन, एक ही खाता। सिर्फ़ वही जोड़ें जो सच में एक पेमेंट था।', mm_only:'सिर्फ़ {g}', mm_sec_title:'इस स्क्रीन के फ़ील्ड', st_row:'स्टेटस', st_set:'{s}: {n} कपड़े', od_add_piece:'कपड़ा जोड़ें', fz_similar:'मिलते-जुलते नाम', wk_back:'लोग और कपड़े', wk_stage3:'आखिरी स्टेप',
+  sh_body:'बॉडी शेप', sh_up:'ऊपर की बॉडी शेप', sh_lo:'नीचे की बॉडी शेप', cp_title:'कपड़ा', cb_neg_since:'{d} से ₹0 से नीचे — कोई एंट्री छूटी है या गलत खाते में है। उस दिन को देखने के लिए टैप करें', rm_to_stock:'रेडीमेड स्टॉक में', rm_stk_item:'आइटम', rm_stk_size:'साइज़', rm_stk_need:'आइटम का नाम लिखें', rm_stk_done:'{n} पीस स्टॉक में — {i}', rm_in_stock:'{n} पीस रेडीमेड स्टॉक में — {i}', rm_del_stk:'{i} के {n} पीस स्टॉक से भी निकलेंगे।', ocx_btn:'ये पुराने ऑर्डर डिलीवर मार्क करें', ocx_none:'कोई पुराना ऑर्डर खुला नहीं', ocx_title:'पुराने ऑर्डर बंद करें', ocx_msg:'10 नवंबर से पहले के {o} ऑर्डर ({p} पीस) अपनी डिलीवरी तारीख़ पर डिलीवर मार्क होंगे।', ocx_money:'पैसे में कुछ नहीं बदलेगा — कोई पेमेंट, बिल या बाकी नहीं बदलेगा।', ocx_due:'इनमें से {n} पर {m} बाकी, उनके खाते में ही रहेगा।', ocx_nobill:'इनमें से {n} का बिल नहीं बना — ये "बिल नहीं बना" लिस्ट से हट जाएँगे।', ocx_go:'{n} डिलीवर मार्क करें', ocx_log:'डिलीवर (पुराना ऑर्डर, एक साथ बंद)', ocx_done:'{n} पुराने ऑर्डर डिलीवर मार्क हुए', dd_late:'{n} दिन लेट', rd_with:'{k} के पास', rd_since:'{d} से', rd_working:'बन रहा है', rd_cloth_wait:'{p} से कपड़ा आना बाकी', rd_cut_only:'कपड़ा कटा, कारीगर को नहीं दिया', rd_not_given:'अभी कारीगर को नहीं दिया', rd_all_dlv:'सब दे दिया', rd_all_ready:'सब तैयार — दुकान में', rd_in_shop:'{n} दुकान में', cp_party_lbl:'पार्टी से: {p}', cp_party:'पार्टी से मँगवाया', cp_party_who:'पार्टी', cp_party_ph:'पार्टी का नाम', cp_party_on:'कब मँगवाया', cp_party_need:'पार्टी का नाम लिखें', tc_came:'कपड़ा आया · काटें', tc_party:'मँगवाया', tc_s_shop:'स्टॉक', tc_s_party:'पार्टी', tc_s_cust:'ग्राहक', tc_old:'10 नवंबर से पहले के ऑर्डर के {n} पीस नहीं दिख रहे — सर्च करके ढूँढें', cp_clear:'हटाएँ', cp_none:'कपड़ा नहीं चुना', cp_cut:'कपड़ा काटें', cp_mis_t:'कपड़ा अलग है?', cp_said:'ऑर्डर में', cp_giving:'दे रहे हैं', cp_mis_yes:'हाँ, यही दें', cp_mis_no:'बदलें', ki_meas_only:'कारीगर को भेजें', ki_send_again:'कारीगर को भेजें', pc_send:'भेजें', pc_s_meas:'नाप + डिज़ाइन', pc_s_cust:'ग्राहक', pc_s_kar:'कारीगर', pc_s_none:'कम से कम एक चुनें', ki_share_go:'नाप भेजें', ki_share_t:'WhatsApp पर भेजें', tc_title:'काटना बाकी', tc_sub:'{n} कपड़े — कपड़ा अभी नहीं कटा', tc_shop:'दुकान का कपड़ा', tc_cust:'ग्राहक का कपड़ा', tc_nocl:'कपड़ा नहीं चुना', tc_all:'सब', tc_empty:'काटने को कुछ बाकी नहीं', tc_mark:'कटा', tc_search:'ऑर्डर नं, नाम, कपड़ा', tc_marked:'{p} कटा हुआ', kr_back:'वापस कपड़ा (मी)', kr_back_log:'कपड़ा वापस', kr_back_big:'जितना कटा उससे ज़्यादा वापस', pv_inorder:'इनके ऑर्डर में', pp_noname:'नाम नहीं', pp_name:'नाम', ki_choose:'कारीगर चुनें', ki_choose_n:'कारीगर चुनें → {n}', ki_change:'बदलें', ki_k_alt_h:'हाफ़ अल्टर', ki_k_alt_f:'फ़ुल अल्टर', ki_alt_rate:'रेट माल वापस आने पर', ki_undo_done:'{n} {k} को दिए', ki_take_back:'गलत कारीगर — वापस लें', ki_taken_back:'{k} से वापस लिया', ki_send_meas:'कारीगर को नाप भेजें', ki_print_slip:'स्लिप प्रिंट', ki_with:'{k} के पास, {d} से', ki_give_this:'काम देना', disc_recv:'मिली छूट', disc_allow:'दी गई छूट', vch_disc_big:'छूट बाकी {m} से ज़्यादा है', disc_need_bill:'छूट बिल पर लगती है — पहले बिल बनाइए', vch_row_over:'जोड़ी गई रकम उस बिल के बाकी से ज़्यादा है', vch_edit_kind:'यह पेमेंट पार्टी के साथ ही रहेगा। खर्च बनाना हो तो इसे डिलीट करके फिर से डालें।', ord_free:'फ़्री / घर का', ord_free_hint:'इस ऑर्डर का बिल रिमाइंडर नहीं आएगा और फ़ोन नंबर नहीं पूछा जाएगा।', vch_title:'पेमेंट', vch_disc:'छूट', vch_ref:'रेफ़ नंबर', vch_ref_ph:'चेक / UPI नंबर', vch_link:'बिल जोड़ें', vch_unused:'बचा हुआ', vch_linked:'कहाँ गया', vch_adv:'एडवांस — बिल अभी नहीं', vch_open:'ओपनिंग बैलेंस', vch_join:'टूटे पेमेंट जोड़ें', vch_join_none:'कोई टूटा पेमेंट नहीं मिला', vch_join_btn:'एक करें', vch_joined:'{n} एंट्री एक पेमेंट में जुड़ीं', vch_del_q:'{p} का {a} का पेमेंट मिटाएँ? जिन बिलों पर गया था वो फिर बाकी दिखेंगे।', vch_over:'पेमेंट + छूट से ज़्यादा जोड़ा', vch_n_bills:'{n} जुड़े · {a}', vch_auto:'नहीं जोड़ा: पुराने बिल पहले', vch_due:'बाकी', vch_bill:'बिल', vch_paid:'दिया', vch_total_set:'पेमेंट + छूट', vch_join_hint:'एक ही पार्टी, एक ही दिन, एक ही खाता। सिर्फ़ वही जोड़ें जो सच में एक पेमेंट था।', mm_only:'सिर्फ़ {g}', mm_sec_title:'इस स्क्रीन के फ़ील्ड', st_row:'स्टेटस', st_set:'{s}: {n} कपड़े', od_add_piece:'कपड़ा जोड़ें', fz_similar:'मिलते-जुलते नाम', wk_back:'लोग और कपड़े', wk_stage3:'आखिरी स्टेप',
   wk_none:'पहले कोई आइटम चुनें', wk_pick_first:'शुरू करने के लिए आइटम चुनें',
   wk_no_cust:'ग्राहक का नाम अभी नहीं',
   kx_title:'जो भुगतान किसी कारीगर के खाते में नहीं', kx_card:'{n} कारीगर भुगतान (₹{a}) किसी कारीगर के खाते में नहीं — जोड़ें', kx_link_all:'सब जोड़ें ({n})', kx_none:'हर कारीगर भुगतान उसके खाते में है', kx_choose:'कारीगर चुनें', kx_done:'{n} भुगतान जोड़े गए', kx_from:'से', ex_karigar:'कारीगर', ex_staff:'स्टाफ़', mm_off_t:'बॉडी \u00B1 — {f}', mm_off_hint:'यह कपड़ा बॉडी के नाप से कितना अलग है। -0.5 = आधा इंच कम, 0.5 = आधा इंच ज़्यादा। खाली = बॉडी जितना।', lf_dict_ph:'टैप करें, फिर कीबोर्ड का माइक: चेस्ट 29 फॉरवर्ड चेस्ट 30', lf_dict_done:'{n} भरे', due_lbl:'बाकी', due_none:'कुछ बाकी नहीं', cz_title:'कस्टमाइज़ेशन', cz_speak:'बोलें', cz_ph:'ग्राहक जो चाहता है — बटन, कॉलर, पॉकेट, लाइनिंग, काम, फिटिंग… 🎤 दबाएँ और बोलते जाएँ।', t_ph_wait:'फ़ोटो अभी जुड़ रही है — जुड़ते ही सेव', ki_cloth:'कपड़ा', od_group:'ऑर्डर ग्रुप में भेजें', od_group_t:'इस ऑर्डर की एक PDF (नाप, फ़ोटो, नोट) + रिकॉर्डिंग आपके WhatsApp ग्रुप में', og_making:'ऑर्डर की PDF बन रही है…', ord_page:'सेव · ऑर्डर पेज', od_add_photo:'फ़ोटो जोड़ें', od_pick_cloth:'कपड़ा चुनें', inv_oo_hint:'इस ग्राहक का एक ऑर्डर बिना बिल के है। टैप करें तो यह बिल उस ऑर्डर पर चला जाएगा — ऑर्डर नं. और डिलीवरी तारीख बिल पर दिखेंगे। रकम वही रहेगी।', it_new:'नया', gm_hint:'आपके अपने कपड़े और ऐड-ऑन। कोट, कुर्ता, पैंट वगैरह: नाप लेते समय ⚙️ Fields से बॉक्स बदलें।', od_s_cloth:'कपड़ा', od_s_log:'इतिहास', od_s_voice:'वॉइस नोट', mm_off_bad:'-0.5 या 1 जैसा नंबर लिखें', lf_lengths:'लंबाई', lf_body:'शरीर', lf_upper:'ऊपर का शरीर', lf_lower:'नीचे का शरीर', lf_next_body:'आगे: शरीर ›', lf_one_by_one:'एक-एक आइटम', lf_back_len:'← लंबाई', lf_hint:'हर पीस में एक जैसा। किसी पीस में बदलना हो तो बाद में उस पर टैप करें।', mb_manage:'मैनेज', pu_no_gstin:'इस सप्लायर का GSTIN सेव नहीं है — IGST / CGST तय नहीं हो सकता। GSTIN जोड़ें', ob_bill_items:'बिल आइटम', ob_parts:'{n} के हिस्से', ob_cust_opt:'पुराना ग्राहक? नाम या नंबर', ob_no_parts:'नाप वाला कोई हिस्सा नहीं', src_rename:'नाम बदलें', acc_upi_into:'ऑनलाइन (UPI) किस खाते में', ln_del:'हटाएँ', ord_add_item:'आइटम जोड़ें', ord_done:'हो गया', ord_add_pick:'कौन सा आइटम?', pu_courier_gst:'कूरियर पर GST', pu_freight:'भाड़ा / कूरियर', pu_other:'अन्य चार्ज', pu_chg_nogst:'GST नहीं', bs_susp_jv:'जर्नल समायोजन', cud_title:'डुप्लिकेट ग्राहक', cud_phone:'एक ही फ़ोन', cud_name:'एक ही नाम', cud_none:'कोई डुप्लिकेट ग्राहक नहीं', cud_not:'अलग लोग हैं', cud_join:'जोड़ें', cud_recs:'{n} रिकॉर्ड', cud_kept:'अलग लोग माने गए', date:'तारीख', pc_photos:'फ़ोटो', pc_voice:'रिकॉर्डिंग', pc_note:'नोट', pc_rec:'रिकॉर्ड', ln_acc:'शामिल', ln_more:'और', ln_new_item:'नया आइटम जोड़ें “{n}”', ln_new_item0:'नया आइटम जोड़ें', ln_search:'आइटम खोजें',
@@ -6728,6 +6731,7 @@ function memberLabel(o,mid){
   if(!m)return (o&&o.customerName)||'—';
   // the first person IS the customer — showing a bare "—" for him was confusing
   const nm=(m.name||'') || (list[0]&&list[0].id===mid ? ((o&&o.customerName)||'') : '');
+  if(m.rel&&nm&&String(nm).toLowerCase().indexOf(String(m.rel).toLowerCase())>=0)return nm;   /* v1035 */
   return nm + (m.rel?(nm?' ('+m.rel+')':m.rel):'');
 }
 function itemsOfMember(o,mid){ return (o.items||[]).filter(k=>memberOf(k)===mid); }
@@ -8843,6 +8847,11 @@ function receivableTotal(asOf){
 }
 const orderStatus=o=>o.status||'new';
 function itemStatusOf(o,gid){return (o.itemStatus&&o.itemStatus[gid])||'new';}
+/* v1035 — HIS 22 Dec (#2911 Indo-Western): the chip said "Stitching" while the piece was with Sagar for EMBROIDERY.
+   The status word stays "stitching" for every karigar stage (stock/reports count on it); only the WORD shown says which work. */
+function pieceStLabel(o,gid){ const st=itemStatusOf(o,gid);
+  try{ const k=((o.karKind||{})[gid])||''; if(st==='stitching'&&k&&k!=='silai'&&(o.assign||{})[gid]&&!karRecvDate(o,gid))return kindLabel(k).replace(/^\S+\s/,''); }catch(e){}
+  return sLabel(st); }
 function migrateItemStatus(o){ if(!o.itemStatus){o.itemStatus={};(o.items||[]).forEach(gid=>o.itemStatus[gid]=o.status||'new');} }
 function orderSummaryStatus(o){ const its=(o.items||[]); if(!its.length)return o.status||'new';
   const idxs=its.map(gid=>STATUS.indexOf(itemStatusOf(o,gid))); return STATUS[Math.min.apply(null,idxs)]||'new'; }
@@ -9484,7 +9493,7 @@ function stockHome(tab){
          button, utna kam confusion." The figures are one quiet line, the next serial lives in
          the Add form where it is used, and Reports went into ⋯. What stays is what the
          screen is FOR: find a roll. */''}
-    <div class="stk-line" id="stkLine">${fabMtr} m · ${rdyPcs} ${t('stk_pieces')} · <b>${money(r2(fabVal+rdyVal))}</b></div>
+    <div class="stk-line" id="stkLine">${fabMtr} m · ${rdyPcs} ${t('stk_pieces')} · <b>${money(Math.round(fabVal+rdyVal))}</b></div>
     <div class="gtags" style="margin-bottom:10px">
       ${tabs.filter(x=>x[0]!=='reports').map(([k,l])=>`<span class="gtag ${_stkTab===k?'on-tag':''}" style="cursor:pointer" onclick="stockHome('${k}')">${l}</span>`).join('')}
       ${_stkTab==='reports'?`<span class="gtag on-tag">${tabs[2][1]}</span>`:''}
@@ -18231,7 +18240,7 @@ function deliverPieces(oid){
       <input type="checkbox" ${_dlv.pick[gid]?'checked':''}
         onchange="dlvTick('${jq(gid)}',this.checked)" style="width:20px;height:20px;margin-right:10px">
       <span style="flex:1;min-width:0"><b>${g.ico} ${esc(itemTitle(o,gid))}</b>
-        <div class="hint">${esc(sLabel(itemStatusOf(o,gid)))}</div></span></label>`;};
+        <div class="hint">${esc(pieceStLabel(o,gid))}</div></span></label>`;};
   $('#sheet').innerHTML=`<div class="grip"></div>
     <h2 style="margin:0 0 2px">\ud83d\udce6 ${t('dl_title')}</h2>
     <p class="hint" style="margin:0 0 12px">#${esc(onoLabel(o))} \u00b7 ${esc(o.customerName||'')}</p>
@@ -18293,7 +18302,7 @@ function dlvAskNext(tries){ tries=tries||0;
     window.__dlvAsk={oid,pick:Object.fromEntries(left.map(g=>[g,true]))};
     modal('📦 '+t('dlq_title'), `<p class="hint" style="margin:0 0 8px">#${esc(onoLabel(o))} · ${esc(o.customerName||'')} · ${t('dlq_paid')}</p>
       ${left.map(g=>{ const gg=G(g)||{ico:'',n:g}; return `<label class="kv" style="padding:10px 2px;cursor:pointer"><input type="checkbox" checked onchange="window.__dlvAsk.pick['${jq(g)}']=this.checked" style="width:24px;height:24px;margin-right:10px">
-        <span style="flex:1;min-width:0"><b>${gg.ico} ${esc(itemTitle(o,g))}</b><div class="hint">${esc(sLabel(itemStatusOf(o,g)))}</div></span></label>`; }).join('')}`,
+        <span style="flex:1;min-width:0"><b>${gg.ico} ${esc(itemTitle(o,g))}</b><div class="hint">${esc(pieceStLabel(o,g))}</div></span></label>`; }).join('')}`,
       [{label:t('dlq_not_yet'),cls:'ghost',fn:()=>{ closeModal(); setTimeout(dlvAskNext,300); }},
        {label:'✅ '+t('dlq_mark'),cls:'primary',fn:()=>{ const A=window.__dlvAsk; const oo=(DB.orders||[]).find(x=>x.id===A.oid); closeModal(); if(!oo)return;
           const picked=(oo.items||[]).filter(g=>A.pick[g]&&itemStatusOf(oo,g)!=='delivered'); if(!picked.length)return;
@@ -18736,7 +18745,7 @@ function custStatusText(cid){
     L.push('');
     L.push('#'+(o.orderNo||'—')+' · '+t('delivery')+': '+fmtDate(o.deliveryDate));
     sortItems(o.items||[]).forEach(gid=>{
-      const g=G(gid); L.push('• '+((g&&g.n)||'')+' — '+sLabel(itemStatusOf(o,gid)));
+      const g=G(gid); L.push('• '+((g&&g.n)||'')+' — '+pieceStLabel(o,gid));
     });
   });
   if(!live.length)L.push(t('se_none_live'));
@@ -20130,9 +20139,9 @@ function menuHome(){
          Opening stock (v498) right below this. Goes right beside them for the same reason. */''}
     ${sec('🗂️ '+t('mst_title'),[
       row('➕',t('mst_add_new'),"mastersHome()"),
-      row('📦',t('item_master'),"itemMaster()"),
+      row('🏷️',t('item_master'),"itemMaster()"),
       row('🧩',t('garment_master'),"garmentMaster()"),
-      row('📏',t('ms_title'),"measRangeEdit()"),
+      row('📐',t('ms_title'),"measRangeEdit()"),
       row('📏',t('mf_title'),"measFormSheet('')")])}
     ${sec('👥 '+t('pty_hub_title'),[
       row('👥',t('pty_hub_title'),"partyHub()")])}
@@ -20196,7 +20205,7 @@ function menuHome(){
         ? row('🔎',t('krp_title'),"karPayRiskReport()",t('kr_found',{n:karPayAtRisk().length})) : '']):''}
     ${sec('👤 '+t('st_title'),[
       row('👤',t('st_title'),"staffMaster()"),
-      row('👥',t('pn_title'),"staffPunch()"),
+      row('🕘',t('pn_title'),"staffPunch()"),
       row('📄',t('srp_title'),"staffReport()")])}
     ${/* v421 — HIS 31 Aug: "catalog hata do, app me kahin catalogue nahi chahiye mere ko.
          filhaal, baad me dekhenge." So the door is closed, not the room demolished. This
@@ -20816,7 +20825,7 @@ function magicSearch(q){
       add(t('ms_orders'),'\u{1F454}','#'+(_mm&&_mm.ono?_mm.ono:(o.orderNo||'—'))+' \u00B7 '+(_mm?(String(_mm.name||'')+' · '+t('pv_inorder')+' '):'')+(o.customerName||''),
         (o.invoice?(o.invoice.no+' \u00B7 '):'')+money(orderTotal(o))
         +(orderBaaki(o)?(' \u00B7 '+t('baaki')+' '+money(orderBaaki(o))):''),
-        "openDetail('"+jq(o.id)+"')"+(_mm?";odWhoOpen('"+jq(_mm.id)+"')":''));
+        "openDetail('"+jq(o.id)+"')"+(_mm?";odFocusWho('"+jq(_mm.id)+"')":''));
   });
   (DB.sales||[]).forEach(x=>{
     if(has(x.customerName)||has(x.phone)||has((x.invoice||{}).no)
@@ -20865,7 +20874,7 @@ function magicSearch(q){
   if(fzOk(s)){ const seen=new Set(out.map(r=>r.fn));
     (DB.customers||[]).forEach(c=>{ const fn="openCustomer('"+jq(c.id)+"')"; if(!seen.has(fn)&&fzName(s,c.name)){ seen.add(fn); add(t('fz_similar'),'\u{1F464}',c.name||'',c.phone||'',fn); } });
     (DB.orders||[]).forEach(o=>{ const _m=(!fzName(s,o.customerName))?(o.members||[]).find(m=>m.id&&fzName(s,m.name)):null;
-      const fn="openDetail('"+jq(o.id)+"')"+(_m?";odWhoOpen('"+jq(_m.id)+"')":'');   /* v963 */ if(!seen.has(fn)&&(fzName(s,o.customerName)||(o.members||[]).some(m=>fzName(s,m.name)))){ seen.add(fn);
+      const fn="openDetail('"+jq(o.id)+"')"+(_m?";odFocusWho('"+jq(_m.id)+"')":'');   /* v963 */ if(!seen.has(fn)&&(fzName(s,o.customerName)||(o.members||[]).some(m=>fzName(s,m.name)))){ seen.add(fn);
       add(t('fz_similar'),'\u{1F454}','#'+(o.orderNo||'—')+' · '+(o.customerName||''),money(orderTotal(o)),fn); } }); }
   (DB.alterations||[]).forEach(a=>{
     if(has(a.customerName)||has(a.phone)||has(a.altNo)||has(a.itemDesc))
@@ -21054,7 +21063,7 @@ function renderOrders(keepFocus){
        and its ← landed on the order page — two screens for one order. A tap now opens THE order page, where everything is
        edited in place (naap, notes, photos, recordings, status, payment, add piece); ← goes back to this list. A family order
        searched by one person's name opens that person's page (v937 intent, never wired). */
-    return _fzHead+`<div class="card ocard" onclick="openDetail('${o.id}');${_who?`odWhoOpen('${jq(_who)}');`:''}">
+    return _fzHead+`<div class="card ocard" onclick="openDetail('${o.id}');${_who?`odFocusWho('${jq(_who)}');`:''}">
       <div class="top"><div><div class="ono">#${esc(onoLabel(o))} ${altN?`<span style="color:var(--saffron2)">🔧${altN}</span>`:''}${(custSampleCount(o)&&!o.custSampleBack)?`<span style="color:var(--saffron2)" title="${t('smp_hold')}">📦</span>`:''}${naapPendingKeys(o).length?` <span style="color:var(--saffron2);font-size:12px">📏 ${t('np_short')}</span>`:''}</div>
         <div class="name">${esc(o.customerName)}</div><div class="meta">📞 ${esc(o.phone||'—')}</div></div>
         <div style="text-align:right"><div style="font-weight:800;font-size:13px;white-space:nowrap;${_dLate?'color:var(--bad)':''}">\u{1F69A} ${o.deliveryDate?esc(fmtDate(o.deliveryDate)):'\u2014'}</div>${dcls?`<div class="deliv ${dcls}" style="margin-top:3px">${dtxt}</div>`:''}</div></div>
@@ -21786,7 +21795,7 @@ function saveCustEdit(id){
   save(); openCustomer(id);
   if(_wasNew)mstSavedCard('\u{1F9D1}',c.name,'newCustomer()'); else toast(t('t_cust_updated'),'ok');
 }
-let _custDupOK=false;
+let _custDupOK=false, _custMergeInv=false;
 /* ── merging two records for one person ── */
 function custWalkIn(c){ return /^(cash|walk ?-?in|counter|cash sale|cash customer)$/i.test(String((c&&c.name)||'').trim()); }
 /* v883 — two records for one man (his Subham Agarwal) could be joined only by typing the other's phone into Edit.
@@ -21815,7 +21824,7 @@ function custMergePick(keepId,dropId){
          <b>${t('cu_merge_recs',{n:cnt(dropId)})}</b></div></div>`,
     [{label:t('cu_merge_keep',{n:esc(a.name||'—')}),cls:'primary',fn:()=>{ closeModal(); custMerge(dropId,keepId); }},
      {label:t('cu_merge_keep',{n:esc(b2.name||'—')}),cls:'primary',fn:()=>{ closeModal(); custMerge(keepId,dropId); }},
-     {label:t('cancel'),cls:'ghost',fn:closeModal}]);
+     {label:t('cancel'),cls:'ghost',fn:()=>{ _custMergeInv=false; closeModal(); }}]);
 }
 /* everything belonging to dropId is moved onto keepId and the duplicate is removed.
    Records are RE-POINTED, never copied, so a payment or a due can never appear twice. */
@@ -21838,6 +21847,8 @@ function custMerge(dropId,keepId){
   DB.customers=(DB.customers||[]).filter(x=>x.id!==dropId);
   save();
   toast(t('cu_merged',{n:moved,a:keep.name}),'ok');
+  /* v1034: joined from a bill's ✏️ — the bill stays open, now on the kept customer */
+  if(_custMergeInv){ _custMergeInv=false; try{ if(invForm){ if(invForm.customerId===dropId||invForm.customerId===keepId){ invForm.customerId=keepId; invForm.customerName=keep.name; invForm.phone=keep.phone||''; } renderInvoiceForm(); return; } }catch(e){} }
   if(_sheetCur===cudScreen){ cudScreen(); return; }   /* v904: joined from the duplicate list — stay on it, redrawn */
   openCustomer(keepId);
 }
@@ -23403,7 +23414,7 @@ function obBillHTML(f,mem){
   return `<div class="section-h" style="margin-top:4px">🧾 ${t('ob_bill_items')}</div>
     ${lines.length?`<p class="hint" style="margin:0 0 6px;font-size:12px">${t('ob_how')}</p>`:''}
     ${lines.map(row).join('')}
-    ${qk.length?`<div class="qk-strip" style="display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px">${qk.map(m=>`<button class="btn sm qk-p" style="flex:0 0 auto" onclick="obBillAdd('${jq(mem.id)}','${jq(m.id)}')">＋ ${esc(m.name)}</button>`).join('')}</div>`:''}`;
+    ${qk.length?`<div class="qk-strip" style="display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 8px">${qk.map(m=>`<button class="btn sm qk-p" style="flex:0 0 auto" onclick="obBillAdd('${jq(mem.id)}','${jq(m.id)}')">＋ ${esc(m.name)}</button>`).join('')}</div>`:''}`;
 }
 /* the person's lines become the order's own — written once, then only moved */
 function obFreeze(mid){
@@ -23848,12 +23859,15 @@ function memberBlockHTML(f,mem,idx,multi){
            way the contact-keep bar and the draft-saved line already answer "did that
            register?" elsewhere in this form without a separate Save button. */''}
       ${_memFocus===mem.id?`<button class="btn sm ghost" aria-label="Back" onclick="memBack()">←</button>`:''}
-      <div class="mem-num" id="mnum_${mem.id}">${mem.ono?esc(mem.ono):(idx+1)}</div>
+      <div class="mem-num" id="mnum_${mem.id}">${mem.ono?'#'+esc(mem.ono):(idx+1)}</div>
       <div style="flex:1;display:flex;gap:6px;flex-wrap:wrap">
         <input class="mem-name" data-mname="${mem.id}" value="${esc(nm)}" placeholder="${t('mem_name_ph')}">
         <input class="mem-rel" data-mrel="${mem.id}" list="relList" value="${esc(rel)}" placeholder="${t('mem_rel_ph')}">
-        <input class="mem-ono" data-mono="${mem.id}" value="${esc(mem.ono||'')}" placeholder="${t('mem_ono_ph')}" inputmode="numeric"
-          oninput="const b=document.getElementById('mnum_${mem.id}');if(b)b.textContent=this.value.trim()||'${idx+1}';">
+        ${/* v1035 — HIS 22 Dec (iPad): "mobile mein pata chalta hai order number kya hai, iPad mein nahi." The number sat clipped in a
+             26px circle and in a box whose only label was its placeholder — gone once a number was in it. Now the badge holds the
+             whole "#2970" and the box says "Order no." beside it. */''}<label class="mem-ono-w" style="flex:0 0 auto;display:flex;align-items:center;gap:6px;margin:0"><span style="font-size:12px;font-weight:800;color:var(--txt2);white-space:nowrap">${t('mem_ono_ph')}</span>
+        <input class="mem-ono" data-mono="${mem.id}" value="${esc(mem.ono||'')}" placeholder="—" inputmode="numeric"
+          oninput="const b=document.getElementById('mnum_${mem.id}');if(b)b.textContent=this.value.trim()?'#'+this.value.trim():'${idx+1}';"></label>
       </div>
       <button class="btn sm ghost" onclick="manageRels()" title="${t('ml_manage')}">⚙️</button>
       <button class="btn sm danger" onclick="delMember('${mem.id}')">✕</button>
@@ -26880,6 +26894,9 @@ function pickPhoto(src){captureForm();photoTarget={type:'order'};const inp=src==
    inputs are genuinely different (#filePickCam carries capture="environment"); relying on
    the browser to offer both is exactly what failed on his phone. */
 function photoPick(cb){
+  /* v1035 — HIS 23 Dec: "recording kar raha hoon, phir photo par jaana hai to recording band karni padti hai — weird lagta hai."
+     Tapping 📷 during a recording now finishes and saves that recording itself, then asks Camera / Gallery. */
+  try{ if(recorder&&recorder.state==='recording'){ _recAfter=()=>photoPick(cb); recorder.stop(); return; } }catch(e){}
   modal('📷 '+t('photo_label'),`<p class="hint">${t('ph_pick_hint')}</p>`,[
     {label:'📷 '+t('camera'),cls:'primary',fn:()=>{closeModal();cb('cam');}},
     {label:'🖼️ '+t('gallery'),cls:'ghost',fn:()=>{closeModal();cb('lib');}}]);
@@ -27193,10 +27210,10 @@ async function openDetail__inner(id,focusGid){
     const _nm=cols.filter(col=>v[col.k]).length;
     return `<div class="mcard${urg?' mcard-urg':''}"><div class="mh mh-tap" onclick="odItemToggle('${gid}')">
         ${/* v715 — HIS: "har item ke bagal me cross do, hatane ke baad undo." */''}
-        ${_open?`<button class="btn sm ghost od-x-piece" title="${t('remove_piece')}" aria-label="${t('remove_piece')}"
+        ${(_open&&!_pv)?`<button class="btn sm ghost od-x-piece" title="${t('remove_piece')}" aria-label="${t('remove_piece')}"
           onclick="event.stopPropagation();odRemovePiece('${o.id}','${jq(gid)}')">🗑️</button>`:''}
         <b>${g.ico} ${esc(itemTitle(o,gid))}${(_who&&!_open)?` <span class="who-tag">${esc(_who)}</span>`:''}${urg?` <span class="urg-tag">🔴 ${t('urgent')}</span>`:''}</b>
-        <span class="hint">${_open?'':(()=>{ const mm=pieceMainMeas(gid,v); return (mm?esc(mm)+' ':'')+pieceMediaTag(o,gid)+' '; })()}<span class="pill st-${itemStatusOf(o,gid)}">${sLabel(itemStatusOf(o,gid))}</span> ${_open?'':'›'}</span></div>
+        <span class="hint">${_open?'':(()=>{ const mm=pieceMainMeas(gid,v); return (mm?esc(mm)+' ':'')+pieceMediaTag(o,gid)+' '; })()}<span class="pill st-${itemStatusOf(o,gid)}">${pieceStLabel(o,gid)}</span> ${_open?'':'›'}</span></div>
       ${/* v422: the one line that answers the phone. The full journey lives inside
            Production, which is right — it is a record, not a headline. But "where is my
            sherwani" cannot be two folds deep, and his own rule is that what matters is
@@ -27227,7 +27244,7 @@ async function openDetail__inner(id,focusGid){
       <button class="btn sm ${_odCare[gid]?'pick':'ghost'} block od-care" style="margin-top:10px;text-align:left;min-height:46px" onclick="odCareToggle('${jq(gid)}')">📝 ${t('pc_note')} · 🧍 ${t('od_shape')}${(()=>{ const nt=String((o.design&&o.design[gid])||'').trim(); const bits=[nt?('“'+esc(nt.slice(0,40))+'”'):''].filter(Boolean); return bits.length?`<div class="hint" style="margin-top:3px;white-space:normal">${bits.join(' · ')}</div>`:''; })()} <span style="float:right">${_odCare[gid]?'▴':'▾'}</span></button>
       ${_odCare[gid]?dn+pieceCareHTML(o,gid,'fold'):''}
       ${pieceCareHTML(o,gid,'kar')}
-      <button class="btn sm ghost block" style="margin-top:10px;text-align:left" onclick="odProdToggle('${jq(gid)}')">⚙️ ${t('od_production')} · ${sLabel(ist)}${_prodMark?` · ${_prodMark}`:''} ${_odProd[gid]?'▴':'▾'}</button>
+      <button class="btn sm ghost block" style="margin-top:10px;text-align:left" onclick="odProdToggle('${jq(gid)}')">⚙️ ${t('od_production')} · ${pieceStLabel(o,gid)}${_prodMark?` · ${_prodMark}`:''} ${_odProd[gid]?'▴':'▾'}</button>
       ${_odProd[gid]?`
         ${sStat}
         <button class="btn sm ${urg?'danger':'ghost'} block" style="margin-top:8px" onclick="toggleUrgent('${o.id}','${gid}')">${urg?'🔴 '+t('urgent_on'):'⚪ '+t('urgent_off')}</button>
@@ -27243,9 +27260,9 @@ async function openDetail__inner(id,focusGid){
         const urg=!!((o.urgent||{})[k]); const kn=(o.assign&&o.assign[k]&&!karRecvDate(o,k))?karigarName(o.assign[k]):''; const ps=itemStatusOf(o,k);
         return `<div class="od-prow" onclick="event.stopPropagation();odItemToggle('${jq(k)}')" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);cursor:pointer;min-height:44px">
           <span style="flex:1;min-width:0">${g?g.ico:''} ${esc(itemTitle(o,k))}${urg?' 🔴':''}${kn?` <span class="hint">👷 ${esc(kn)}</span>`:''}</span>
-          <span class="hint" style="white-space:nowrap">${(_hasL&&!L)?`<span style="color:var(--bad)">L —</span>`:_mm?esc(_mm):`<span style="color:var(--bad)">\u{1F4CF} —</span>`} ${pieceMediaTag(o,k)}</span>
-          <span class="pill st-${ps}">${sLabel(ps)}</span> ›</div>`; }).join('');
-      return `<div class="mcard od-who"><div class="mh mh-tap" onclick="odWhoOpen('${jq(m.id)}')">
+          <span class="hint" style="white-space:nowrap">${(_hasL&&!L)?`<span style="color:var(--bad)">${esc(((mcols(G(k)||{}).find(c=>c.k==='L'))||{n:'L'}).n)} —</span>`:_mm?esc(_mm):`<span style="color:var(--bad)">\u{1F4CF} —</span>`} ${pieceMediaTag(o,k)}</span>
+          <span class="pill st-${ps}">${pieceStLabel(o,k)}</span> ›</div>`; }).join('');
+      return `<div class="mcard od-who" data-mid="${esc(m.id)}"><div class="mh mh-tap" onclick="odWhoOpen('${jq(m.id)}')">
         <b>👤 ${noName?`<span style="color:var(--bad)">${t('pp_noname')}</span>`:esc(nm)} <span style="color:var(--saffron);font-weight:700">#${esc(no)}</span></b>
         <span class="hint">${(()=>{ const st=ks.map(k=>itemStatusOf(o,k)); return st.every(x=>x===st[0])?sLabel(st[0]):(ready+'/'+ks.length+' '+sLabel('ready')); })()} ›</span></div>
         ${parts}<div style="padding:8px 12px 10px"><button class="btn sm ghost od-addp" style="border-style:dashed" onclick="event.stopPropagation();odPieceAddSheet('${o.id}','${jq(m.id)}')">\u2795 ${t('od_piece_sm')}</button></div></div>`; }).join(''):'';
@@ -27274,9 +27291,9 @@ async function openDetail__inner(id,focusGid){
       <button class="btn sm ghost" onclick="orderMenu('${o.id}')">⋯</button>
       <button class="btn sm ghost dx-close" aria-label="Close" onclick="recClose('orders')">✕</button></div>
     <div class="row od-top" style="align-items:center;gap:8px;margin:0 0 8px">
-      <div class="od-no" style="flex:1;color:var(--saffron);font-size:24px;font-weight:900;cursor:pointer" title="${t('od_edit_no')}" onclick="odNoInline(this,'${o.id}')"><span style="border-bottom:2px dashed var(--saffron)">#${esc(o.orderNo||onoLabel(o))}</span>${(o.members||[]).length>1?`<span style="font-size:16px;font-weight:800"> · ${(o.members||[]).slice(1).map(m=>esc(m.ono||'')).filter(Boolean).join(' · ')}</span>`:''}</div>
+      <div class="od-no" style="flex:1;color:var(--saffron);font-size:24px;font-weight:900;cursor:pointer" title="${t('od_edit_no')}" onclick="odNoInline(this,'${o.id}')"><span style="border-bottom:2px dashed var(--saffron)">#${esc(o.orderNo||onoLabel(o))}</span>${(()=>{ const ns=(o.members||[]).slice(1).map(m=>String(m.ono||'')).filter(Boolean); return ns.length?`<div class="hint od-famnos" style="font-size:13px;font-weight:700;color:var(--txt2)">\u{1F465} ${t('od_fam_nos')}: ${ns.map(n=>'#'+esc(n)).join(', ')}</div>`:''; })()}</div>
       <div style="flex:0 0 auto;text-align:right"><div class="hint" style="font-size:11px">📅 ${t('order_date')}</div>
-        <input type="date" class="od-odate" value="${esc(o.orderDate||'')}" max="${todayISO()}" onchange="odOrderDateSet('${o.id}',this.value)" style="margin:0;padding:6px 8px;width:auto"></div></div>
+        <button class="btn sm ghost od-odate-b" style="min-height:40px;font-weight:700" onclick="odOrderDateEdit(this)">${o.orderDate?fmtDate(o.orderDate):'—'} \u270F\uFE0F</button><input type="date" hidden class="od-odate" value="${esc(o.orderDate||'')}" max="${todayISO()}" onchange="odOrderDateSet('${o.id}',this.value)" onblur="setTimeout(()=>{ if(this.isConnected&&!this.hidden){ this.hidden=true; const b=this.previousElementSibling; if(b)b.hidden=false; } },200)" style="margin:0;padding:6px 8px;width:auto"></div></div>
     ${odReadyHTML(o)}
     ${(!o.invoice&&!o.free&&modOn('billing')&&!staffOn())?`<button class="btn primary block od-bill-top" style="min-height:56px;margin:0 0 10px;font-size:17px" onclick="openOrderInvoice('${o.id}')">🧾 ${t('make_bill')}</button>`:''}
 
@@ -27529,6 +27546,7 @@ function odDesignSet(oid,gid,val,quiet){
   touchOrder(o.id); save(o.id);
   if(!quiet)try{ undoOffer('\u2713 \u{1F4DD} '+((g&&g.n)||'')+' \u00B7 '+t('t_saved'),()=>{ try{ const a=document.activeElement; if(a&&a.blur)a.blur(); }catch(e){} odDesignSet(oid,gid,prev,true); refreshDetail(oid); toast(t('undone')); }); }catch(e){}
 }
+function odOrderDateEdit(b){ const i=b&&b.nextElementSibling; if(!i)return; b.hidden=true; i.hidden=false; try{ i.focus(); if(i.showPicker)i.showPicker(); }catch(e){} }   /* v1035 */
 function odOrderDateSet(oid,val){
   const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
   if(!val || val>todayISO()){ toast(t('order_date')+' ≤ '+fmtDate(todayISO()),'bad'); refreshDetail(oid); return; }
@@ -29279,7 +29297,7 @@ function renderInvoiceForm(){
                    nothing, which is why the row read as a label and not as the place money is
                    entered. The words are the button now — one tap and the cursor is already in
                    the amount, ready for the figure. The tick still means paid in full. */''}
-              <span class="hint tapx" style="cursor:pointer" onclick="var c=$('#inv_paidfull');if(c){c.checked=!c.checked;invPaidFull(c.checked);}">${t('inv_full')}</span>
+              <span class="tapx" style="cursor:pointer;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:12px;padding:3px 8px;white-space:nowrap" onclick="var c=$('#inv_paidfull');if(c){c.checked=!c.checked;invPaidFull(c.checked);}">${t('inv_full')}</span>
               <span class="tapx" style="font-weight:800;color:var(--saffron2);cursor:pointer"
                 onclick="invRecvHere()">💵 ${t('received_now')}</span></span>
             <input id="inv_recv" type="number" min="0" inputmode="numeric" value="${esc(shown)}" placeholder="₹"
@@ -29495,6 +29513,7 @@ function qkAdd(mid){
   invForm.items.push({masterId:m.id,label:m.name,hsn:m.hsn||'',qty:1,unit:(m.incl&&m.incl.length>1)?'Set':'Pcs',
     rate, price:rate===''?'':r2(+rate), disc:0, incl:[...(m.incl||[])], includes:(m.incl||[]).join(', ')});
   const idx=invForm.items.length-1;
+  { const _F=invFam(); if(_F){ const mid=(_F.ms.find(x=>x.id===_famActive)||_F.ms[0]).id; lnSetMember(invForm.items[idx],mid,_F); } }
   posRefresh(); qkFlash(idx);
   lnFocus('[data-irate="'+idx+'"]');
 }
@@ -29508,6 +29527,27 @@ function qkAdd(mid){
    Name = a search box; Unit is filled from the item (Mtr for cloth, Set/Pcs for garments); the amount is worked out.
    ⋯ opens the rarely-needed things (line discount, delete). */
 let _lnTyped=-1;
+/* ══════════ v1037 — A FAMILY BILL, PERSON BY PERSON ══════════
+   HIS 21 Dec: "family bill mein 'Keshav Papa (#2916) — Indo-…' — item ka naam kat jaata hai; jo item maine khud joda uspe
+   kisi ka naam nahi; aur item ke naam ke andar naam edit karna confusing hai." The person was written INTO the item's name.
+   On the bill screen the lines now sit under each person's heading and the box holds only the item; the person is the
+   heading. The saved line is unchanged — "Keshav Papa (#2916) — Kurta" with .member — so the printed bill, reports and old
+   bills read exactly as before. Lines that belong to nobody sit under "Other items"; ⋯ → Person moves a line. */
+let _famActive='';
+function invFam(){ try{ if(!invForm||invForm.kind!=='order')return null; const o=(DB.orders||[]).find(x=>x.id===invForm.id); if(!o)return null;
+    const ms=activeMembers(o); if(ms.length<2)return null;
+    return {o, ms:ms.map(m=>({id:m.id, tag:memberBillTag(o,m.id,true)||m.name||'', nm:memberLabel(o,m.id)||m.name||'', ono:String(memberOno(o,m.id)||'')}))}; }catch(e){ return null; } }
+function lnTagOf(F,mid){ const m=F&&mid?F.ms.find(x=>x.id===mid):null; return m?m.tag:''; }
+function lnShown(it,F){ if(F===undefined)F=invFam(); const L=String((it&&it.label)||''); if(!F)return L;
+  for(const m of F.ms){ if(m.tag&&L.indexOf(m.tag+' \u2014 ')===0)return L.slice(m.tag.length+3); }
+  if(it.member&&it.base&&L.length>it.base.length&&L.slice(-(it.base.length+3))===' \u2014 '+it.base)return it.base;   /* the person was renamed since */
+  return L; }
+function lnFull(F,mid,shown){ const tg=lnTagOf(F,mid); return (tg&&shown)?tg+' \u2014 '+shown:shown; }
+function lnSetMember(it,mid,F){ if(!it)return; F=F||invFam(); const sh=lnShown(it,F);
+  if(mid)it.member=mid; else delete it.member;
+  if(F){ it.label=lnFull(F,mid,sh); if(sh)it.base=sh; } }
+function lnAddFor(mid){ const i=lnNewLine(); const F=invFam(); if(mid)invForm.items[i].member=mid; _famActive=mid||'';
+  posRefresh(); setTimeout(()=>{ lnFocus('#ln_n'+i); try{ const e=document.getElementById('posLine'+i); if(e)e.scrollIntoView({block:'center',behavior:'smooth'}); }catch(x){} },60); }
 function lnUnits(it){ return ['Pcs','Mtr']; }   /* HIS 27 Oct: only Pcs or Mtr — Mtr for fabric, Pcs for everything else */
 /* v907: reversible (the bill is not in the books until Save) → no question, Undo puts it back where it was */
 function lnDel(i){
@@ -29518,7 +29558,7 @@ function lnDel(i){
     invForm.items.splice(Math.min(i,invForm.items.length),0,gone); try{ posRefresh(); }catch(e){} try{ updateInvTotals(); }catch(e){} });
 }
 function lnFocus(sel){ const e=document.querySelector(sel); if(!e)return false; try{ e.focus(); if(e.select)e.select(); }catch(x){} return true; }
-function posCardHTML(i,it){
+function posCardHTML(i,it,sr){
   const q=(it.qty===0||it.qty==='0')?0:(+it.qty||1);
   const rate=(it.rate!==''&&it.rate!=null)?+it.rate:(q?r2((+it.price||0)/q):0);
   const dsc=r2(+it.disc||0);
@@ -29526,8 +29566,8 @@ function posCardHTML(i,it){
   const isFab=!!it.thaanId||it.unit==='Mtr';
   let left=''; try{ left=posLeftHTML(i,it)||''; }catch(e){}
   return `<div class="ln" id="posLine${i}">
-    <div class="ln-top"><span class="ln-sr">${i+1}</span>
-      ${spkHTML('ln_n'+i,{val:it.label||'', ph:'🔍 '+t('vy_find_item'), src:siRows, pick:r=>lnPick(i,r), max:10, onType:'lnTyped('+i+')',
+    <div class="ln-top"><span class="ln-sr">${sr||i+1}</span>
+      ${spkHTML('ln_n'+i,{val:lnShown(it), ph:'🔍 '+t('vy_find_item'), src:siRows, pick:r=>lnPick(i,r), max:10, onType:'lnTyped('+i+')',
         onKey:"lnKey(event,"+i+",'n')", add:q0=>lnNewMaster(q0,i), addKey:'ln_new_item', addLbl:t('ln_new_item0')})}
       <button class="ln-more" aria-label="${esc(t('ln_more'))}" onclick="siOpen(${i})">⋯</button>
       <button class="ln-x" aria-label="${esc(t('ln_del'))}" onclick="lnDel(${i})">✕</button></div>
@@ -29574,6 +29614,7 @@ function lnPick(i,r){
   try{ captureInvoiceForm(); }catch(e){}
   const it=(invForm.items||[])[i]; if(!it)return;
   lnApply(it,r); _lnTyped=-1;
+  { const _F=invFam(); if(_F&&it.member){ it.base=it.label; it.label=lnFull(_F,it.member,it.label); _famActive=it.member; } }
   posRefresh();
   /* straight to the next thing he has to type: qty first, rate if the item has none */
   if(!lnFocus('[data-iqty="'+i+'"]'))lnFocus('[data-irate="'+i+'"]');
@@ -29585,7 +29626,8 @@ function lnTyped(i){
   const it=(invForm.items||[])[i], el=document.getElementById('ln_n'+i); if(!it||!el)return;
   const v=String(el.value||'').trim();
   _lnTyped=i;
-  if(v!==String(it.label||'')){ it.label=v; delete it.masterId; delete it.size; delete it.thaanId; delete it.fabId; delete it.gstRate; delete it.gstBase; }
+  const _F=invFam(); if(_F&&it.member)_famActive=it.member;
+  if(v!==lnShown(it,_F)){ it.label=_F?lnFull(_F,it.member,v):v; if(_F&&it.member)it.base=v; delete it.masterId; delete it.size; delete it.thaanId; delete it.fabId; delete it.gstRate; delete it.gstBase; }
   try{ updateInvTotals(); }catch(e){}
 }
 function lnUnit(i,v){
@@ -29639,10 +29681,13 @@ function siOpen(i){
   if(!invForm)return;
   const it=i>=0?(invForm.items||[])[i]:null;
   _si=it?Object.assign({i},JSON.parse(JSON.stringify(it))):{i:-1,label:'',qty:'',unit:'',rate:'',masterId:'',size:'',thaanId:'',fabId:'',incl:[],includes:'',hsn:''};
+  { const _F=invFam(); if(_F&&it){ _si.label=lnShown(it,_F); _si.member=ids0(_F,it.member); } }
   if(it&&(it.rate===''||it.rate==null)){ const q=+it.qty||1; _si.rate=r2((+it.price||0)/q); }
   if(!(+_si.rate))_si.rate='';   /* v877: an unpriced line opens with an empty rate box, not a "0" to delete first */
   siRender();
 }
+function ids0(F,mid){ return (F&&mid&&F.ms.some(x=>x.id===mid))?mid:''; }
+function siWho(mid){ siGrab(); _si.member=mid||''; siRender(); }
 function siRows(q){
   const n=String(q||'').trim().toLowerCase();
   const norm=s0=>String(s0||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -29710,6 +29755,8 @@ function siRender(){
       ${spkHTML('si_name',{val:_si.label, ph:'🔍 '+t('vy_find_item'), src:siRows, pick:siPick, max:10, onType:'siTyped()',
         add:q=>{ _si.label=q; _si.masterId=''; _si.size=''; _si.thaanId=''; _si.fabId=''; const e=document.getElementById('si_name'); if(e)e.value=q;
           setTimeout(()=>{ const r=document.getElementById('si_r'); if(r)r.focus(); },40); }, addKey:'vy_use_named', addLbl:t('vy_type_item')})}</div>
+    ${(()=>{ const _F=invFam(); if(!_F)return ''; const ch=(mid,lbl)=>`<span class="gtag ${(_si.member||'')===mid?'on-tag':''}" style="cursor:pointer;min-height:36px;display:inline-flex;align-items:center" onclick="siWho('${jq(mid)}')">${(_si.member||'')===mid?'✓ ':''}${esc(lbl)}</span>`;
+      return `<div class="field si-who"><label>\u{1F464} ${t('ln_person')}</label><div class="gtags">${_F.ms.map(m=>ch(m.id,m.nm)).join('')}${ch('',t('ln_other'))}</div></div>`; })()}
     <div class="row" style="gap:8px">
       <div class="field" style="flex:1"><label>${t('qty')} *</label>
         <input id="si_q" type="number" inputmode="${isFab?'decimal':'numeric'}" step="any" min="0" value="${esc(_si.qty)}" placeholder="1" oninput="siLive()"></div>
@@ -29762,6 +29809,7 @@ function siSave(again){
     incl:[...(_si.incl||[])], includes:(_si.incl||[]).join(', ')});
   /* a rate typed differently from what GST was frozen on must be worked out again — never keep a stale frozen rate */
   if(_si.i>=0 && base.gstBase!=null && r2(+base.rate||0)!==r2(+rate||0)){ delete line.gstRate; delete line.gstBase; }
+  { const _F=invFam(); if(_F){ if(_si.member)line.member=_si.member; else delete line.member; line.label=lnFull(_F,_si.member,_si.label); if(_si.member)line.base=_si.label; } }   /* v1037 */
   if(!line.masterId)delete line.masterId; if(!line.size)delete line.size; if(!line.thaanId)delete line.thaanId; if(!line.fabId)delete line.fabId;
   invForm.items=(invForm.items||[]).filter(it=>it&&(it.label||+it.rate));
   if(_si.i>=0)invForm.items[_si.i]=line;
@@ -29892,7 +29940,19 @@ function posBilledSummary(){
 function posRefresh(){
   const el=$('#posLines'); if(!el)return;
   const f=invForm;
-  el.innerHTML=(f.items||[]).map((it,i)=>posCardHTML(i,it)).join('')+lnNewRowHTML((f.items||[]).length);
+  const _F=invFam();
+  if(!_F)el.innerHTML=(f.items||[]).map((it,i)=>posCardHTML(i,it)).join('')+lnNewRowHTML((f.items||[]).length);
+  else{
+    const ids=_F.ms.map(m=>m.id), its=f.items||[];
+    const hd=(ico,nm,no,mid,n)=>`<div class="ln-who" data-who="${esc(mid)}"><span class="ln-who-n">${ico} <b>${esc(nm)}</b>${no?` <span class="hint">#${esc(no)}</span>`:''}${n?` <span class="hint">· ${n}</span>`:''}</span></div>`;
+    const add=mid=>`<button class="btn ghost ln-addfor" style="width:100%;min-height:44px;border-style:dashed;margin:2px 0 12px" onclick="lnAddFor('${jq(mid)}')">\u2795 ${t('ln_add_for',{n:esc((_F.ms.find(x=>x.id===mid)||{}).nm||'')})}</button>`;
+    let h='', _sr=0;
+    _F.ms.forEach(m=>{ const mine=its.map((it,i)=>[it,i]).filter(([it])=>it&&it.member===m.id);
+      h+=hd('\u{1F464}',m.nm,m.ono,m.id,mine.length)+mine.map(([it,i])=>posCardHTML(i,it,++_sr)).join('')+add(m.id); });
+    const other=its.map((it,i)=>[it,i]).filter(([it])=>it&&ids.indexOf(it.member)<0);
+    h+=hd('\u{1F9FE}',t('ln_other'),'','',other.length)+other.map(([it,i])=>posCardHTML(i,it,++_sr)).join('')+lnNewRowHTML(_sr);
+    el.innerHTML=h;
+  }
   const c=$('#posCount'); if(c)c.textContent=t('inv_items_n',{n:(f.items||[]).length});
   const bb=$('#posBilledBar'); if(bb)bb.style.display=(f.items||[]).length?'':'none';
   try{ const qs=$('#qkStrip'); if(qs)qs.innerHTML=qkStripHTML(); }catch(e){}
@@ -29958,12 +30018,17 @@ function invRateKey(ev){
 }
 /* Written once and called from two places — the first draw and every keystroke — so the
    warning can never be one behind what is typed. */
+/* v1035 — audit 23 Dec (Edit Sale #3259, Suiting fabric 52.6 m): an OLD bill said "⚠️ 0 in stock · more than stock".
+   The stock left already has THIS bill's own metres taken out, so its own quantity was counted against it twice. What
+   this bill took when it was saved goes back in before comparing — a new bill has nothing saved, so it is unchanged. */
+function invOwnSavedQty(pred){ try{ if(!invForm||!invForm.id)return 0; const r=invRecOf(invForm.kind,invForm.id);
+    if(!r||!r.invoice||r._pending)return 0; return (r.invoice.items||[]).filter(pred).reduce((a,x)=>a+(+x.qty||0),0); }catch(e){ return 0; } }
 function posLeftHTML(i,item){
   const it=item||((invForm&&invForm.items)||[])[i]; if(!it)return '';
   const q=+it.qty||0;
   if(invIsFabric(it)&&it.thaanId){
     const th=(DB.thaans||[]).find(x=>x.id===it.thaanId); if(!th)return '';
-    const bal=thaanBal(th);
+    const bal=r2(thaanBal(th)+invOwnSavedQty(x=>x.thaanId===it.thaanId));
     const over=q>bal+0.001;
     return `<span style="${over?'color:var(--bad);font-weight:800':''}">
       ${over?'⚠️ ':''}${t('pos_left_mtr',{n:r2(bal)})}${over?' · '+t('pos_over'):''}</span>`;
@@ -29972,7 +30037,7 @@ function posLeftHTML(i,item){
     if(invForm&&invForm.kind==='order')return '';   /* v927: no "0 in stock" on an order's bill */
     const m=(DB.itemMaster||[]).find(x=>x.id===it.masterId);
     if(!m||m.kind!=='ready')return '';
-    const left=it.size?readyQty(m,it.size):readyTotal(m);
+    const left=(it.size?readyQty(m,it.size):readyTotal(m))+invOwnSavedQty(x=>x.masterId===it.masterId&&(!it.size||x.size===it.size));
     const over=q>left;
     return `<span style="${over?'color:var(--bad);font-weight:800':''}">
       ${over?'⚠️ ':''}${t('pos_left_pcs',{n:left})}${it.size?' · '+esc(it.size):''}${over?' · '+t('pos_over'):''}</span>`;
@@ -31099,12 +31164,22 @@ function invEditCustomer(){
         if(!nm){ toast(t('cust_type_name'),'bad'); return; }
         const dq=ph10(ph);
         const clash=dq?(DB.customers||[]).find(x=>x.id!==c.id&&ph10(x.phone)===dq):null;
-        if(clash){ toast(t('cu_dup_msg',{n:(clash.name||'—')}),'bad'); return; }
-        c.name=nm; c.phone=ph;
-        const n=custRelink(c.id,nm,ph);
-        invForm.customerName=nm; invForm.phone=ph;
-        save(); closeModal(); renderInvoiceForm();
-        toast(t('t_cust_updated')+(n?' \u00B7 '+n:''),'ok');
+        /* v1034 — HIS 22 Dec (bill INV/3243, "Akhil Customer" → "Akhil Gappu"): Save did nothing. The phone is also on
+           "Akhil Agarwal", and this box refused with a toast that itself says "two people can share a phone" — then did not
+           let them. The customer page (saveCustEdit) asks Keep both / Join instead; the bill's ✏️ now asks the same. */
+        const apply=()=>{ const _old=c.name; c.name=nm; c.phone=ph;
+          const n=custRelink(c.id,nm,ph);
+          try{ if(_old&&nameNorm(_old)!==nameNorm(nm))custRenameBooks(c.id,_old,nm); }catch(e){}   /* v1034: same as the customer page */
+          invForm.customerName=nm; invForm.phone=ph;
+          save(); closeModal(); renderInvoiceForm();
+          toast(t('t_cust_updated')+(n?' \u00B7 '+n:''),'ok'); };
+        if(clash){ closeModal();
+          setTimeout(()=>confirmModal('⚠️ '+t('cu_dup_t'), t('cu_dup_msg',{n:esc(clash.name||'—')}),
+            ()=>{ closeModal(); apply(); },
+            ()=>{ closeModal(); _custMergeInv=true; custMergePick(c.id,clash.id); },
+            {yes:t('cu_dup_keep'), no:t('cu_dup_merge'), cls:'primary'}),60);
+          return; }
+        apply();
      }}]);
 }
 /* v859 — HIS 9 Oct (video): on bill 2852 he opened ✏️ and typed "jag" to put another
@@ -35025,11 +35100,12 @@ function invCardHTML(x){
   const _dt=!_ds||x.kind==='sale'?'':(_ds.done>=_ds.all?`<span class="vy-tag ok" style="margin-left:4px">📦 ${t('dlv_done')}</span>`:(_ds.done>0?`<span class="vy-tag part" style="margin-left:4px">📦 ${_ds.done}/${_ds.all}</span>`:`<span class="vy-tag due" style="margin-left:4px">⏳ ${t('dlv_not')}</span>`));
   const k=x.kind, id=jq(x.rec.id);
   return `<div class="vy-row${_cx?' cx':''}" onclick="${_cx?`openInvoicePreview('${k}','${id}')`:`openInvoiceForm('${k}','${id}')`}">
-    <div class="r1"><span class="nm">${esc(x.rec.customerName||'\u2014')}</span><span class="vy-tag ${tag[0]}">${tag[1]}</span>${_dt}
+    <div class="r1"><span class="nm">${esc(x.rec.customerName||'\u2014')}</span><span class="vy-tag ${tag[0]}">${tag[1]}</span>
       <span class="no">#${esc(invShortNo(x.inv.no))}</span></div>
     ${(()=>{ try{ const on=(x.kind==='order'&&x.rec.orderNo)?(orderNosOf(x.rec).join(', ')||x.rec.orderNo):String(x.inv.orderNo||x.rec.orderNo||'');
-      const dd=x.rec.deliveryDate||x.inv.deliveryDate||''; if(!on&&!dd)return '';
-      return `<div class="hint" style="margin:0 0 2px;font-size:12.5px">${[on?'\u{1F4CB} #'+esc(on):'', dd?'\u{1F69A} '+esc(fmtDate(dd)):''].filter(Boolean).join(' \u00B7 ')}</div>`; }catch(e){ return ''; } })()}
+      const dd=x.rec.deliveryDate||x.inv.deliveryDate||''; if(!on&&!dd&&!_dt)return '';
+      /* v1035 — audit: the delivery tag sat beside the name and cut it to "SAILESH KR. J…"; it lives on this line now */
+      return `<div class="hint" style="margin:0 0 2px;font-size:12.5px">${[on?'\u{1F4CB} #'+esc(on):'', dd?'\u{1F69A} '+esc(fmtDate(dd)):''].filter(Boolean).join(' \u00B7 ')}${_dt}</div>`; }catch(e){ return ''; } })()}
     <div class="r2"><b>${money(_cx?((c.orig||{}).total||c.total):c.total)}</b><span class="dt">${fmtDate(x.inv.date)}</span></div>
     <div class="r3"><span class="bal">${_cx?'':t('vy_balance')+' '+money(Math.max(0,due))}</span>
       <span class="acts">
@@ -42251,10 +42327,10 @@ function odProdToggle(gid){ _odProd[gid]=!_odProd[gid]; refreshDetail(detailId);
    Length-less garments (Safa, Juti, Waist Coat without L) used to look as if nothing was measured. */
 function pieceMainMeas(gid,v){ v=v||{}; try{ const g=G(gid); const cs=g?mcols(g):[];
     const c=(v.L&&cs.find(c=>c.k==='L'))||cs.find(c=>String(v[c.k]||'').trim()); if(!c)return v.L?('L '+v.L):'';
-    return (c.k==='L'?'L':c.n)+' '+v[c.k]; }catch(e){ return v.L?('L '+v.L):''; } }
+    return c.n+' '+v[c.k]; }catch(e){ return v.L?('L '+v.L):''; } }   /* v1035: "Length 28", not "L 28" — new staff read words */
 function pieceHasL(gid){ try{ const g=G(gid); return !!(g&&mcols(g).some(c=>c.k==='L')); }catch(e){ return true; } }
 function pieceMediaTag(o,gid){ const ph=((o.itemPhotos||{})[gid]||[]).length, vc=((o.itemVoice||{})[gid]||[]).length;
-  return (ph?` \u{1F4F7}${ph}`:'')+(vc?` \u{1F399}\uFE0F${vc}`:''); }
+  return (ph?` <span class="pmt">\u{1F4F7} ${ph}</span>`:'')+(vc?` <span class="pmt">\u{1F399}\uFE0F ${vc}</span>`:''); }
 /* v920: set every piece of the order (or of one person) to one status. Undo puts each piece back where it was. */
 function odSetAll(oid,s,mid){
   const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
@@ -42300,6 +42376,12 @@ function odAddPiece(oid,mid){ openOrderForm(oid);
     const h=[...document.querySelectorAll('#sheet .section-h')].find(e=>/items|cutting|कपड़े/i.test(e.innerText));
     const tg=(h&&h.nextElementSibling)||h; if(tg)tg.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} },350); }
 async function openDetailWho(id,mid){ await openDetail(id); if(mid)odWhoOpen(mid); }
+/* v1033 — HIS 22 Dec: "family order mein search kiya to sirf ek hi aadmi dikhta hai, back jao tab saari family aati hai."
+   A search that names one person of a family order now opens the WHOLE order, scrolled to that person, his card lit for a
+   moment. (v937 opened his page alone.) His own page is still one tap on his name. */
+function odFocusWho(mid){ _odWho=null; _odItem=null;
+  setTimeout(()=>{ try{ const c=document.querySelector('#tab-detail .od-who[data-mid="'+(window.CSS&&CSS.escape?CSS.escape(mid):mid)+'"]');
+    if(c){ c.scrollIntoView({block:'center'}); c.classList.add('od-flash'); setTimeout(()=>c.classList.remove('od-flash'),1800); } }catch(e){} },250); }
 function odWhoOpen(mid){ _odSaveSc(); _odWho=mid||null; _odItem=null; const k=_odKey(); if(_curDetailId)openDetail(_curDetailId); try{ window.scrollTo(0,0); }catch(e){} if(!mid)_odBackSc(k); }
 function odMemberName(oid,mid){
   const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return; const m=(o.members||[]).find(x=>x.id===mid); if(!m)return;
@@ -42408,13 +42490,20 @@ function odEditCust(oid){
         const nm=(($('#odCnIn')||{}).value||'').trim();
         const ph=(($('#odCpIn')||{}).value||'').replace(/[^0-9+]/g,'').trim();
         if(!nm){toast(t('t_no_name'),'bad');return;}
-        o.customerName=nm; o.phone=ph;
         /* the customer record is the same person, so it must move too — otherwise the
            order says one name and every list and message still says the old one */
         const c=o.customerId?(DB.customers||[]).find(x=>x.id===o.customerId):null;
-        if(c){ c.name=nm; c.phone=ph; }
-        touchOrder(o.id); save(o.id); closeSheet();
-        toast(t('od_cust_saved'),'ok'); refreshDetail(oid);
+        /* v1034 — same job as the customer page and the bill's ✏️: his other orders and bills follow the new name
+           (custRelink), the books are renamed, and a phone that is someone else's asks Keep both / Join */
+        const apply=()=>{ o.customerName=nm; o.phone=ph;
+          if(c){ const _old=c.name; c.name=nm; c.phone=ph; try{ custRelink(c.id,nm,ph); }catch(e){} try{ if(_old&&nameNorm(_old)!==nameNorm(nm))custRenameBooks(c.id,_old,nm); }catch(e){} }
+          touchOrder(o.id); save(o.id); closeSheet(); closeModal();
+          toast(t('od_cust_saved'),'ok'); refreshDetail(oid); };
+        const dq=ph10(ph), clash=(c&&dq)?(DB.customers||[]).find(x=>x.id!==c.id&&ph10(x.phone)===dq):null;
+        if(clash){ confirmModal('⚠️ '+t('cu_dup_t'), t('cu_dup_msg',{n:esc(clash.name||'—')}),
+            ()=>{ closeModal(); apply(); }, ()=>{ closeModal(); closeSheet(); custMergePick(c.id,clash.id); },
+            {yes:t('cu_dup_keep'), no:t('cu_dup_merge'), cls:'primary'}); return; }
+        apply();
      }}]);
 }
 function odMoreToggle(){ _odMore=!_odMore; if(!_odMore){ _odX=false; _odSec=''; } if(_curDetailId)openDetail(_curDetailId); }
@@ -43496,7 +43585,7 @@ function krRowHTML(r){ const o=(DB.orders||[]).find(x=>x.id===r.oid); const on=!
     <div data-kr="${esc(r.key)}"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
       <input type="checkbox" ${on?'checked':''} onchange="kiTick2('${jq(r.key)}',this.checked)" style="width:24px;height:24px;flex:0 0 auto;margin-top:1px">
       <span style="min-width:0;flex:1"><b>#${esc(r.ono)} · ${esc(r.label)}${q>1?` ×${q}${karGotOf(o,r.gid)?` <span class="hint">(${karGotOf(o,r.gid)} ${t('kr_came')})</span>`:''}`:''}</b>
-        <div class="hint">${esc(r.who)}${r.dd?' · '+ddTag(r.dd):''} · ${kindLabel(((o&&o.karKind)||{})[r.gid])}${(_ki.rq&&r.kid&&r.kid!==_ki.kid)?' · <b>👷 '+esc(karigarName(r.kid))+'</b>':''}</div>${pieceTrailHTML(r.oid,r.gid)}</span></label>
+        <div class="hint">${esc(r.who)}${r.dd?' · '+ddTag(r.dd):''}</div>${pieceTrailHTML(r.oid,r.gid,false,_ki.kid)}</span></label>
     ${(on&&_mk)?`<div class="hint" style="margin-top:8px">🖍️ ${t('ki_mk_rate')}</div>`:''}
     ${(on&&!_mk)?`${kvChipsHTML(_ki.kid,r.gid,((_ki.var||{})[r.key]!==undefined?(_ki.var||{})[r.key]:((o&&o.karVar&&o.karVar[r.gid])||'')),'krVarTap')}<div class="row" style="gap:8px;margin-top:10px;align-items:center">
         <span style="flex:0 0 auto;font-weight:700">👷 ${t('ki_kar_rate')}</span>
@@ -43677,14 +43766,14 @@ function kiAssignedRows(){
    hoke aaya, kahan karigar ke paas gaya hua hai." One short line per piece, read from the record that already exists (o.jobs =
    finished legs, o.assign/o.recv = the leg now): ✓ for every stage it came back from, the man's name and days for where it is now.
    Nothing new is stored. A tap opens the piece's whole history, where a hand-over can be corrected. ══════════ */
-function pieceTrailHTML(oid,gid,plain){ const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return '';
+function pieceTrailHTML(oid,gid,plain,hereKid){   /* v1035: hereKid — on that karigar's own Receive screen his name is not repeated on every row */ const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return '';
   const legs=((o.jobs||{})[gid]||[]).filter(l=>l&&!l.part), kNow=(o.assign||{})[gid]||'';
   if(!legs.length&&!kNow)return '';
   const ico=k=>KI_ICO[k||'silai']||KI_ICO.silai;
   const bits=legs.map(l=>`<span style="color:var(--ok);font-weight:700">${kindLabel(l.kind)} ✓</span>`);   /* icon AND word — new staff read words */
   if(kNow){ const back=karRecvDate(o,gid), out=(o.issued||{})[gid]||'', k=(o.karKind||{})[gid];
     bits.push(back?`<span style="color:var(--ok);font-weight:700">${kindLabel(k)} ✓</span>`
-      :`<b style="color:var(--saffron2)">${ico(k)} ${esc(karigarName(kNow))}${out?' · '+t('jr_since',{n:Math.max(0,-daysLeft(out))}):''}</b>`); }
+      :`<b style="color:var(--saffron2)">${kindLabel(k)}${(hereKid&&hereKid===kNow)?'':' · '+esc(karigarName(kNow))}${out?' · '+t('jr_since',{n:Math.max(0,-daysLeft(out))}):''}</b>`); }   /* v1035: the work in words, then who, then days */
   return `<div class="pc-trail" data-trail="${esc(oid+'|'+gid)}" ${plain?'':`onclick="event.preventDefault();event.stopPropagation();kiPieceHist('${jq(oid)}','${jq(gid)}')"`} style="margin-top:4px;font-size:13px;cursor:pointer;display:flex;gap:8px;flex-wrap:wrap;align-items:center">${bits.join('<span class="hint">›</span>')}</div>`; }
 /* the Yet-to-issue list in its groups: back from marka first, then back from embroidery, then the rest */
 function kiGroupedHTML(vis,shown,kk){ const _so=x=>x.stage==='marka'?0:x.stage==='emb'?1:2;
@@ -44290,7 +44379,7 @@ function odReadyHTML(o){ try{
     /* pieces in the same place go on one line: "with Afroz · since 7 Nov — Sherwani, Bandi" */
     const ex=rows.find(r=>r.txt===txt); if(ex)ex.p.push({gid,nm}); else rows.push({txt,p:[{gid,nm}]}); });
   if(!rows.length)return `<div class="card od-ready ok">✅ <b>${t(dlv===ks.length?'rd_all_dlv':'rd_all_ready')}</b></div>`;
-  return `<div class="card od-ready">${rows.map(r=>`<div class="od-rd-row">⏳ <b>${esc(r.txt)}</b><div class="od-rd-p">${(o.members||[]).length>1?`<span class="hint">${r.p.length} ${t('ki_pcs')}</span>`:r.p.map(x=>`<span class="od-rd-pc" onclick="odItemToggle('${jq(x.gid)}')">${esc(x.nm)}</span>`).join('')}</div></div>`).join('')}${inShop?`<div class="hint" style="margin-top:4px;color:var(--ok)">✅ ${t('rd_in_shop',{n:inShop})}</div>`:''}</div>`;
+  return `<div class="card od-ready">${rows.map(r=>`<div class="od-rd-row"${(o.members||[]).length>1?` style="cursor:pointer" onclick="if(!event.target.closest('.od-rd-pc'))this.classList.toggle('open')"`:''}>⏳ <b>${esc(r.txt)}</b><div class="od-rd-p">${(o.members||[]).length>1?`<span class="hint od-rd-more" style="cursor:pointer" onclick="this.closest('.od-rd-row').classList.toggle('open')">${r.p.length} ${t('ki_pcs')} ›</span><span class="od-rd-all">${r.p.map(x=>`<span class="od-rd-pc" onclick="odItemToggle('${jq(x.gid)}')">${esc(x.nm)}</span>`).join('')}</span>`:r.p.map(x=>`<span class="od-rd-pc" onclick="odItemToggle('${jq(x.gid)}')">${esc(x.nm)}</span>`).join('')}</div></div>`).join('')}${inShop?`<div class="hint" style="margin-top:4px;color:var(--ok)">✅ ${t('rd_in_shop',{n:inShop})}</div>`:''}</div>`;
 }catch(e){ return ''; } }
 function clothPlanOf(x,gid){ return (x&&x.clothPlan&&x.clothPlan[gid])||null; }
 function clothPlanLabel(cp){ if(!cp)return ''; if(cp.cust)return t('ki_cloth_cust'); if(cp.party)return t('cp_party_lbl',{p:cp.partyName||'—'})+(cp.on?' · '+fmtDate(cp.on):''); const th=cp.thaanId&&TH(cp.thaanId);
@@ -44445,21 +44534,23 @@ async function odShareGroup(oid){ const o=(DB.orders||[]).find(x=>x.id===oid); i
   if(files.length){ bkDownload(files[0],files[0].name); toast(t('pdf_saved'),'ok'); return; }   /* a computer: the PDF is saved */
   waSend('',cap+'\n\n'+buildMasterText(o,o.items||[]),true);
 }
-async function kiShareSlips(keys,auto){
+async function kiShareSlips(keys,auto,what){
   keys=(keys||[]).filter(Boolean); if(!keys.length)return;
+  /* v1035 — HIS 23 Dec: "kabhi sirf naap + design, kabhi sirf photo aur recording." what={m,p,v}; nothing given = everything */
+  const W=Object.assign({m:1,p:1,v:1},what||{});
   if(auto&&!(navigator.canShare&&navigator.share))return;   /* after Give, on a device with no share sheet: nothing opens by itself */
   const files=[], voices=[], by={};
   keys.forEach(k=>{ const p=String(k).split('|'); (by[p[0]]=by[p[0]]||[]).push(p[1]); });
   for(const oid of Object.keys(by)){ const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)continue;
     for(const gid of by[oid]){
-      try{ const c=await itemSlipImage(o,gid); const b=await new Promise(r=>c.toBlob(r,'image/png'));
+      if(W.m)try{ const c=await itemSlipImage(o,gid,!W.p); const b=await new Promise(r=>c.toBlob(r,'image/png'));
         if(b)files.push(new File([b],'PARAMPARA-'+(memberOno(o,memberOf(gid))||o.orderNo)+'-'+(((G(gid)||{}).n)||'piece').replace(/\s+/g,'-')+'.png',{type:'image/png'})); }catch(e){}
       /* v1027 — HIS 19 Dec: "photos, recording sab karigar ko bhejna tha". The slip carries the first 2 photos; every photo
          after that goes as its own picture, so none is left behind. */
-      { const _ph=((o.itemPhotos||{})[gid])||[]; for(let i=2;i<_ph.length;i++){ try{ const b=await mGet(_ph[i]); if(b)files.push(new File([b],'PARAMPARA-'+(memberOno(o,memberOf(gid))||o.orderNo)+'-photo-'+(i+1)+'.jpg',{type:b.type||'image/jpeg'})); }catch(e){} } }
-      for(const v of(((o.itemVoice||{})[gid])||[])){ try{ const f=await voiceFile(v.voiceId); if(f)voices.push(f); }catch(e){} } } }
+      if(W.p){ const _ph=((o.itemPhotos||{})[gid])||[]; for(let i=(W.m?2:0);i<_ph.length;i++){ try{ const b=await mGet(_ph[i]); if(b)files.push(new File([b],'PARAMPARA-'+(memberOno(o,memberOf(gid))||o.orderNo)+'-photo-'+(i+1)+'.jpg',{type:b.type||'image/jpeg'})); }catch(e){} } }
+      if(W.v)for(const v of(((o.itemVoice||{})[gid])||[])){ try{ const f=await voiceFile(v.voiceId); if(f)voices.push(f); }catch(e){} } } }
   window.__lastShare={n:files.length,v:voices.length,text:false};
-  if(files.length&&navigator.canShare&&navigator.share){
+  if((files.length||voices.length)&&navigator.canShare&&navigator.share){
     const all=files.concat(voices);
     try{
       if(navigator.canShare({files:all})){ await navigator.share({files:all,title:'PARAMPARA'}); return; }
@@ -44468,8 +44559,35 @@ async function kiShareSlips(keys,auto){
   }
   /* no share sheet (computer): the same slip as text, to the karigar's own number when he has one */
   window.__lastShare={n:0,v:0,text:true};
-  Object.keys(by).forEach(oid=>{ const o=(DB.orders||[]).find(x=>x.id===oid); if(o)waSend(karigarPhoneFor(o,by[oid])||'',buildMasterText(o,by[oid]),true); });
+  Object.keys(by).forEach(oid=>{ const o=(DB.orders||[]).find(x=>x.id===oid); if(o)waSend(W.cust?(o.phone||''):(karigarPhoneFor(o,by[oid])||''),W.cust?pcNaapText(o,by[oid]):buildMasterText(o,by[oid]),true); });
 }
+/* ══════════ v1035 — ONE "Send" ON THE PIECE ══════════
+   HIS 23 Dec: "Indo-Western ka sirf customisation aur naap, ya sirf photo aur recording, karigar ko bhejna tha — kaise?"
+   and "customer ne apna naap manga hai — app se bhej sakte hain?" It already sent everything at once (as "Send to karigar
+   again", even the first time) with no choice. Now: three switches — what goes — and two buttons — to whom. */
+let _pcSend={m:1,p:1,v:1};
+function pcSendSheet(oid,gid){ const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
+  try{ const ae=document.activeElement; if(ae&&ae.blur)ae.blur(); }catch(e){}   /* a naap box still being typed in is saved first */
+  const ph=((o.itemPhotos||{})[gid]||[]).length, vc=((o.itemVoice||{})[gid]||[]).length;
+  const W={m:_pcSend.m,p:ph?_pcSend.p:0,v:vc?_pcSend.v:0};
+  const chip=(k,ico,lbl,n,ok)=>`<button class="chip pcs-chip ${W[k]?'on':''}" data-k="${k}" ${ok?'':'disabled style="opacity:.45"'} style="min-height:48px" onclick="pcSendTog(this)">${ico} ${lbl}${n!=null?' · '+n:''}</button>`;
+  modal('\u{1F4AC} '+t('pc_send'),`<p class="hint" style="margin:0 0 8px"><b>${esc(itemTitle(o,gid))}</b> · #${esc(memberOno(o,memberOf(gid))||o.orderNo||'')} · ${esc(pieceWho(o,gid)||o.customerName||'')}</p>
+    <div id="pcsChips" style="display:flex;flex-wrap:wrap;gap:8px">${chip('m','\u{1F4CF}',t('pc_s_meas'),null,true)}${chip('p','\u{1F4F7}',t('pc_photos'),ph,ph>0)}${chip('v','\u{1F399}\uFE0F',t('pc_voice'),vc,vc>0)}</div>`,
+    [{label:t('close'),cls:'ghost',fn:closeModal},
+     {label:'\u{1F464} '+t('pc_s_cust'),cls:'ghost',fn:()=>pcSendGo(oid,gid,1)},
+     {label:'\u{1F477} '+t('pc_s_kar'),cls:'primary',fn:()=>pcSendGo(oid,gid,0)}]); }
+function pcSendTog(b){ if(!b||b.disabled)return; b.classList.toggle('on'); }
+function pcSendGo(oid,gid,cust){
+  const W={}; document.querySelectorAll('#pcsChips .pcs-chip').forEach(b=>{ W[b.dataset.k]=(b.classList.contains('on')&&!b.disabled)?1:0; });
+  if(!W.m&&!W.p&&!W.v){ toast(t('pc_s_none'),'bad'); return; }
+  ['m','p','v'].forEach(k=>{ const b=document.querySelector('#pcsChips .pcs-chip[data-k="'+k+'"]'); if(b&&!b.disabled)_pcSend[k]=W[k]; });
+  closeModal(); W.cust=cust?1:0;
+  /* the customer gets his naap as plain words straight to his number; pictures and recordings go through the share list */
+  if(cust&&W.m&&!W.p&&!W.v){ const o=(DB.orders||[]).find(x=>x.id===oid); if(o)waSend(o.phone||'',pcNaapText(o,[gid]),true); return; }
+  kiShareSlips([oid+'|'+gid],false,W); }
+function pcNaapText(o,gids){ const shop=((DB.shopInfo||{}).name)||'PARAMPARA';
+  return `*${shop}* — ${pieceWho(o,gids[0])||o.customerName||''}\n`+gids.map(gid=>{ const g=G(gid); if(!g)return ''; const v=(o.m||{})[gid]||{};
+    const rows=mcols(g).filter(c=>v[c.k]).map(c=>`${c.n}: ${v[c.k]}`); return `\n*${g.n}*\n`+(rows.join('\n')||'—'); }).join('\n'); }
 /* a share that lost the tap (it took too long) is offered again under a fresh tap */
 let _kiLater=null;
 function kiShareLater(files){ _kiLater=files;
@@ -44494,10 +44612,11 @@ function pieceCareHTML(o,gid,part){ const mid=memberOf(gid), side=sideOf(gid), k
       ?`<button class="btn primary block" style="margin-top:8px;min-height:50px" onclick="clothCutGo('${jq(o.id)}','${jq(gid)}')">✂️ ${t('cp_cut')}</button>`
       :`<button class="btn primary block" style="margin-top:8px;min-height:50px" onclick="clothPick('${jq(o.id)}','${jq(gid)}')">\u{1F9F5} ${t('od_pick_cloth')}</button>`):'';
   const _giveCls=_stageBtn?'ghost':'primary';
-  const _kar=`${done?_clothLine:(out?_clothLine+`<div class="hint" style="margin-top:10px">\u{1F477} ${esc(t('ki_with',{k:karigarName(kid),d:fmtDate((o.issued||{})[gid]||'')}))}</div>
-      <div class="row" style="margin-top:6px;gap:6px"><button class="btn ghost" style="flex:2;min-height:46px" onclick="itemWA('${o.id}','${jq(gid)}')">\u{1F4AC} ${t('ki_send_again')}</button>
+  const _kar=`${done?_clothLine:(out?_clothLine+`
+      <div class="row" style="margin-top:10px;gap:6px"><button class="btn ghost pc-send" style="flex:3;min-height:46px" onclick="pcSendSheet('${o.id}','${jq(gid)}')">\u{1F4AC} ${t('pc_send')}</button>
         <button class="btn ghost" style="flex:1;min-height:46px" onclick="itemPrint('${o.id}','${jq(gid)}')">\u{1F5A8}️</button></div>`
      :_clothLine+_stageBtn+`<div class="row" style="margin-top:8px;gap:6px"><button class="btn ${_giveCls}" style="flex:3;min-height:${_stageBtn?46:50}px" onclick="kiGiveOne('${o.id}','${jq(gid)}')">\u{1F4E4} ${t('ki_give_this')}</button>
+        <button class="btn ghost pc-send" style="flex:1;min-height:${_stageBtn?46:50}px" title="${t('pc_send')}" aria-label="${t('pc_send')}" onclick="pcSendSheet('${o.id}','${jq(gid)}')">\u{1F4AC}</button>
         <button class="btn ghost" style="flex:1;min-height:${_stageBtn?46:50}px" title="${t('ki_print_slip')}" onclick="itemPrint('${o.id}','${jq(gid)}')">\u{1F5A8}️</button></div>`)}`;
   return part==='fold'?_fold:part==='kar'?_kar:(_fold+_kar); }
 /* receive: the karigar from a searchable list, not a drop-down that opened on the first name */
@@ -44726,9 +44845,10 @@ function slipCanvas(o,itemId){
 }
 /* v926 — HIS 7 Nov: the karigar got the slip, the design photo AND the same measurements as text. ONE picture now:
    the slip with the design photo(s) under it. Text goes only where a picture cannot (no share sheet). */
-async function itemSlipImage(o,gid){
+async function itemSlipImage(o,gid,noPh){
   const c=slipCanvas(o,gid); const imgs=[];
   const gids=gid?[gid]:sortItems(o.items);
+  if(noPh)return c;   /* v1035: "naap only" — the slip without photos */
   for(const k of gids){ for(const pid of((o.itemPhotos&&o.itemPhotos[k])||[]).slice(0,2)){ try{ const b=await mGet(pid); if(b){ const bm=await createImageBitmap(b); imgs.push(bm); } }catch(e){} } if(imgs.length>=3)break; }
   try{ if(imgs.length<3){ const pid=slipBodyPhoto(o,gid); if(pid){ const b=await mGet(pid); if(b)imgs.push(await createImageBitmap(b)); } } }catch(e){}   /* v928 */
   if(!imgs.length)return c;
