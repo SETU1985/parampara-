@@ -1419,7 +1419,7 @@ body.staff-mode nav button.add,body.staff-mode #nav-invoices,body.staff-mode #na
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1037</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1040</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -2103,7 +2103,7 @@ const T={
   dg_lastbk:'Last backup file: {w}',
   dg_nobk:'No backup file has ever been taken from this device',
   dg_open:'Reset or replace book',
-  od_fam_nos:'Family', ln_add_for:'Add item for {n}', ln_other:'Other items', ln_person:'For', od_edit_no:'Change the order number',
+  od_fam_nos:'Family', osu_title:'Order Status Update', osu_left:'{n} orders open · {d} updated now', osu_find:'Name, order no. or phone', osu_sort:'Sort', osu_old:'Oldest first', osu_new:'Newest first', osu_ddate:'Delivery date', osu_all:'All open', osu_late:'Date passed', osu_fdue:'Payment due', osu_nobill:'No bill', osu_money_to:'Money received into', osu_dp:'Delivered + Paid', osu_d:'Delivered · Payment due', osu_dl:'Delivered', osu_p:'Paid', osu_bill:'Make bill', osu_is_dl:'Delivered', osu_bill_amt:'Bill {m}', osu_due:'Due {m}', osu_paid:'Paid', osu_more:'{n} more — search or filter to see them', osu_none:'All orders are delivered and paid', osu_none_f:'Nothing matches — change the search or filter', osu_note:'Order Status Update', osu_t_dp:'Delivered + paid', osu_t_d:'Delivered · payment due', osu_t_p:'Payment received', ln_add_for:'Add item for {n}', ln_other:'Other items', ln_addmore:'Add more items', ln_person:'For', od_edit_no:'Change the order number',
   rp_summary:'Sales summary',
   rps_summary_sec:'SUMMARY',
   om_title:'Measurements for this order', mm_every:'every order', mm_pin:'this order only',
@@ -4588,7 +4588,7 @@ dl_show_hidden:'Show hidden ({n})',
   dg_lastbk:'आख़िरी बैकअप फ़ाइल: {w}',
   dg_nobk:'इस डिवाइस से कभी बैकअप फ़ाइल नहीं ली गई',
   dg_open:'किताब रीसेट / बदलें',
-  od_fam_nos:'परिवार', ln_add_for:'{n} के लिए आइटम जोड़ें', ln_other:'बाकी आइटम', ln_person:'किसके लिए', od_edit_no:'ऑर्डर नंबर बदलें',
+  od_fam_nos:'परिवार', osu_title:'ऑर्डर स्टेटस अपडेट', osu_left:'{n} ऑर्डर खुले · अभी {d} अपडेट हुए', osu_find:'नाम, ऑर्डर नं. या फ़ोन', osu_sort:'क्रम', osu_old:'पुराने पहले', osu_new:'नए पहले', osu_ddate:'डिलीवरी तारीख़', osu_all:'सब खुले', osu_late:'तारीख़ निकल गई', osu_fdue:'पैसा बाकी', osu_nobill:'बिल नहीं बना', osu_money_to:'पैसा किस खाते में', osu_dp:'डिलीवर + पेमेंट', osu_d:'डिलीवर · पैसा बाकी', osu_dl:'डिलीवर', osu_p:'पेमेंट आया', osu_bill:'बिल बनाएँ', osu_is_dl:'डिलीवर', osu_bill_amt:'बिल {m}', osu_due:'बाकी {m}', osu_paid:'पूरा पेमेंट', osu_more:'{n} और — देखने के लिए खोजें या फ़िल्टर करें', osu_none:'सब ऑर्डर डिलीवर और पेड हैं', osu_none_f:'कुछ नहीं मिला — खोज या फ़िल्टर बदलें', osu_note:'ऑर्डर स्टेटस अपडेट', osu_t_dp:'डिलीवर + पेमेंट', osu_t_d:'डिलीवर · पैसा बाकी', osu_t_p:'पेमेंट आया', ln_add_for:'{n} के लिए आइटम जोड़ें', ln_other:'बाकी आइटम', ln_addmore:'और आइटम जोड़ें', ln_person:'किसके लिए', od_edit_no:'ऑर्डर नंबर बदलें',
   rp_summary:'बिक्री का सार',
   rps_summary_sec:'सार',
   om_title:'इस ऑर्डर का नाप', mm_every:'हर ऑर्डर', mm_pin:'सिर्फ़ इस ऑर्डर में',
@@ -20112,6 +20112,7 @@ function menuHome(){
       row('🔔',t('debtors_report'),"followUps()")]):''}
     ${tailorOn()?sec('📋 '+t('nav_orders'),[
       row('📋',t('nav_orders'),"menuGoTab('orders')"),
+      row('✅',t('osu_title'),"osuOpen()"),
       row('✂️',t('alterations'),"go('alterations')")]):''}
     ${modOn('billing')?sec('🚚 '+t('hub_purchase'),[
       row('🚚',t('hub_purchase'),"menuGoTab('purchases')"),
@@ -20711,6 +20712,87 @@ function dlvOldGo(){ const L=dlvOldPool().filter(o=>_dlo[o.id]); if(!L.length)re
     o.itemStatus=z.s; o.delivOn=z.d; if(z.on)o.deliveredOn=z.on; else delete o.deliveredOn; if((o.log||[]).length>z.n)o.log.length=z.n;
     if(z.bc)o.billChk=z.bc; else delete o.billChk; touchOrder(o.id); });
     save(); try{ if(_sheetCur===billCheck)billCheck(); }catch(e){} try{ renderOrders(); renderHome(); }catch(e){} }); }
+/* ══════════ v1040 — ORDER STATUS UPDATE: catch the book up with the shop in one sitting ══════════
+   HIS 24 Dec: before moving to the new shop — 226 orders, none marked delivered in the app, many paid at the counter
+   but not entered. "Ek click kiya aur system mein update ho jaaye." One list of every open order (not delivered, or
+   money still due), search + sort + filter on top, and per order one-tap buttons:
+     ✅ Delivered + Paid      — every piece delivered, the whole balance received
+     🚚 Delivered · Payment due — every piece delivered, the balance stays due
+     💰 Paid                  — (already delivered, money still due) the whole balance received
+   Delivered date = the order's delivery date (today if that is still ahead). Payment date = today, into the account
+   chosen once at the top. Every tap has Undo. An order that is delivered and fully paid leaves the list. */
+let _osu={q:'',sort:'old',f:'all',acc:'',done:0};
+function osuPool(){ return (DB.orders||[]).filter(o=>o&&!o.draft&&!o.deleted&&!o.cancelled&&(o.items||[]).length&&(!orderDelivered(o)||orderBaaki(o)>0.5)); }
+function osuOpen(){ _osu={q:'',sort:'old',f:'all',acc:(cashAcc()||{}).id||'',done:0}; osuRender(); }
+function osuRender(){
+  sheetAt(osuRender,'osu');
+  const today=todayISO(), all=osuPool();
+  const q=String(_osu.q||'').trim().toLowerCase(), qd=q.replace(/\D/g,'');
+  let L=all.filter(o=>{ if(_osu.f==='late'&&!(!orderDelivered(o)&&o.deliveryDate&&o.deliveryDate<today))return false;
+      if(_osu.f==='due'&&!(orderBaaki(o)>0.5))return false;
+      if(_osu.f==='nobill'&&(o.invoice&&String(o.invoice.no||'').trim()))return false;
+      if(!q)return true;
+      const hay=(o.customerName||'')+' '+onoLabel(o)+' '+(o.orderNo||'')+' '+(o.members||[]).map(m=>(m.name||'')+' '+(m.ono||'')).join(' ');
+      return hay.toLowerCase().indexOf(q)>=0||(qd.length>=3&&String(o.phone||'').replace(/\D/g,'').indexOf(qd)>=0); });
+  const num=o=>+String(o.orderNo||'').replace(/\D/g,'')||0;
+  if(_osu.sort==='new')L.sort((a,b)=>num(b)-num(a));
+  else if(_osu.sort==='ddate')L.sort((a,b)=>String(a.deliveryDate||'9').localeCompare(String(b.deliveryDate||'9'))||num(a)-num(b));
+  else L.sort((a,b)=>num(a)-num(b));
+  const chip=(grp,v,lbl)=>`<button class="chip ${_osu[grp]===v?'on':''}" style="min-height:40px" onclick="_osu.${grp}='${v}';osuRender()">${lbl}</button>`;
+  const accs=[cashAcc()].concat(bankAccs()).filter(Boolean).filter((a,i,arr)=>arr.findIndex(x=>x.id===a.id)===i);
+  const accChip=a=>`<button class="chip ${_osu.acc===a.id?'on':''}" style="min-height:40px" onclick="_osu.acc='${jq(a.id)}';osuRender()">${a.type==='cash'?'\u{1F4B5}':'\u{1F3E6}'} ${esc(accName(a.id)||a.name||'')}</button>`;
+  const shown=L.slice(0,80);
+  const card=o=>{ const due=orderBaaki(o), dl=orderDelivered(o), billed=!!(o.invoice&&String(o.invoice.no||'').trim()), tot=orderTotal(o);
+    const b=(cls,fn,lbl)=>`<button class="btn ${cls}" style="flex:1;min-height:48px;font-size:14px" onclick="${fn}">${lbl}</button>`;
+    let btns='';
+    if(!dl&&due>0.5)btns=b('primary',`osuDo('${o.id}','dp')`,'\u2705 '+t('osu_dp'))+b('ghost',`osuDo('${o.id}','d')`,'\u{1F69A} '+t('osu_d'));
+    else if(!dl)btns=b('primary',`osuDo('${o.id}','d')`,'\u2705 '+t('osu_dl'));
+    else btns=b('primary',`osuDo('${o.id}','p')`,'\u{1F4B0} '+t('osu_p'));
+    if(!billed)btns+=b('ghost',`osuBill('${o.id}')`,'\u{1F9FE} '+t('osu_bill'));
+    return `<div class="card osu-row" data-oid="${o.id}" style="padding:11px 12px;margin-bottom:8px">
+      <div onclick="osuOrder('${o.id}')" style="cursor:pointer"><div class="kv"><b style="font-size:16px">${esc(o.customerName||'—')} <span class="hint">#${esc(onoLabel(o))}</span></b>
+        ${dl?`<span class="pill st-delivered">${t('osu_is_dl')}</span>`:''}</div>
+      <div class="hint" style="margin-top:2px">\u{1F69A} ${o.deliveryDate?fmtDate(o.deliveryDate):'—'} \u00B7 ${billed?t('osu_bill_amt',{m:money(tot)}):`<b style="color:var(--warn,#c80)">${t('osu_nobill')}</b>`}
+        ${due>0.5?`\u00B7 <b style="color:var(--bad)">${t('osu_due',{m:money(due)})}</b>`:(billed?`\u00B7 <b style="color:var(--ok)">${t('osu_paid')}</b>`:'')}</div></div>
+      <div class="row" style="gap:6px;margin-top:8px">${btns}</div></div>`; };
+  $('#sheet').innerHTML=`<div class="grip"></div>
+    <div class="vy-hd" style="padding-right:56px"><h2>\u{1F4CB} ${t('osu_title')}</h2></div>
+    <p class="hint" style="margin:0 0 8px">${t('osu_left',{n:all.length,d:_osu.done})}</p>
+    <div class="field" style="margin-bottom:8px"><input id="osuQ" value="${esc(_osu.q)}" placeholder="\u{1F50D} ${t('osu_find')}" oninput="_osu.q=this.value;osuListOnly()" autocomplete="off"></div>
+    <div class="hint" style="margin:2px 0">${t('osu_sort')}</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${chip('sort','old',t('osu_old'))}${chip('sort','new',t('osu_new'))}${chip('sort','ddate',t('osu_ddate'))}</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${chip('f','all',t('osu_all'))}${chip('f','late',t('osu_late'))}${chip('f','due',t('osu_fdue'))}${chip('f','nobill',t('osu_nobill'))}</div>
+    <div class="hint" style="margin:2px 0">${t('osu_money_to')}</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${accs.map(accChip).join('')}</div>
+    <div id="osuList">${shown.length?shown.map(card).join('')+(L.length>shown.length?`<p class="hint" style="text-align:center">${t('osu_more',{n:L.length-shown.length})}</p>`:''):`<div class="empty"><p>${all.length?t('osu_none_f'):t('osu_none')}</p></div>`}</div>
+    <div class="fab-pad"></div>`;
+  showSheet();
+}
+/* typing in search redraws only the list, so the keyboard stays up */
+function osuListOnly(){ const y=($('#sheet')||{}).scrollTop||0; const q=_osu.q; osuRender(); const i=$('#osuQ'); if(i){ i.focus(); try{ i.setSelectionRange(q.length,q.length); }catch(e){} } const sh=$('#sheet'); if(sh)sh.scrollTop=y; }
+function osuOrder(oid){ try{ openDetail(oid); }catch(e){} }
+function osuBill(oid){ try{ openOrderInvoice(oid); }catch(e){} }
+function osuDo(oid,what){
+  const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
+  const today=todayISO();
+  const snap=JSON.stringify({s:o.itemStatus||{},d:o.delivOn||{},on:o.deliveredOn||'',n:(o.log||[]).length,p:(o.payments||[]).length});
+  let got=0; const due0=orderBaaki(o);
+  if(what==='dp'||what==='p'){ const due=r2(orderBaaki(o)); if(due>0.5){ migratePayments(o);
+      const acc=_osu.acc||(cashAcc()||{}).id||''; const isCash=!!(cashAcc()&&acc===cashAcc().id);
+      o.payments.push({id:'pay_'+uid(),amt:due,date:today,acc:acc,mode:isCash?'Cash':'Bank',note:t('osu_note')});
+      o.payments.sort((a,b)=>String(a.date).localeCompare(String(b.date))); got=due; } }
+  if(what==='dp'||what==='d'){ const left=(o.items||[]).filter(g=>itemStatusOf(o,g)!=='delivered');
+    const when=(o.deliveryDate&&o.deliveryDate<=today)?o.deliveryDate:today;
+    if(left.length){ dlvApply(o,left,when); if(!o.deliveredOn||o.deliveredOn===today)o.deliveredOn=when; } }
+  touchOrder(o.id); save(o.id); _osu.done++;
+  const y=($('#sheet')||{}).scrollTop||0; osuRender(); const sh=$('#sheet'); if(sh)sh.scrollTop=y;
+  try{ renderOrders(); renderHome(); }catch(e){}
+  undoOffer((what==='p'?t('osu_t_p'):what==='d'?(due0>0.5?t('osu_t_d'):t('osu_dl')):t('osu_t_dp'))+' \u00B7 #'+onoLabel(o)+(got?' \u00B7 '+money(got):''),()=>{
+    const z=JSON.parse(snap); o.itemStatus=z.s; o.delivOn=z.d; if(z.on)o.deliveredOn=z.on; else delete o.deliveredOn;
+    if((o.log||[]).length>z.n)o.log.length=z.n; if((o.payments||[]).length>z.p)o.payments.length=z.p;
+    touchOrder(o.id); save(o.id); _osu.done=Math.max(0,_osu.done-1);
+    try{ if(_sheetCur===osuRender)osuRender(); }catch(e){} try{ renderOrders(); renderHome(); }catch(e){} });
+}
 function draftCardHTML(){
   const list=listedDrafts(); if(!list.length)return '';
   const extra=list.length-1;
@@ -29543,6 +29625,16 @@ function lnShown(it,F){ if(F===undefined)F=invFam(); const L=String((it&&it.labe
   if(it.member&&it.base&&L.length>it.base.length&&L.slice(-(it.base.length+3))===' \u2014 '+it.base)return it.base;   /* the person was renamed since */
   return L; }
 function lnFull(F,mid,shown){ const tg=lnTagOf(F,mid); return (tg&&shown)?tg+' \u2014 '+shown:shown; }
+/* v1038 — HIS 24 Dec: "bill par bhi hone se acha hoga." The saved bill and the printed/PDF bill read person by person too:
+   a heading with the person's name, number and his total, then his lines (item name only). Nothing saved changes. */
+function invPersonGroups(rec,inv){ try{ if(!rec||!rec.members)return null; const ms=activeMembers(rec); if(ms.length<2)return null;
+    const its=(inv&&inv.items)||[]; if(!its.some(it=>it&&it.member))return null;
+    const F={o:rec, ms:ms.map(m=>({id:m.id, tag:memberBillTag(rec,m.id,true)||m.name||'', nm:memberLabel(rec,m.id)||m.name||'', ono:String(memberOno(rec,m.id)||'')}))};
+    const ids=F.ms.map(m=>m.id), out=[];
+    F.ms.forEach(m=>{ const L=its.filter(it=>it&&it.member===m.id); if(L.length)out.push({head:m.nm+(m.ono?'  #'+m.ono:''), lines:L}); });
+    const other=its.filter(it=>it&&ids.indexOf(it.member)<0); if(other.length)out.push({head:t('ln_other'), lines:other, other:1});
+    out.forEach(g=>{ g.total=r2(g.lines.reduce((a,it)=>a+(+it.price||0),0)); g.lines=g.lines.map(it=>Object.assign({},it,{label:lnShown(it,F)})); });
+    return out; }catch(e){ return null; } }
 function lnSetMember(it,mid,F){ if(!it)return; F=F||invFam(); const sh=lnShown(it,F);
   if(mid)it.member=mid; else delete it.member;
   if(F){ it.label=lnFull(F,mid,sh); if(sh)it.base=sh; } }
@@ -29950,7 +30042,8 @@ function posRefresh(){
     _F.ms.forEach(m=>{ const mine=its.map((it,i)=>[it,i]).filter(([it])=>it&&it.member===m.id);
       h+=hd('\u{1F464}',m.nm,m.ono,m.id,mine.length)+mine.map(([it,i])=>posCardHTML(i,it,++_sr)).join('')+add(m.id); });
     const other=its.map((it,i)=>[it,i]).filter(([it])=>it&&ids.indexOf(it.member)<0);
-    h+=hd('\u{1F9FE}',t('ln_other'),'','',other.length)+other.map(([it,i])=>posCardHTML(i,it,++_sr)).join('')+lnNewRowHTML(_sr);
+    h+=hd('\u2795',t('ln_addmore'),'','',other.length)   /* v1039 — HIS 24 Dec: "Other items ki jagah Add more items" */
+    +other.map(([it,i])=>posCardHTML(i,it,++_sr)).join('')+lnNewRowHTML(_sr);
     el.innerHTML=h;
   }
   const c=$('#posCount'); if(c)c.textContent=t('inv_items_n',{n:(f.items||[]).length});
@@ -32301,9 +32394,12 @@ function openInvoicePreview(kind,id){
   const sm=rec.salesmanId?salesmenAll().concat(staffAll()).find(x=>x.id===rec.salesmanId):null;
   const k=kind, rid=jq(id);
   let pbal=''; try{ if(rec.customerId){ const b=custNetBal(rec.customerId); pbal=b?`${t('vy_party_bal')}: <b style="color:${b>0?'var(--bad)':'var(--ok)'}">${money(Math.abs(b))}</b>`:''; } }catch(e){}
-  const items=(inv.items||[]).map((it,i)=>{ const q=+it.qty||1, amt=+it.price||0, rate=(it.rate!==''&&it.rate!=null)?+it.rate:r2(amt/q);
+  const _pg=invPersonGroups(rec,inv); let _pn=0;
+  const _vyItem=(it,i)=>{ const q=+it.qty||1, amt=+it.price||0, rate=(it.rate!==''&&it.rate!=null)?+it.rate:r2(amt/q);
     return `<div class="vy-item"><div class="t"><span class="n">#${i+1}</span><b>${esc(it.label||'—')}</b><b style="flex:0 0 auto">${money(amt)}</b></div>
-      <div class="s"><span>${esc(it.includes||'')}</span><span>${(q!==1||String(it.unit||'').toLowerCase()==='mtr')?`${rq(q)} ${esc(it.unit||'Pcs')} × ${money(rate)}`:''}</span></div></div>`; }).join('');   /* v985: "1 Pcs × ₹28,000 = ₹28,000" only repeated the amount */
+      <div class="s"><span>${esc(it.includes||'')}</span><span>${(q!==1||String(it.unit||'').toLowerCase()==='mtr')?`${rq(q)} ${esc(it.unit||'Pcs')} × ${money(rate)}`:''}</span></div></div>`; };
+  const items=_pg?_pg.map(g=>`<div class="ln-who vy-who"><span>${g.other?'\u{1F9FE}':'\u{1F464}'} <b>${esc(g.head)}</b></span><b>${money(g.total)}</b></div>`+g.lines.map(it=>_vyItem(it,_pn++)).join('')).join('')
+    :(inv.items||[]).map((it,i)=>_vyItem(it,i)).join('');   /* v985: "1 Pcs × ₹28,000 = ₹28,000" only repeated the amount */
   const tax=r2((c.cgst||0)+(c.sgst||0)+(c.igst||0));
   const pays=(rec.payments||[]).filter(p=>+p.amt).map(p=>`<div class="vl"><span>${fmtDate(p.date)} · ${esc(p.mode||'')}${p.acc?' · '+esc(accName(p.acc)):''}</span><b>${money(+p.amt)}</b></div>`).join('');
   const src=rec.source||inv.source||'';
@@ -33696,7 +33792,12 @@ function invSheetCanvases(rec,inv){
       if(i<2)T(h,cx[i]+14,y+hh/2,{s:24,b:1}); else T(h,cx[i+1]-14,y+hh/2,{s:24,b:1,a:'right'}); });
     y+=hh; }
   let qtySum=0, amtSum=0;
-  (inv.items||[]).forEach((it,i)=>{ const p=+it.price||0, q=+it.qty||1; qtySum+=q; amtSum+=p;
+  const _pg=invPersonGroups(rec,inv); let _pn=0;
+  const _rows=_pg?[].concat(..._pg.map(g=>[{_head:g.head,_tot:g.total}].concat(g.lines))):(inv.items||[]);
+  _rows.forEach((it)=>{ if(it._head){ const hh=52; fill(X0,y,TW,hh,C.hl); BX(X0,y,TW,hh);
+      T(it._head,cx[1]+14,y+hh/2,{s:25,b:1}); T(m2(it._tot),cx[7]-14,y+hh/2,{s:24,b:1,a:'right'}); y+=hh; cuts.push(y); return; }
+    const i=_pn++;
+    const p=+it.price||0, q=+it.qty||1; qtySum+=q; amtSum+=p;
     const nm=wrap(it.label||'Item',cw[1]-28,{s:25,b:1}), inc=it.includes?wrap('Includes: '+it.includes,cw[1]-28,{s:21,i:1}):[];
     const rh=Math.max(60,16+nm.length*34+inc.length*28+(inc.length?4:0)); const top=y;
     BX(X0,y,TW,rh); for(let k=1;k<7;k++)LN(cx[k],y,cx[k],y+rh);
