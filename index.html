@@ -647,6 +647,19 @@ function pbDbName(base){ return window.PB_CO?base+'@'+window.PB_CO:base; }
      a 14px gap. The short-form gap v788 chased is cosmetic; a form that cannot be finished
      is not. */
   .save-dock .btn{flex:1}
+  /* v1044 — HIS 29 Dec iPad photos: half a row ("Bandi", "dd/mm/yyyy") showed UNDER the Save bar. A stuck bar stops at the sheet's
+     padding, and the page went on in that gap. The bar's own colour now runs to the bottom edge; anything drawn after it stays on top. */
+  .save-dock,#sheet .modal-actions,.vy-dock{box-shadow:0 calc(30px + var(--safe-b)) 0 0 var(--card)}
+  .save-dock ~ *:not(.sheet-x):not(.sheet-b):not(.sheet-m){position:relative;z-index:61}
+  #sheet .modal-actions ~ *:not(.sheet-x):not(.sheet-b):not(.sheet-m),.vy-dock ~ *{position:relative;z-index:7}
+  /* the ✕ and ← floated over the item tiles once the page was scrolled; they get a solid bar that says where he is */
+  .sheet-t{position:absolute;left:0;right:0;top:0;height:58px;z-index:19;display:none;align-items:center;justify-content:center;padding:0 108px 0 58px;
+    background:var(--card);border-bottom:1px solid var(--line)}
+  .sheet-t.on{display:flex}
+  .sheet{scroll-padding-top:62px}
+  .sheet-t::before{content:attr(data-t);font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dd-field.dd-need{border:2px solid var(--saffron);border-radius:14px;padding:10px}
+  .dd-field label{font-size:16px;font-weight:800;color:var(--txt)}
   .chip{padding:16px 8px; text-align:center; border-radius:var(--r2); border:1px solid var(--line);
     background:var(--bg2); color:var(--txt2); font-size:15px; font-weight:700; transition:.12s; position:relative;
     min-height:80px; display:flex; flex-direction:column; align-items:center; justify-content:center}
@@ -897,7 +910,7 @@ function pbDbName(base){ return window.PB_CO?base+'@'+window.PB_CO:base; }
      way Vyapar's does. It comes back the moment the keyboard closes. */
   body.kbd #sheet .modal-actions,
   body.kbd #mscrim .modal-actions,
-  body.kbd .save-dock{position:static; backdrop-filter:none; background:transparent}
+  body.kbd .save-dock{position:static; box-shadow:none; backdrop-filter:none; background:transparent}
   /* inputs default to a ~20ch intrinsic width and blow their row apart on a phone */
   .row>*,.head-grid>*,.bf-l1>*,.bf-l2>*{min-width:0}
   .row input,.row select,.head-grid input,.head-grid select,
@@ -1403,6 +1416,18 @@ function pbDbName(base){ return window.PB_CO?base+'@'+window.PB_CO:base; }
 .lg-run{text-align:right}
 .lg-run b{color:var(--info)!important}
 /* v990 */
+.od-hero{display:flex;gap:10px;margin:0 0 6px}
+.od-hb{position:relative;flex:1 1 0;min-width:0;padding:9px 12px;border-radius:14px;border:2px solid var(--saffron);background:var(--card)}
+.od-hl{font-size:12px;font-weight:700;color:var(--txt2);white-space:nowrap}
+.od-no{color:var(--saffron);font-size:30px;line-height:1.2;font-weight:900;cursor:pointer;overflow-wrap:anywhere}
+.od-no.lg{font-size:21px;line-height:1.6}.od-famnos{margin:0 0 6px}
+.od-dd{font-size:30px;line-height:1.2;font-weight:900;white-space:nowrap}
+.od-ds{font-size:13px;font-weight:800}
+.od-due{background:#8a4b00;border-color:#8a4b00;color:#fff}.od-due .od-hl{color:#fff}
+.od-due.late{background:#b3261e;border-color:#b3261e}.od-due.done{background:#1b6e4b;border-color:#1b6e4b}
+.od-due input,.od-mdd input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.od-mdd{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 12px;margin:0 0 6px;border:1px solid var(--line2);border-radius:11px;font-size:16px}
+.od-odrow{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 8px}
 .od-ready{padding:10px 12px;margin:0 0 10px;border-color:var(--saffron2)}
 .od-ready.ok{border-color:var(--ok);color:var(--ok)}
 .od-rd-row{padding:7px 0;font-size:15px;line-height:1.35;border-bottom:1px solid var(--line)}
@@ -1419,7 +1444,7 @@ body.staff-mode nav button.add,body.staff-mode #nav-invoices,body.staff-mode #na
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1040</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1045</span></small></div></div>
     <!-- v585 — the header carried seven things: logo, name, ORDERBOOK, version, EN·हिं,
          backup, gear and "0 orders · ₹0 due". Four of them were doors to screens he opens
          once a month, and two were numbers that belong on the dashboard, not in the frame
@@ -2103,7 +2128,7 @@ const T={
   dg_lastbk:'Last backup file: {w}',
   dg_nobk:'No backup file has ever been taken from this device',
   dg_open:'Reset or replace book',
-  od_fam_nos:'Family', osu_title:'Order Status Update', osu_left:'{n} orders open · {d} updated now', osu_find:'Name, order no. or phone', osu_sort:'Sort', osu_old:'Oldest first', osu_new:'Newest first', osu_ddate:'Delivery date', osu_all:'All open', osu_late:'Date passed', osu_fdue:'Payment due', osu_nobill:'No bill', osu_money_to:'Money received into', osu_dp:'Delivered + Paid', osu_d:'Delivered · Payment due', osu_dl:'Delivered', osu_p:'Paid', osu_bill:'Make bill', osu_is_dl:'Delivered', osu_bill_amt:'Bill {m}', osu_due:'Due {m}', osu_paid:'Paid', osu_more:'{n} more — search or filter to see them', osu_none:'All orders are delivered and paid', osu_none_f:'Nothing matches — change the search or filter', osu_note:'Order Status Update', osu_t_dp:'Delivered + paid', osu_t_d:'Delivered · payment due', osu_t_p:'Payment received', ln_add_for:'Add item for {n}', ln_other:'Other items', ln_addmore:'Add more items', ln_person:'For', od_edit_no:'Change the order number',
+  od_fam_nos:'Family', osu_title:'Order Status Update', osu_left:'{n} orders open · {d} updated now', osu_find:'Name, order no. or phone', osu_sort:'Sort', osu_old:'Oldest first', osu_new:'Newest first', osu_ddate:'Delivery date', osu_all:'All open', osu_late:'Date passed', osu_fdue:'Payment due', osu_nobill:'No bill', osu_money_to:'Money received into', osu_dp:'Delivered + Paid', osu_d:'Delivered · Payment due', osu_dl:'Delivered', osu_p:'Paid', osu_bill:'Make bill', osu_is_dl:'Delivered', osu_bill_amt:'Bill {m}', osu_due:'Due {m}', osu_paid:'Paid', osu_more:'{n} more — search or filter to see them', osu_more2:'Show more ({n})', osu_f_dlv:'Delivery', osu_f_pay:'Payment', osu_f_pend:'Not delivered', osu_f_due:'Still due', osu_not:'Not delivered yet', osu_back1:'Back to step 1', osu_other:'Other amount', osu_still:'Still due', osu_pdate:'Payment date', osu_pd_own:'Delivery / bill date', osu_step_ok:'This step is complete ✓', osu_help_dlv:'Mark only the orders still with you. Then the button below closes the rest.', osu_help_dlv2:'Their delivery date has not passed. Touch only one that has already gone.', osu_help_pay:'Delivered, money not entered. Orders and sale bills.', osu_bulk:'Rest are delivered ({n})', osu_bulk_msg:'{n} orders whose delivery date has passed will be marked delivered on that date. The {p} you marked Not delivered stay as they are.', osu_bulk_money:'No payment is entered here.', osu_bulk_kar:'{n} of these pieces also leave the karigar pending list.', osu_bulk_go:'Mark {n} delivered', osu_bulk_done:'{n} orders delivered', osu_none:'All orders are delivered and paid', osu_none_f:'Nothing matches — change the search or filter', osu_note:'Order Status Update', osu_t_dp:'Delivered + paid', osu_t_d:'Delivered · payment due', osu_t_p:'Payment received', ln_add_for:'Add item for {n}', ln_other:'Other items', ln_addmore:'Add more items', ln_person:'For', od_edit_no:'Change the order number',
   rp_summary:'Sales summary',
   rps_summary_sec:'SUMMARY',
   om_title:'Measurements for this order', mm_every:'every order', mm_pin:'this order only',
@@ -2334,7 +2359,7 @@ const T={
   srt_hi:'Highest first',
   srt_lo:'Lowest first',
   members:'People in this order',
-  members_hint:'One bill, one delivery — but each person has their own measurements.',
+  members_hint:'One bill. Each person has their own measurements and date.',
   add_member:'+ Add another person',
   add_member_first:'Add another person (family / group order)',
   mem_added_next:'Next person added — name him and pick his pieces',
@@ -3013,7 +3038,7 @@ const T={
   im_stitch:'Stitching only', im_stitch_hint:'Customer brings the cloth — we only stitch. It shows under the Stitching head, not Made to order.',
   vm_next:'Next piece', vm_done:'All measurements taken',
   vm_two:'Two different numbers — say it again', vm_nonum:'No number heard',
-  vm_nofield:'Which measurement? Say the name first', vm_same:'Same number again — say the field name for the next one', vm_notonthis:'{f} is not on this piece',
+  lf_len1:'Length', vm_heard:'Heard', vm_nofield:'Which measurement? Say the name first', mem_dd:'Delivery date (blank = order date)', od_dleft:'{n} {n|day|days} left', od_dlate:'{n} {n|day|days} late', vm_same:'Same number again, not written. Wait 3 seconds, or say its name', vm_notonthis:'{f} is not on this piece',
   vm_range:'{v} is outside {a} to {b} — say it again', vm_norel:'Nothing to change yet',
   vm_bigrel:'That is too big a change — say the full number',
   vm_noundo:'Nothing to undo', vm_undone:'Undone',
@@ -4588,7 +4613,7 @@ dl_show_hidden:'Show hidden ({n})',
   dg_lastbk:'आख़िरी बैकअप फ़ाइल: {w}',
   dg_nobk:'इस डिवाइस से कभी बैकअप फ़ाइल नहीं ली गई',
   dg_open:'किताब रीसेट / बदलें',
-  od_fam_nos:'परिवार', osu_title:'ऑर्डर स्टेटस अपडेट', osu_left:'{n} ऑर्डर खुले · अभी {d} अपडेट हुए', osu_find:'नाम, ऑर्डर नं. या फ़ोन', osu_sort:'क्रम', osu_old:'पुराने पहले', osu_new:'नए पहले', osu_ddate:'डिलीवरी तारीख़', osu_all:'सब खुले', osu_late:'तारीख़ निकल गई', osu_fdue:'पैसा बाकी', osu_nobill:'बिल नहीं बना', osu_money_to:'पैसा किस खाते में', osu_dp:'डिलीवर + पेमेंट', osu_d:'डिलीवर · पैसा बाकी', osu_dl:'डिलीवर', osu_p:'पेमेंट आया', osu_bill:'बिल बनाएँ', osu_is_dl:'डिलीवर', osu_bill_amt:'बिल {m}', osu_due:'बाकी {m}', osu_paid:'पूरा पेमेंट', osu_more:'{n} और — देखने के लिए खोजें या फ़िल्टर करें', osu_none:'सब ऑर्डर डिलीवर और पेड हैं', osu_none_f:'कुछ नहीं मिला — खोज या फ़िल्टर बदलें', osu_note:'ऑर्डर स्टेटस अपडेट', osu_t_dp:'डिलीवर + पेमेंट', osu_t_d:'डिलीवर · पैसा बाकी', osu_t_p:'पेमेंट आया', ln_add_for:'{n} के लिए आइटम जोड़ें', ln_other:'बाकी आइटम', ln_addmore:'और आइटम जोड़ें', ln_person:'किसके लिए', od_edit_no:'ऑर्डर नंबर बदलें',
+  od_fam_nos:'परिवार', osu_title:'ऑर्डर स्टेटस अपडेट', osu_more2:'और दिखाओ ({n})', osu_f_dlv:'डिलीवरी', osu_f_pay:'पेमेंट', osu_f_pend:'नहीं गया', osu_f_due:'पैसा बाकी', osu_not:'अभी नहीं गया', osu_back1:'वापस स्टेप 1 में', osu_other:'दूसरी रकम', osu_still:'अभी बाकी', osu_pdate:'पेमेंट की तारीख़', osu_pd_own:'डिलीवरी / बिल की तारीख़', osu_step_ok:'यह स्टेप पूरा हुआ ✓', osu_help_dlv:'सिर्फ़ वही ऑर्डर चुनिए जो अभी दुकान में हैं। बाकी सब नीचे के बटन से बंद होंगे।', osu_help_dlv2:'इनकी डिलीवरी तारीख़ अभी बाकी है। जो जा चुका हो सिर्फ़ उसे छुएँ।', osu_help_pay:'माल चला गया, पैसा नहीं लिखा। ऑर्डर और सेल बिल दोनों।', osu_bulk:'बाकी सब डिलीवर ({n})', osu_bulk_msg:'{n} ऑर्डर जिनकी डिलीवरी तारीख़ निकल चुकी है, उसी तारीख़ पर डिलीवर होंगे। जो {p} आपने नहीं गया चुने, वे वैसे ही रहेंगे।', osu_bulk_money:'यहाँ कोई पेमेंट नहीं लिखी जाएगी।', osu_bulk_kar:'इनमें से {n} पीस कारीगर की पेंडिंग लिस्ट से भी हट जाएँगे।', osu_bulk_go:'{n} डिलीवर करें', osu_bulk_done:'{n} ऑर्डर डिलीवर', osu_left:'{n} ऑर्डर खुले · अभी {d} अपडेट हुए', osu_find:'नाम, ऑर्डर नं. या फ़ोन', osu_sort:'क्रम', osu_old:'पुराने पहले', osu_new:'नए पहले', osu_ddate:'डिलीवरी तारीख़', osu_all:'सब खुले', osu_late:'तारीख़ निकल गई', osu_fdue:'पैसा बाकी', osu_nobill:'बिल नहीं बना', osu_money_to:'पैसा किस खाते में', osu_dp:'डिलीवर + पेमेंट', osu_d:'डिलीवर · पैसा बाकी', osu_dl:'डिलीवर', osu_p:'पेमेंट आया', osu_bill:'बिल बनाएँ', osu_is_dl:'डिलीवर', osu_bill_amt:'बिल {m}', osu_due:'बाकी {m}', osu_paid:'पूरा पेमेंट', osu_more:'{n} और — देखने के लिए खोजें या फ़िल्टर करें', osu_none:'सब ऑर्डर डिलीवर और पेड हैं', osu_none_f:'कुछ नहीं मिला — खोज या फ़िल्टर बदलें', osu_note:'ऑर्डर स्टेटस अपडेट', osu_t_dp:'डिलीवर + पेमेंट', osu_t_d:'डिलीवर · पैसा बाकी', osu_t_p:'पेमेंट आया', ln_add_for:'{n} के लिए आइटम जोड़ें', ln_other:'बाकी आइटम', ln_addmore:'और आइटम जोड़ें', ln_person:'किसके लिए', od_edit_no:'ऑर्डर नंबर बदलें',
   rp_summary:'बिक्री का सार',
   rps_summary_sec:'सार',
   om_title:'इस ऑर्डर का नाप', mm_every:'हर ऑर्डर', mm_pin:'सिर्फ़ इस ऑर्डर में',
@@ -4810,7 +4835,7 @@ dl_show_hidden:'Show hidden ({n})',
   srt_hi:'बड़ा → छोटा',
   srt_lo:'छोटा → बड़ा',
   members:'इस ऑर्डर के लोग',
-  members_hint:'एक बिल, एक डिलीवरी — पर हर व्यक्ति का अपना नाप।',
+  members_hint:'एक बिल — हर व्यक्ति का अपना नाप और अपनी तारीख।',
   add_member:'+ और व्यक्ति जोड़ें',
   add_member_first:'और व्यक्ति जोड़ें (परिवार / ग्रुप ऑर्डर)',
   mem_added_next:'अगला व्यक्ति जुड़ा — नाम लिखें और उसके पीस चुनें',
@@ -5489,7 +5514,7 @@ dl_show_hidden:'Show hidden ({n})',
   im_stitch:'सिर्फ सिलाई', im_stitch_hint:'कपड़ा ग्राहक का — सिर्फ सिलाई होगी। यह सिलाई वाले head में आएगा, ऑर्डर पर बनने वाले में नहीं।',
   vm_next:'अगला आइटम', vm_done:'सारे नाप हो गए',
   vm_two:'दो अलग नंबर — फिर से बोलिए', vm_nonum:'नंबर नहीं सुनाई दिया',
-  vm_nofield:'कौन सा नाप? पहले नाम बोलिए', vm_same:'वही नंबर दोबारा — अगले के लिए नाप का नाम बोलिए', vm_notonthis:'{f} इस आइटम में नहीं है',
+  lf_len1:'लंबाई', vm_heard:'सुना', vm_nofield:'कौन सा नाप? पहले नाम बोलिए', mem_dd:'डिलीवरी डेट (खाली = ऑर्डर वाली)', od_dleft:'{n} दिन बाकी', od_dlate:'{n} दिन लेट', vm_same:'वही नंबर दोबारा, नहीं लिखा। 3 सेकंड रुकिए या नाप का नाम बोलिए', vm_notonthis:'{f} इस आइटम में नहीं है',
   vm_range:'{v} — {a} से {b} के बाहर है, फिर से बोलिए', vm_norel:'अभी बदलने को कुछ नहीं है',
   vm_bigrel:'ये बदलाव बहुत बड़ा है — पूरा नंबर बोलिए',
   vm_noundo:'वापस करने को कुछ नहीं', vm_undone:'वापस कर दिया',
@@ -6753,8 +6778,11 @@ const commonFor=c=>c==='lower'?LOWER_COMMON:(c==='upper'?UPPER_COMMON:[]);
    Sleeve/Neck/Bicep stayed empty beside a coat that already had them. Fault: "carry-over is keyed on cat, and a made-up
    garment has a cat nobody listed". A custom piece whose boxes use the upper body keys now belongs to the upper family for
    those boxes (never Length). Same body, same figures. */
-const famOf=g=>{ if(!g)return ''; if(g.cat==='custom'&&(g.fields||[]).some(c=>UPPER_COMMON.indexOf(c.k)>=0))return 'upper'; return g.cat; };
-const commonOf=g=>{ if(!g)return []; if(g.cat==='custom')return famOf(g)==='upper'?UPPER_COMMON.filter(k=>(g.fields||[]).some(c=>c.k===k)):[]; return commonFor(g.cat); };
+/* v1045 — HIS 29 Dec: "bomber jacket aur pant select kiya, lower ka measurement direct aa raha tha, upper ka nahi." His Bomber Jacket is
+   filed under Accessories; it has every upper box, but Body asked for g.cat==='upper'. The boxes decide now, not the shelf. */
+const famOf=g=>{ if(!g)return ''; if(g.cat==='upper'||g.cat==='lower')return g.cat; return (g.cat==='custom'?(g.fields||[]):itemCols(g)).some(c=>UPPER_COMMON.indexOf(c.k)>=0)?'upper':g.cat; };
+const bodyCat=g=>!g?'':(g.cat==='custom'?'custom':famOf(g));   /* a custom piece keeps its own boxes on Lengths */
+const commonOf=g=>{ if(!g)return []; if(g.cat!=='upper'&&g.cat!=='lower')return famOf(g)==='upper'?UPPER_COMMON.filter(k=>itemCols(g).some(c=>c.k===k)):[]; return commonFor(g.cat); };
 
 /* ---- state ---- */
 /* v875 — plain line icons (Vyapar style): grey, one weight, no colour of their own */
@@ -7150,6 +7178,7 @@ function save(oid){ aiDirty();
     try{ toast(t('stale_title'),'bad'); }catch(e){} return; }
   if(typeof _otherCopy!=='undefined' && _otherCopy){ try{ otherCopyBar(); }catch(e){} return; }   /* v972 */
   if(oid)touchOrder(oid);
+  try{ (DB.orders||[]).forEach(o=>{ if((o.dueBase!==undefined||(o.members||[]).length>1)&&dueSync(o))touchOrder(o.id); }); }catch(e){}
   /* v449: a record has actually been written, so a save that was waiting on the double-tap
      latch is now genuinely done and the latch closes. A save that never got here — because
      a check refused it — leaves the latch open, which is the whole point. */
@@ -8221,6 +8250,13 @@ function orderBillLines(o){
         rate:(mst&&mst.rate)?mst.rate:'',price:'',disc:0,incl:sameG?[]:nm.slice(),includes:sameG?'':nm.join(', '),okeys:ks.slice(),base:b.label,blId:b.id||''});
     });
     let rest=all.filter(k=>!_grp.has(k));
+    if(o.pickV===2){   /* v1043: picked alone = billed alone; the same piece again is a quantity */
+      const by={}; rest.forEach(k=>{ const v=variantOf(o,k), q=v?'v'+k:garmentOf(k); (by[q]=by[q]||[]).push(k); });
+      Object.values(by).forEach(ks=>{ const gg=G(ks[0]); if(!gg)return; const lb=variantOf(o,ks[0])?itemTitle(o,ks[0]):gg.n;
+        const mst=(DB.itemMaster||[]).find(m=>String(m.name).toLowerCase()===String(gg.n).toLowerCase());
+        lines.push({masterId:mst?mst.id:'',label:pre(lb),member:mem.id,gname:gg.n,hsn:mst?(mst.hsn||''):'',qty:ks.length,unit:'Pcs',
+          rate:(mst&&mst.rate)?mst.rate:'',price:'',disc:0,incl:[],includes:'',okeys:ks,base:lb}); });
+      return; }
     const kOf=g=>rest.find(k=>garmentOf(k)===g&&!variantOf(o,k));
     const kc=kOf('coat'), kp=kOf('pant');
     if(kc&&kp){
@@ -8368,6 +8404,7 @@ function isoToDMY(iso){ if(!iso)return ''; const p=String(iso).slice(0,10).split
 /* v888 - HIS 18 Oct: "delivery date mention nahi kar pa raha hoon, isi karan save bhi nahi ho raha." The calendar is an
    invisible date box laid over the text; on his phone the tap did nothing and the order could not be saved. A delivery
    date is nearly always "in a few days", so four one-tap chips set it, and the box itself now forces the calendar open. */
+document.addEventListener('change',e=>{ if(e.target&&e.target.id==='f_ddate'){ const w=document.getElementById('ddWrap'); if(w)w.classList.toggle('dd-need',!e.target.value); } });
 function ddQuick(n){
   const d=new Date(); d.setDate(d.getDate()+n);
   const i=document.getElementById('f_ddate'); if(!i)return;
@@ -8875,7 +8912,7 @@ function orderSummaryStatus(o){ const its=(o.items||[]); if(!its.length)return o
   const mark=()=>{
     base=Math.max(base, vv.height);
     { const ae=document.activeElement; const typing=!!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName||''));
-      document.body.classList.toggle('kbd', typing && window.innerWidth<700 && (vv.scale||1)<1.05 && (base - vv.height) > 140); }
+      document.body.classList.toggle('kbd', typing && (window.innerWidth<700 || navigator.maxTouchPoints>0) && (vv.scale||1)<1.05 && (base - vv.height) > 140); }
   };
   vv.addEventListener('resize', mark);
   window.addEventListener('orientationchange', ()=>{ base=vv.height; setTimeout(mark,300); });
@@ -20119,7 +20156,7 @@ function menuHome(){
       row('\u2B06\uFE0F',t('pay_out'),"payList('out')"),
       row('↪️',t('pr_menu'),"retList('purchase')"),
       row('📝',t('purchase_order'),"poList()"),
-      row('📥',t('creditors_report'),"creditors()")]):''}
+      row('📉',t('creditors_report'),"creditors()")]):''}
     ${/* v787 — the standalone Orders section moved INTO the Sale section above (same
          onclick, same destination) — Orders already has its own bottom tab, so this was
          a duplicate door, not a missing one. */''}
@@ -20207,7 +20244,7 @@ function menuHome(){
     ${sec('👤 '+t('st_title'),[
       row('👤',t('st_title'),"staffMaster()"),
       row('🕘',t('pn_title'),"staffPunch()"),
-      row('📄',t('srp_title'),"staffReport()")])}
+      row('🗒️',t('srp_title'),"staffReport()")])}
     ${/* v421 — HIS 31 Aug: "catalog hata do, app me kahin catalogue nahi chahiye mere ko.
          filhaal, baad me dekhenge." So the door is closed, not the room demolished. This
          was the only way into it in the whole app, so removing this one row takes it off
@@ -20247,20 +20284,20 @@ function menuHome(){
     ${/* v865 — HIS 9 Oct: "settings ke andar settings kabhi dekha hai?" SETTINGS opens straight onto
          every setting. No second Settings screen, no groups to guess between. */''}
     ${sec('⚙️ '+t('settings'),[
-      row('🧾',t('shop_details'),"shopInfoEdit()"),
+      row('🏬',t('shop_details'),"shopInfoEdit()"),
       row('💳',t('qr_title'),"paymentQR()"),
       row('🔢',t('num_title'),"numberingEdit()"),
-      modOn('billing')?row('🧾',t('gs_title'),"gstSetup()"):'',
+      modOn('billing')?row('🏛️',t('gs_title'),"gstSetup()"):'',
       row('🏪',t('rc_title'),"rentSetup()"),
       row('🌐',t('sg_g_app'),"settingsGroup('app')"),
       row('🏠',t('ah_title'),"arrangeHome()"),
-      row('🧩',t('mod_title'),"modulesEdit()"),
-      row('📒',t('ob_title'),"openingBulk()"),
-      row('🏦',t('ob_shop'),"openBSEdit()"),
-      row('📥',t('imp_title'),"importVyapar()"),
+      row('🔌',t('mod_title'),"modulesEdit()"),
+      row('🗃️',t('ob_title'),"openingBulk()"),
+      row('⚖️',t('ob_shop'),"openBSEdit()"),
+      row('📲',t('imp_title'),"importVyapar()"),
       row('☁️',t('cl_row'),"cloudScreen()"),
       row('🔒',t('pin_title'),"pinSetup()"),
-      row('👷',t('sm_title'),"staffEnter()"),
+      row('🧑‍💼',t('sm_title'),"staffEnter()"),
       row('🗑️',t('bin_title'),"recycleBin()"),
       row('🔁',t('ho_title'),"handoverScreen()"),
       row('🩺',t('au_title'),"stockAudit()"),
@@ -20721,50 +20758,87 @@ function dlvOldGo(){ const L=dlvOldPool().filter(o=>_dlo[o.id]); if(!L.length)re
      💰 Paid                  — (already delivered, money still due) the whole balance received
    Delivered date = the order's delivery date (today if that is still ahead). Payment date = today, into the account
    chosen once at the top. Every tap has Undo. An order that is delivered and fully paid leaves the list. */
-let _osu={q:'',sort:'old',f:'all',acc:'',done:0};
+/* v1045 — HIS 29 Dec: "1-1.5 ghante ke bhitar April se December tak ka saara bill, saara order update karna hai."
+   Three steps, one job each. 1 Delivery: about nine in ten have gone, so he marks the few that have NOT, and one button closes the rest.
+   2 Payment: delivered orders AND direct sale bills with money due — full, another amount, or still due. 3 No bill.
+   o.osuPend = "looked at, still with us"; r.billChk (v1015) = "looked at, money still due". */
+let _osu={q:'',sort:'old',f:'dlv',acc:'',done:0,pd:'today'};
+function osuOk(o){ return o&&!o.draft&&!o.deleted&&!o.cancelled; }
+function osuNoBill(o){ return !(o.invoice&&String(o.invoice.no||'').trim()); }
+function osuIsSale(r){ return (DB.sales||[]).includes(r); }
+function osuRec(id){ return (DB.orders||[]).find(x=>x.id===id)||(DB.sales||[]).find(x=>x.id===id); }
+function osuStep(f){
+  const O=(DB.orders||[]).filter(o=>osuOk(o)&&(o.items||[]).length), T=DB.sales||[];
+  if(f==='dlv')return O.filter(o=>!orderDelivered(o)&&!o.osuPend);
+  if(f==='pend')return O.filter(o=>!orderDelivered(o)&&o.osuPend);
+  if(f==='nobill')return O.filter(osuNoBill);
+  if(f==='pay'||f==='due')return O.filter(orderDelivered).concat(T.filter(r=>osuOk(r)&&!osuNoBill(r))).filter(r=>orderBaaki(r)>0.5&&(f==='due')===!!r.billChk);
+  return osuPool(); }
+function osuBulkPool(){ const td=todayISO(); return osuStep('dlv').filter(o=>o.deliveryDate&&o.deliveryDate<td); }
+function osuPend(oid,on){ const o=osuRec(oid); if(!o)return; if(on)o.osuPend=new Date().toISOString(); else delete o.osuPend; touchOrder(oid); save(oid); if(on)_osu.done++; osuKeep();
+  undoOffer((on?t('osu_not'):t('osu_back1'))+' \u00B7 #'+onoLabel(o),()=>{ if(on)delete o.osuPend; else o.osuPend=new Date().toISOString(); touchOrder(oid); save(oid); if(on)_osu.done=Math.max(0,_osu.done-1); try{ if(_sheetCur===osuRender)osuKeep(); }catch(e){} }); }
+function osuStill(id){ const r=osuRec(id); if(!r)return; const was=r.billChk; r.billChk={at:new Date().toISOString(),dl:1}; try{ if(!osuIsSale(r))touchOrder(id); }catch(e){} save(); _osu.done++; osuKeep();
+  undoOffer(t('osu_f_due')+' \u00B7 '+(r.customerName||''),()=>{ if(was)r.billChk=was; else delete r.billChk; try{ if(!osuIsSale(r))touchOrder(id); }catch(e){} save(); _osu.done=Math.max(0,_osu.done-1); try{ if(_sheetCur===osuRender)osuKeep(); }catch(e){} }); }
+function osuOther(id){ const r=osuRec(id); if(!r)return; _bcBack='osu'; billSettle(osuIsSale(r)?'sale':'order',id); }
+function osuKeep(){ const y=($('#sheet')||{}).scrollTop||0; osuRender(); const sh=$('#sheet'); if(sh)sh.scrollTop=y; try{ renderOrders(); renderHome(); }catch(e){} }
+function osuBulkAsk(){ const L=osuBulkPool(); if(!L.length)return; const kar=L.reduce((a,o)=>a+(o.items||[]).filter(g=>(o.assign||{})[g]&&!karRecvDate(o,g)&&itemStatusOf(o,g)!=='delivered').length,0);
+  modal('\u2705 '+t('osu_bulk',{n:L.length}),`<p style="font-size:15px;line-height:1.6;margin:0">${t('osu_bulk_msg',{n:L.length,p:osuStep('pend').length})}</p><p class="hint" style="margin:8px 0 0;line-height:1.6">\u{1F4B0} ${t('osu_bulk_money')}${kar?' \u{1F477} '+t('osu_bulk_kar',{n:kar}):''}</p>`,
+    [{label:'\u2190 '+t('back'),cls:'ghost',fn:()=>closeModal()},{label:'\u2705 '+t('osu_bulk_go',{n:L.length}),cls:'primary',fn:()=>{ closeModal(); osuBulkGo(); }}]); }
+function osuBulkGo(){ const L=osuBulkPool(); if(!L.length)return; const td=todayISO(), at=new Date().toISOString();
+  const snap=L.map(o=>[o,JSON.stringify({s:o.itemStatus||{},d:o.delivOn||{},on:o.deliveredOn||'',n:(o.log||[]).length})]);
+  L.forEach(o=>{ const when=o.deliveryDate<=td?o.deliveryDate:td; o.itemStatus=o.itemStatus||{}; o.delivOn=o.delivOn||{};
+    (o.items||[]).forEach(g=>{ if(itemStatusOf(o,g)!=='delivered'){ o.itemStatus[g]='delivered'; o.delivOn[g]=when; } });
+    if(!o.deliveredOn)o.deliveredOn=when; o.log=o.log||[]; o.log.push({id:uid(),ts:at,text:t('osu_note')+': '+t('osu_dl'),voiceId:null}); touchOrder(o.id); });
+  _coreDirty=true; save(); _osu.done+=L.length; _osu.f='pay'; osuRender(); if($('#sheet'))$('#sheet').scrollTop=0; try{ renderOrders(); renderHome(); }catch(e){}
+  undoOffer(t('osu_bulk_done',{n:L.length}),()=>{ snap.forEach(([o,js])=>{ const z=JSON.parse(js); o.itemStatus=z.s; o.delivOn=z.d; if(z.on)o.deliveredOn=z.on; else delete o.deliveredOn; if((o.log||[]).length>z.n)o.log.length=z.n; touchOrder(o.id); });
+    _coreDirty=true; save(); _osu.done=Math.max(0,_osu.done-snap.length); _osu.f='dlv'; try{ if(_sheetCur===osuRender)osuRender(); }catch(e){} try{ renderOrders(); renderHome(); }catch(e){} }); }
 function osuPool(){ return (DB.orders||[]).filter(o=>o&&!o.draft&&!o.deleted&&!o.cancelled&&(o.items||[]).length&&(!orderDelivered(o)||orderBaaki(o)>0.5)); }
-function osuOpen(){ _osu={q:'',sort:'old',f:'all',acc:(cashAcc()||{}).id||'',done:0}; osuRender(); }
+function osuOpen(){ _osu={q:'',sort:'old',f:'dlv',acc:(cashAcc()||{}).id||'',done:0,pd:'today'}; osuRender(); const sh=$('#sheet'); if(sh)sh.scrollTop=0; }
 function osuRender(){
   sheetAt(osuRender,'osu');
-  const today=todayISO(), all=osuPool();
+  const today=todayISO(), all=osuStep(_osu.f);
   const q=String(_osu.q||'').trim().toLowerCase(), qd=q.replace(/\D/g,'');
-  let L=all.filter(o=>{ if(_osu.f==='late'&&!(!orderDelivered(o)&&o.deliveryDate&&o.deliveryDate<today))return false;
-      if(_osu.f==='due'&&!(orderBaaki(o)>0.5))return false;
-      if(_osu.f==='nobill'&&(o.invoice&&String(o.invoice.no||'').trim()))return false;
-      if(!q)return true;
-      const hay=(o.customerName||'')+' '+onoLabel(o)+' '+(o.orderNo||'')+' '+(o.members||[]).map(m=>(m.name||'')+' '+(m.ono||'')).join(' ');
+  let L=all.filter(o=>{ if(!q)return true;
+      const hay=(o.customerName||'')+' '+(osuIsSale(o)?'':onoLabel(o)+' '+(o.orderNo||''))+' '+((o.invoice||{}).no||'')+' '+(o.members||[]).map(m=>(m.name||'')+' '+(m.ono||'')).join(' ');
       return hay.toLowerCase().indexOf(q)>=0||(qd.length>=3&&String(o.phone||'').replace(/\D/g,'').indexOf(qd)>=0); });
-  const num=o=>+String(o.orderNo||'').replace(/\D/g,'')||0;
-  if(_osu.sort==='new')L.sort((a,b)=>num(b)-num(a));
+  const num=o=>osuIsSale(o)?0:(+String(o.orderNo||'').replace(/\D/g,'')||0);
+  if(_osu.f==='pay'||_osu.f==='due')L.sort((a,b)=>bcDate(a).localeCompare(bcDate(b))*(_osu.sort==='new'?-1:1));
+  else if(_osu.sort==='new')L.sort((a,b)=>num(b)-num(a));
   else if(_osu.sort==='ddate')L.sort((a,b)=>String(a.deliveryDate||'9').localeCompare(String(b.deliveryDate||'9'))||num(a)-num(b));
   else L.sort((a,b)=>num(a)-num(b));
-  const chip=(grp,v,lbl)=>`<button class="chip ${_osu[grp]===v?'on':''}" style="min-height:40px" onclick="_osu.${grp}='${v}';osuRender()">${lbl}</button>`;
+  const chip=(grp,v,lbl)=>`<button class="chip ${_osu[grp]===v?'on':''}" style="min-height:42px;padding:6px 12px;font-size:14px" onclick="_osu.${grp}='${v}';osuRender()">${lbl}</button>`;
   const accs=[cashAcc()].concat(bankAccs()).filter(Boolean).filter((a,i,arr)=>arr.findIndex(x=>x.id===a.id)===i);
-  const accChip=a=>`<button class="chip ${_osu.acc===a.id?'on':''}" style="min-height:40px" onclick="_osu.acc='${jq(a.id)}';osuRender()">${a.type==='cash'?'\u{1F4B5}':'\u{1F3E6}'} ${esc(accName(a.id)||a.name||'')}</button>`;
-  const shown=L.slice(0,80);
-  const card=o=>{ const due=orderBaaki(o), dl=orderDelivered(o), billed=!!(o.invoice&&String(o.invoice.no||'').trim()), tot=orderTotal(o);
+  const accChip=a=>`<button class="chip ${_osu.acc===a.id?'on':''}" style="min-height:42px;padding:6px 12px;font-size:14px" onclick="_osu.acc='${jq(a.id)}';osuRender()">${a.type==='cash'?'\u{1F4B5}':'\u{1F3E6}'} ${esc(accName(a.id)||a.name||'')}</button>`;
+  const shown=L.slice(0,_osu.lim||80);
+  const card=o=>{ const sl=osuIsSale(o), due=orderBaaki(o), dl=sl||orderDelivered(o), billed=!!(o.invoice&&String(o.invoice.no||'').trim()), tot=orderTotal(o);
     const b=(cls,fn,lbl)=>`<button class="btn ${cls}" style="flex:1;min-height:48px;font-size:14px" onclick="${fn}">${lbl}</button>`;
     let btns='';
-    if(!dl&&due>0.5)btns=b('primary',`osuDo('${o.id}','dp')`,'\u2705 '+t('osu_dp'))+b('ghost',`osuDo('${o.id}','d')`,'\u{1F69A} '+t('osu_d'));
+    if(_osu.f==='dlv')btns=b('ghost',`osuPend('${o.id}',1)`,'\u{1F552} '+t('osu_not'))+b('ghost',`osuDo('${o.id}','d')`,'\u2705 '+t('osu_dl'));
+    else if(_osu.f==='pend')btns=b('primary',`osuDo('${o.id}','d')`,'\u2705 '+t('osu_dl'))+(billed&&due>0.5?b('ghost',`osuOther('${o.id}')`,'\u270F\uFE0F '+t('osu_other')):'')+b('ghost',`osuPend('${o.id}',0)`,'\u21A9 '+t('osu_back1'));
+    else if(_osu.f==='pay'||_osu.f==='due')btns=b('primary',`osuDo('${o.id}','p')`,'\u{1F4B0} '+t('osu_p')+' '+money(due))+b('ghost',`osuOther('${o.id}')`,'\u270F\uFE0F '+t('osu_other'))+(_osu.f==='pay'?b('ghost',`osuStill('${o.id}')`,'\u{1F552} '+t('osu_still')):'');
+    else if(!dl&&due>0.5)btns=b('primary',`osuDo('${o.id}','dp')`,'\u2705 '+t('osu_dp'))+b('ghost',`osuDo('${o.id}','d')`,'\u{1F69A} '+t('osu_d'));
     else if(!dl)btns=b('primary',`osuDo('${o.id}','d')`,'\u2705 '+t('osu_dl'));
     else btns=b('primary',`osuDo('${o.id}','p')`,'\u{1F4B0} '+t('osu_p'));
-    if(!billed)btns+=b('ghost',`osuBill('${o.id}')`,'\u{1F9FE} '+t('osu_bill'));
+    if(!billed&&_osu.f!=='dlv'&&_osu.f!=='pend')btns=(_osu.f==='nobill'?'':btns)+b(_osu.f==='nobill'?'primary':'ghost',`osuBill('${o.id}')`,'\u{1F9FE} '+t('osu_bill'));
     return `<div class="card osu-row" data-oid="${o.id}" style="padding:11px 12px;margin-bottom:8px">
-      <div onclick="osuOrder('${o.id}')" style="cursor:pointer"><div class="kv"><b style="font-size:16px">${esc(o.customerName||'—')} <span class="hint">#${esc(onoLabel(o))}</span></b>
-        ${dl?`<span class="pill st-delivered">${t('osu_is_dl')}</span>`:''}</div>
-      <div class="hint" style="margin-top:2px">\u{1F69A} ${o.deliveryDate?fmtDate(o.deliveryDate):'—'} \u00B7 ${billed?t('osu_bill_amt',{m:money(tot)}):`<b style="color:var(--warn,#c80)">${t('osu_nobill')}</b>`}
+      <div onclick="${sl?`osuOther('${o.id}')`:`osuOrder('${o.id}')`}" style="cursor:pointer"><div class="kv"><b style="font-size:16px">${sl?'':`<span style="color:var(--saffron2)">#${esc(onoLabel(o))}</span> `}${esc(o.customerName||'—')}${sl?` <span class="hint">${esc((o.invoice||{}).no||'')}</span>`:''}</b>
+        ${dl&&!sl&&_osu.f!=='pay'&&_osu.f!=='due'?`<span class="pill st-delivered">${t('osu_is_dl')}</span>`:''}</div>
+      <div class="hint" style="margin-top:2px">${sl?'\u{1F9FE} '+fmtDate(bcDate(o)):'\u{1F69A} '+(o.deliveryDate?fmtDate(o.deliveryDate):'—')}${sl?'':' \u00B7 '+esc([...new Set((o.items||[]).map(g=>(G(g)||{}).n||''))].filter(Boolean).slice(0,4).join(', '))} \u00B7 ${billed?t('osu_bill_amt',{m:money(tot)}):`<b style="color:var(--warn,#c80)">${t('osu_nobill')}</b>`}
         ${due>0.5?`\u00B7 <b style="color:var(--bad)">${t('osu_due',{m:money(due)})}</b>`:(billed?`\u00B7 <b style="color:var(--ok)">${t('osu_paid')}</b>`:'')}</div></div>
       <div class="row" style="gap:6px;margin-top:8px">${btns}</div></div>`; };
   $('#sheet').innerHTML=`<div class="grip"></div>
     <div class="vy-hd" style="padding-right:56px"><h2>\u{1F4CB} ${t('osu_title')}</h2></div>
-    <p class="hint" style="margin:0 0 8px">${t('osu_left',{n:all.length,d:_osu.done})}</p>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${[['dlv','1 '+t('osu_f_dlv')],['pay','2 '+t('osu_f_pay')],['nobill','3 '+t('osu_nobill')]].map(([k,l])=>`<button class="chip ${_osu.f===k?'on':''}" style="min-height:50px;padding:8px 6px;flex:1 1 30%;font-weight:800" onclick="_osu.f='${k}';_osu.lim=0;osuRender()">${l} \u00B7 ${osuStep(k).length}</button>`).join('')}</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${[['pend','\u{1F552} '+t('osu_f_pend')],['due','\u{1F4B0} '+t('osu_f_due')],['all',t('osu_all')]].map(([k,l])=>`<button class="chip ${_osu.f===k?'on':''}" style="min-height:42px;padding:6px 12px;font-size:14px" onclick="_osu.f='${k}';_osu.lim=0;osuRender()">${l} \u00B7 ${osuStep(k).length}</button>`).join('')}</div>
+    ${_osu.f==='dlv'||_osu.f==='pay'?`<p style="margin:0 0 8px;font-size:14px">${t(_osu.f==='pay'?'osu_help_pay':(osuBulkPool().length?'osu_help_dlv':'osu_help_dlv2'))}</p>`:''}
     <div class="field" style="margin-bottom:8px"><input id="osuQ" value="${esc(_osu.q)}" placeholder="\u{1F50D} ${t('osu_find')}" oninput="_osu.q=this.value;osuListOnly()" autocomplete="off"></div>
-    <div class="hint" style="margin:2px 0">${t('osu_sort')}</div>
-    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${chip('sort','old',t('osu_old'))}${chip('sort','new',t('osu_new'))}${chip('sort','ddate',t('osu_ddate'))}</div>
-    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${chip('f','all',t('osu_all'))}${chip('f','late',t('osu_late'))}${chip('f','due',t('osu_fdue'))}${chip('f','nobill',t('osu_nobill'))}</div>
-    <div class="hint" style="margin:2px 0">${t('osu_money_to')}</div>
-    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${accs.map(accChip).join('')}</div>
-    <div id="osuList">${shown.length?shown.map(card).join('')+(L.length>shown.length?`<p class="hint" style="text-align:center">${t('osu_more',{n:L.length-shown.length})}</p>`:''):`<div class="empty"><p>${all.length?t('osu_none_f'):t('osu_none')}</p></div>`}</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${chip('sort','old',t('osu_old'))}${chip('sort','new',t('osu_new'))}${_osu.f==='pay'||_osu.f==='due'?'':chip('sort','ddate',t('osu_ddate'))}</div>
+    ${['pay','due','all','pend'].includes(_osu.f)?`<div class="hint" style="margin:2px 0">${t('osu_money_to')}</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">${accs.map(accChip).join('')}</div>
+    <div class="hint" style="margin:2px 0">${t('osu_pdate')}</div>
+    <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${chip('pd','today',t('f_today'))}${chip('pd','own',t('osu_pd_own'))}</div>`:''}
+    <div id="osuList">${shown.length?shown.map(card).join('')+(L.length>shown.length?`<button class="btn ghost block" style="min-height:48px" onclick="_osu.lim=${shown.length+80};osuKeep()">${t('osu_more2',{n:L.length-shown.length})}</button>`:''):`<div class="empty"><p>${all.length?t('osu_none_f'):t('osu_step_ok')}</p></div>`}</div>
+    ${_osu.f==='dlv'&&osuBulkPool().length?`<div class="save-dock"><button class="btn primary" style="flex:1;min-height:52px" onclick="osuBulkAsk()">\u2705 ${t('osu_bulk',{n:osuBulkPool().length})}</button></div>`:''}
     <div class="fab-pad"></div>`;
   showSheet();
 }
@@ -20773,24 +20847,26 @@ function osuListOnly(){ const y=($('#sheet')||{}).scrollTop||0; const q=_osu.q; 
 function osuOrder(oid){ try{ openDetail(oid); }catch(e){} }
 function osuBill(oid){ try{ openOrderInvoice(oid); }catch(e){} }
 function osuDo(oid,what){
-  const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
+  const o=osuRec(oid); if(!o)return; const sl=osuIsSale(o);
   const today=todayISO();
-  const snap=JSON.stringify({s:o.itemStatus||{},d:o.delivOn||{},on:o.deliveredOn||'',n:(o.log||[]).length,p:(o.payments||[]).length});
+  const own=(sl?bcDate(o):String(o.deliveredOn||o.deliveryDate||bcDate(o)||'').slice(0,10)), pdate=(_osu.pd==='own'&&own&&own<=today)?own:today;
+  const snap=JSON.stringify({s:o.itemStatus||{},d:o.delivOn||{},on:o.deliveredOn||'',n:(o.log||[]).length,p:JSON.stringify(o.payments||[]),pe:o.osuPend||''});
+  if(what!=='p')delete o.osuPend;
   let got=0; const due0=orderBaaki(o);
   if(what==='dp'||what==='p'){ const due=r2(orderBaaki(o)); if(due>0.5){ migratePayments(o);
       const acc=_osu.acc||(cashAcc()||{}).id||''; const isCash=!!(cashAcc()&&acc===cashAcc().id);
-      o.payments.push({id:'pay_'+uid(),amt:due,date:today,acc:acc,mode:isCash?'Cash':'Bank',note:t('osu_note')});
+      o.payments.push({id:'pay_'+uid(),amt:due,date:pdate,acc:acc,mode:isCash?'Cash':'Bank',note:t('osu_note')});
       o.payments.sort((a,b)=>String(a.date).localeCompare(String(b.date))); got=due; } }
   if(what==='dp'||what==='d'){ const left=(o.items||[]).filter(g=>itemStatusOf(o,g)!=='delivered');
     const when=(o.deliveryDate&&o.deliveryDate<=today)?o.deliveryDate:today;
     if(left.length){ dlvApply(o,left,when); if(!o.deliveredOn||o.deliveredOn===today)o.deliveredOn=when; } }
-  touchOrder(o.id); save(o.id); _osu.done++;
+  if(!sl)touchOrder(o.id); save(sl?undefined:o.id); _osu.done++;
   const y=($('#sheet')||{}).scrollTop||0; osuRender(); const sh=$('#sheet'); if(sh)sh.scrollTop=y;
   try{ renderOrders(); renderHome(); }catch(e){}
-  undoOffer((what==='p'?t('osu_t_p'):what==='d'?(due0>0.5?t('osu_t_d'):t('osu_dl')):t('osu_t_dp'))+' \u00B7 #'+onoLabel(o)+(got?' \u00B7 '+money(got):''),()=>{
+  undoOffer((what==='p'?t('osu_t_p'):what==='d'?(due0>0.5?t('osu_t_d'):t('osu_dl')):t('osu_t_dp'))+' \u00B7 '+(sl?((o.invoice||{}).no||''):'#'+onoLabel(o))+(got?' \u00B7 '+money(got):''),()=>{
     const z=JSON.parse(snap); o.itemStatus=z.s; o.delivOn=z.d; if(z.on)o.deliveredOn=z.on; else delete o.deliveredOn;
-    if((o.log||[]).length>z.n)o.log.length=z.n; if((o.payments||[]).length>z.p)o.payments.length=z.p;
-    touchOrder(o.id); save(o.id); _osu.done=Math.max(0,_osu.done-1);
+    if((o.log||[]).length>z.n)o.log.length=z.n; if(got)o.payments=JSON.parse(z.p); if(z.pe)o.osuPend=z.pe;
+    if(!sl)touchOrder(o.id); save(sl?undefined:o.id); _osu.done=Math.max(0,_osu.done-1);
     try{ if(_sheetCur===osuRender)osuRender(); }catch(e){} try{ renderOrders(); renderHome(); }catch(e){} });
 }
 function draftCardHTML(){
@@ -21807,6 +21883,31 @@ async function renderCustPhotos(){const el=$('#cu_photos');if(!el)return;
    said, which is how a person ends up split in two — measurements under one, dues under
    the other. Saving is not blocked, because two people really can share a number (a father
    and son on the shop's own phone), but he is told and has to mean it. */
+/* v1042 — after Change, find the man he TYPED (never somebody else who happens to share the phone) */
+function custByTyped(name,phone){
+  const nn=nameNorm(name); if(!nn)return null;
+  const L=(DB.customers||[]).filter(x=>nameNorm(x.name)===nn), d=ph10(phone);
+  if(d)return L.find(x=>ph10(x.phone)===d) || (L.length===1&&!ph10(L[0].phone)?L[0]:null);
+  return L.length===1?L[0]:null;
+}
+/* v1042 — ✏️ on the order form: correct this man's own name / number, without leaving the order */
+function ordFormCustEdit(){
+  captureForm();
+  const c=custById(form&&form.customerId); if(!c)return;
+  modal('✏️ '+t('cust_edit'),
+    `<div class="field"><label>${t('customer')}</label><input id="ofc_name" value="${esc(c.name||'')}"></div>
+     <div class="field"><label>${t('phone')}</label><input id="ofc_ph" type="tel" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9+ ]/g,'')" value="${esc(c.phone||'')}"></div>`,
+    [{label:t('cancel'),cls:'ghost',fn:closeModal},
+     {label:t('save'),cls:'primary',fn:()=>{
+        const nm=String(($('#ofc_name')||{}).value||'').trim(), ph=String(($('#ofc_ph')||{}).value||'').trim();
+        if(!nm){ toast(t('cust_type_name'),'bad'); return; }
+        const old=c.name; c.name=nm; c.phone=ph;
+        custRelink(c.id,nm,ph);
+        if(old&&nameNorm(old)!==nameNorm(nm))custRenameBooks(c.id,old,nm);
+        form.customerName=nm; form.phone=ph;
+        save(); closeModal(); renderForm(); toast(t('t_cust_updated'),'ok');
+     }}]);
+}
 function custRelink(id,name,phone){
   let n=0;
   [DB.orders,DB.sales,DB.alterations].forEach(list=>(list||[]).forEach(r=>{
@@ -22544,7 +22645,7 @@ function ordEditLoses(f){
   if(!same(f.m,o.m))w.push(t('ed_w_meas'));
   if(!same([...(f.items||[])].sort(),[...(o.items||[])].sort()))w.push(t('ed_w_items'));
   if(!same(f.itemVoice,o.itemVoice)||!same((f.voiceNotes||[]).map(v=>v&&v.voiceId),(o.voiceNotes||[]).map(v=>v&&v.voiceId)))w.push(t('ed_w_voice'));
-  if(!same(f.deliveryDate,o.deliveryDate)||!same(f.trialDate,o.trialDate))w.push(t('ed_w_dates'));
+  if(!same(f.deliveryDate,o.dueBase||o.deliveryDate)||!same(f.trialDate,o.trialDate))w.push(t('ed_w_dates'));
   if(!same(f.design,o.design)||!same(f.notes,o.notes))w.push(t('ed_w_notes'));
   return w;
 }
@@ -22583,11 +22684,11 @@ function openOrderForm(editId){
     /* v711: a stale button for an order that is gone threw here and blanked the screen */
     if(!o){ toast(t('ps_open_fail'),'bad'); return; }
     form={editId,orderNo:o.orderNo,customerId:o.customerId,customerName:o.customerName,phone:o.phone,salesmanId:o.salesmanId||'',
-      orderDate:o.orderDate,deliveryDate:o.deliveryDate,trialDate:o.trialDate||'',free:!!o.free,sampleId:o.sampleId||'',items:[...(o.items||[])],
+      orderDate:o.orderDate,deliveryDate:o.dueBase||o.deliveryDate,trialDate:o.trialDate||'',free:!!o.free,sampleId:o.sampleId||'',items:[...(o.items||[])],
       m:JSON.parse(JSON.stringify(o.m||{})),design:JSON.parse(JSON.stringify(o.design||{})),
       variant:JSON.parse(JSON.stringify(o.variant||{})),
       notes:o.notes||'',total:o.total,advance:o.advance,photos:[...(o.photos||[])],voiceNotes:JSON.parse(JSON.stringify(o.voiceNotes||[])),
-      custSample:JSON.parse(JSON.stringify(o.custSample||{})), billLines:JSON.parse(JSON.stringify(o.billLines||[])),
+      custSample:JSON.parse(JSON.stringify(o.custSample||{})), billLines:JSON.parse(JSON.stringify(o.billLines||[])), ...(o.pickV?{pickV:o.pickV}:{}),
       itemPhotos:JSON.parse(JSON.stringify(o.itemPhotos||{})),itemVoice:JSON.parse(JSON.stringify(o.itemVoice||{})),bodyType:Array.isArray(o.bodyType)?[...o.bodyType]:(o.bodyType?[o.bodyType]:[]),shape:JSON.parse(JSON.stringify(o.shape||{})),clothPlan:JSON.parse(JSON.stringify(o.clothPlan||{})),
       dispatch:o.dispatch?JSON.parse(JSON.stringify(o.dispatch)):null,
       source:o.source||'', sourceRef:o.sourceRef||'', measuredBy:o.measuredBy||'',
@@ -22598,7 +22699,7 @@ function openOrderForm(editId){
        abandoned attempt walked away holding one and the same number reached three
        records. Numbering is how the shop finds a garment physically, so a number is now
        taken only when the order is actually saved. Until then the form shows no number. */
-    form={editId:null,orderNo:'',customerId:null,customerName:'',phone:'',salesmanId:'',custSample:{},billLines:[],
+    form={editId:null,orderNo:'',customerId:null,customerName:'',phone:'',salesmanId:'',custSample:{},billLines:[],pickV:2,
       orderDate:todayISO(),deliveryDate:'',   /* HIS #6: "delivery date important hai, poochhna chahiye." It was
     quietly pre-filled, so he could save an order having never once looked at the one date
     the whole production board runs on. Now it starts empty and Save refuses without it. */items:[],m:{},design:{},variant:{},notes:'',total:'',advance:'',photos:[],voiceNotes:[],itemPhotos:{},itemVoice:{},bodyType:[],shape:{},clothPlan:{},members:[],dispatch:null,source:'',sourceRef:'',sampleId:''};
@@ -22690,9 +22791,11 @@ function pieceToolsHTML(f,k,big){ if(!k||!G(k))return '';
     ${(big&&sttSupported())?`<button class="btn ghost ${(_vmOn&&_vmKey===k)?'has':''}" style="flex:1;min-height:46px" onclick="vmToggle('${dk}')">${(_vmOn&&_vmKey===k)?'\u{1F534}':'\u{1F5E3}\uFE0F'} ${t('lf_hands')}</button>`:''}</div>${big?`<button class="btn ghost block mf-door" style="min-height:44px;margin:-4px 0 12px" onclick="mfFromForm('${dk}')">📏 ${t('mf_title')}</button>`:''}`; }
 /* 🎙️ from the Lengths/Body screen: that piece's own screen, recorder open */
 function pieceVoiceGo(k){ try{ captureForm(); }catch(e){} _xOpen[k]=true; _ordFlow=''; ordStage(2,k); }
-function lfNotesHTML(f,walk){ const ks=(walk||[]).filter(k=>G(k)); if(!ks.length)return '';   /* v937: 📷 🎙️ 📝 per piece */
+function lfNotesHTML(f,walk,len){ const ks=(walk||[]).filter(k=>G(k)); if(!ks.length)return '';   /* v937: 📷 🎙️ 📝 per piece */
   return `<div style="display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 10px">${ks.map(k=>{ const g=G(k);
-    return `<div style="display:flex;align-items:center;gap:6px"><b style="font-size:13px;white-space:nowrap">${g.ico} ${esc(g.n)}${instTagHTML(f.items,k)}</b>${pieceToolsHTML(f,k,false)}</div>`; }).join('')}</div>`; }
+    return `<div style="display:flex;align-items:center;gap:6px"><b style="font-size:13px;white-space:nowrap">${g.ico} ${esc(g.n)}${instTagHTML(f.items,k)}</b>${len?lfLenTag(f,k):''}${pieceToolsHTML(f,k,false)}</div>`; }).join('')}</div>`; }
+function lfLenTag(f,k){ const g=G(k); if(!g||g.cat==='lower'||g.cat==='custom'||!vcols(g).some(c=>c.k==='L'))return ''; const v=String(((f.m||{})[k]||{}).L||'').trim();
+  return `<span class="gtag" style="cursor:pointer;${v?'':'color:var(--bad);border-color:var(--bad)'}" onclick="lfGo('len')">${t('lf_len1')} <b>${v?esc(v):'—'}</b></span>`; }
 /* body-shape words in what he said: tick them (never untick), and give back the rest */
 function vmShapeEat(txt){ let rest=' '+String(txt||'').toLowerCase().replace(/\s+/g,' ')+' '; const hits=[];
   try{ if(!form)return {hits,rest:txt};
@@ -22785,6 +22888,7 @@ function lfMediaHTML(f,walk){ const ks=(walk||[]).filter(k=>G(k)&&((((f.itemPhot
   return `<div class="section-h lf-media" style="margin-top:12px">📷 ${t('lf_media')}</div>${ks.map(k=>{ const g=G(k);
     return `<div class="lf-mp" style="margin:0 0 10px"><b style="font-size:13px">${g.ico} ${esc(g.n)}${instTagHTML(f.items,k)}</b><div class="thumbs" id="ip_${cssId(k)}" style="margin-top:6px"></div></div>`; }).join('')}`; }
 function lfMediaFill(f,walk){ try{ (walk||[]).forEach(k=>{ if(document.getElementById('ip_'+cssId(k)))renderItemPhotos(k); }); }catch(e){} }
+function lfSetOf(f,k){ if(instCount(f.items,k)<2)return ''; const b=(f.billLines||[]).find(x=>x&&x.set&&(x.keys||[]).includes(k)); return b?`<div class="hint">${esc(b.label)}</div>`:''; }
 function lfScreenHTML(f,walk){
   const mems=f.members||[], multi=mems.length>1;
   const who=k=>{ if(!multi)return ''; const m=mems.find(x=>x.id===memberOf(k)); return m&&m.name?` <span class="hint">· ${esc(m.name)}</span>`:''; };
@@ -22792,8 +22896,9 @@ function lfScreenHTML(f,walk){
     const rows=walk.map(k=>{ const g=G(k); if(!g)return ''; const cols=vcols(g);
       if(g.cat==='lower')return '';   /* v912 */
       const use=g.cat==='custom'?cols:cols.filter(c=>c.k==='L'); if(!use.length)return '';
-      return `<div class="lf-row"><div class="lf-nm">${g.ico} ${esc(g.n)}${instTagHTML(f.items,k)}${newTagHTML(f,k)}${who(k)}</div><div class="mgrid">${use.map(c=>lfInput(k,c,f)).join('')}</div></div>`; }).join('');
-    return `<h2 style="margin:0 0 10px">📏 ${t('lf_lengths')}</h2>${lfNotesHTML(f,walk)}${lfDictHTML()}${rows}${lfMediaHTML(f,walk)}
+      return `<div class="lf-row"><div class="lf-nm">${g.ico} ${esc(g.n)}${instTagHTML(f.items,k)}${newTagHTML(f,k)}${who(k)}${lfSetOf(f,k)}<div style="margin-top:6px;max-width:210px">${pieceToolsHTML(f,k,false)}</div></div><div class="mgrid">${use.map(c=>lfInput(k,c,f)).join('')}</div></div>`; }).join('');
+    const _inRow=new Set(walk.filter(k=>{ const g=G(k); return g&&g.cat!=='lower'&&(g.cat==='custom'?vcols(g):vcols(g).filter(c=>c.k==='L')).length; }));
+    return `<h2 style="margin:0 0 10px">📏 ${t('lf_lengths')}</h2>${lfDictHTML()}${rows}${lfNotesHTML(f,walk.filter(k=>!_inRow.has(k)))}${lfMediaHTML(f,walk)}
       <div class="save-dock">
         <button class="btn ghost" style="flex:1" onclick="if(_vmOn)vmStop(true);lfGo('');ordStage(2)">${t('lf_one_by_one')}</button>
         <button class="btn primary" style="flex:2" onclick="lfGo('body')">${t('lf_next_body')}</button></div>`;
@@ -22802,7 +22907,7 @@ function lfScreenHTML(f,walk){
   try{ shapeFromCustomer(f); }catch(e){}   /* v928 */
   const secs=memIds.map(mid=>{
     const mine=walk.filter(k=>memberOf(k)===mid);
-    const part=(cat,title,skip)=>{ const ks=mine.filter(k=>{ const g=G(k); return g&&g.cat===cat; }); if(!ks.length)return '';
+    const part=(cat,title,skip)=>{ const ks=mine.filter(k=>{ const g=G(k); return g&&bodyCat(g)===cat; }); if(!ks.length)return '';
       const seen={}, cells=[];
       ks.forEach(k=>{ vcols(G(k)).forEach(c=>{ if((c.k==='L'&&cat!=='lower')||seen[c.k]||(skip||[]).includes(c.k))return; seen[c.k]=1;
         /* v931: the box he types the BODY size into belongs to the piece with no ± on this field */
@@ -22812,11 +22917,11 @@ function lfScreenHTML(f,walk){
       cells.push(`<div class="mfield" role="button" style="cursor:pointer;border-style:dashed;display:grid;place-items:center;font-weight:800;color:var(--saffron2);min-height:46px" onclick="mmSecOpen('${jq(_sec)}','${cat}','${jq((skip||[]).join(','))}')">⚙️ ${t('mm_tile')}</div>`);   /* v924: every garment on this screen */
       const _sd=cat==='lower'?'lo':'up';   /* v928: body shape for this person, this side */
       return cells.length?`<div class="section-h" style="margin-top:10px">${title}</div><div class="hint" style="margin:2px 0 0">🧍 ${t('sh_body')}</div>${shapeRowHTML(f,mid,_sd,(m2,s2,v2)=>"shapeToggle('"+jq(m2)+"','"+s2+"','"+jq(v2)+"')")}<div class="mgrid">${cells.join('')}</div>`:''; };
-    const hasUp=mine.some(k=>(G(k)||{}).cat==='upper');
+    const hasUp=mine.some(k=>bodyCat(G(k))==='upper');
     const m=mems.find(x=>x.id===mid);
     return `${multi&&m?`<div style="font-weight:800;margin-top:12px">👤 ${esc(m.name||'')}</div>`:''}${part('upper',t('lf_upper'))}${part('lower',t('lf_lower'),hasUp?GLOBAL_MEAS:[])}`;
   }).join('');
-  return `<h2 style="margin:0 0 4px">🧍 ${t('lf_body')}</h2><p class="hint" style="margin:0 0 6px">${t('lf_hint')}</p>${lfLenStripHTML(f,walk)}${lfNotesHTML(f,walk)}${lfDictHTML()}
+  return `<h2 style="margin:0 0 4px">🧍 ${t('lf_body')}</h2><p class="hint" style="margin:0 0 6px">${t('lf_hint')}</p>${lfNotesHTML(f,walk,true)}${lfDictHTML()}
     ${f.customerId?`<div class="media-row" id="btPhotos" style="margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start"></div>`:''}${secs}${lfMediaHTML(f,walk)}
     <div class="save-dock">
       ${lfHasLen(walk)?`<button class="btn ghost" style="flex:1" onclick="lfGo('len')">${t('lf_back_len')}</button>`:''}
@@ -22938,6 +23043,22 @@ function ordXToggle(){_sheetScroll=$('#sheet')?$('#sheet').scrollTop:0;captureFo
 
 /* ---------- one measurement card, for one member's one garment ---------- */
 /* ---------- MEMBERS on the order form ---------- */
+/* v1042 — HIS 29 Dec: a date per person when the order is taken, ONE date on the bill and it is the LAST one.
+   With person dates, o.dueBase keeps the order's own date and o.deliveryDate becomes the NEXT piece still to be given,
+   so every late / today / karigar list is right without being taught anything. */
+function famDated(o){ return !!(o&&o.members&&o.members.length>1&&o.members.some(m=>m.dd)); }
+function pieceDue(o,gid){ const m=(o.members||[]).find(x=>x.id===memberOf(gid)); return ((o.members||[]).length>1&&m&&m.dd)||o.dueBase||o.deliveryDate||''; }
+function billDate(r){ if(!r)return ''; if(!famDated(r))return r.deliveryDate||''; if(r.billDue)return r.billDue;
+  return (r.items||[]).map(g=>pieceDue(r,g)).filter(Boolean).sort().pop()||r.deliveryDate||''; }
+function dueSync(o){ try{
+  if(!famDated(o)){ if(o.dueBase===undefined)return false; o.deliveryDate=o.dueBase; delete o.dueBase; delete o.billDue; return true; }
+  if(o.dueBase===undefined)o.dueBase=o.deliveryDate||'';
+  const its=o.items||[], pend=its.filter(g=>itemStatusOf(o,g)!=='delivered');
+  const ds=(pend.length?pend:its).map(g=>pieceDue(o,g)).filter(Boolean).sort();
+  const d=(pend.length?ds[0]:ds[ds.length-1])||o.dueBase;
+  if(o.deliveryDate===d)return false; o.deliveryDate=d; return true; }catch(e){ return false; } }
+function dueLines(o){ if(!famDated(o))return []; return o.members.map(m=>{ const ks=(o.items||[]).filter(g=>memberOf(g)===m.id); if(!ks.length)return null;
+  return {id:m.id,n:m.name||o.customerName||'',d:pieceDue(o,ks[0])}; }).filter(Boolean); }
 function ensureFormMembers(f){
   if(!Array.isArray(f.members)||!f.members.length){
     // old orders carry bare keys — keep them working under an unnamed first member
@@ -23464,6 +23585,38 @@ function obMasterGarments(m){
   if(!out.length){ const g=byName(m&&m.name); if(g)out.push(g.id); }
   return out;
 }
+/* ══════════ v1043 — BLUEPRINT 2, PART 1 (his "haan", 29 Dec): WHAT HE SOLD IS WHAT HE TAPS ══════════
+   HIS 29 Dec: "kurta pajama hai aur alag se ek bandi hai to wo kurta bandi set ke saath aa ja raha hai."
+   The bill was worked out from the pieces. On an order taken from v1043 on (pickV 2) nothing is worked out: a set is
+   picked as a set and always gets its own new pieces; a piece picked alone is billed alone. Orders without pickV keep
+   the old way, exactly. b.set = the tile the line came from. */
+const SET_TILES=[['suit2','Suit (2pc)','🤵',['coat','pant']],['suit3','Suit (3pc)','🤵',['coat','waistcoat','pant']],['blazer','Blazer','🧥',['coat']],
+  ['kset','Kurta Set','👘',['kurta','pyjama']],['kbset','Kurta Bandi Set','🎽',['kurta','bandi','pyjama']],['indoset','Indo Set','🪔',['indo','pant']],['jodset','Jodhpuri Set','🤵',['jodhpuri','pant']]];
+function setSig(gids){ return (gids||[]).map(g=>g==='jacket'?'bandi':(g==='pyjama'||g==='churidar'||g==='pant'?'low':g)).sort().join('|'); }
+function setTiles(){
+  const have=new Set(allItems().map(g=>g.id)), out=[], seen=new Set();
+  SET_TILES.forEach(([id,n,ico,g])=>{ if(!g.every(x=>have.has(x)))return;
+    const m=g.length>1?setMasterFor(g.map(x=>G(x).n)):(DB.itemMaster||[]).find(x=>!x.archived&&x.kind!=='ready'&&obNorm(x.name)===obNorm(n));
+    const own=m&&!(g.length>1&&g.some(x=>obNorm(G(x).n)===obNorm(m.name)));   /* a set never carries a single piece's name */
+    out.push({id,n:own?m.name:n,ico,g,mst:m?m.id:''}); if(g.length>1)seen.add(setSig(g)); });
+  let qk=[]; try{ qk=qkItems(); }catch(e){}
+  qk.forEach(m=>{ const g=obMasterGarments(m); if(g.length<2||seen.has(setSig(g)))return; seen.add(setSig(g));
+    out.push({id:'im_'+m.id,n:m.name,ico:(G(g[0])||{}).ico||'🧾',g,mst:m.id}); });
+  return out; }
+function setIdOf(keys){ if((keys||[]).length<2)return ''; const sg=setSig(keys.map(garmentOf)); const x=setTiles().find(z=>z.g.length>1&&setSig(z.g)===sg); return x?x.id:''; }
+function setKeys(f){ const z=new Set(); if(f&&f.pickV===2)(f.billLines||[]).forEach(b=>{ if(b&&b.set)(b.keys||[]).forEach(k=>z.add(k)); }); return z; }
+function setLines(f,mid,id){ return (f.billLines||[]).filter(b=>b&&b.mid===mid&&b.set===id); }
+function setAdd(mid,id){
+  _sheetScroll=$('#sheet')?$('#sheet').scrollTop:0; captureForm(); const x=setTiles().find(z=>z.id===id); if(!x||!form)return;
+  form.billLines=form.billLines||[];
+  const keys=x.g.map(gid=>{ let n=1; while(form.items.includes(itemKey(mid,gid,n)))n++; const k=itemKey(mid,gid,n); form.items.push(k); prefillGarment(k); return k; });
+  form.billLines.push({id:uid(),mid,masterId:x.mst,label:x.n,keys,set:x.id});
+  renderForm(); try{ saveDraft(); }catch(e){} }
+function setLess(mid,id){ const L=setLines(form,mid,id); if(L.length)obBillDel(L[L.length-1].id); }
+function setTilesHTML(f,mem){ if(f.pickV!==2)return '';
+  return setTiles().map(x=>{ const n=setLines(f,mem.id,x.id).length, a=`'${jq(mem.id)}','${jq(x.id)}'`;
+    return `<div class="chip set-t ${n?'on':''}" data-set="${esc(x.id)}" onclick="${n?'setLess':'setAdd'}(${a})"><span class="ico">${x.ico}</span>${esc(x.n)}${n?`<span class="badge">${n>1?n:'✓'}</span>
+      <span class="qstep" onclick="event.stopPropagation()"><b role="button" aria-label="${t('qty_less')}" onclick="setLess(${a})">\u2212</b><i>${n}</i><b role="button" aria-label="${t('qty_more')}" onclick="setAdd(${a})">+</b></span>`:''}</div>`; }).join(''); }
 function obKeyFree(mid,gid){
   const inGroup=new Set(); (form.billLines||[]).forEach(b=>(b.keys||[]).forEach(k=>inGroup.add(k)));
   const loose=(form.items||[]).find(k=>memberOf(k)===mid&&garmentOf(k)===gid&&!inGroup.has(k));
@@ -23483,7 +23636,8 @@ function obNameOf(f,k){ try{ return itemTitle(f,k); }catch(e){ const g=G(k); ret
 function obLinesOf(f,mid){ let L=[]; try{ L=orderBillLines(f)||[]; }catch(e){ L=[]; } return L.filter(l=>l.member===mid); }
 function obBillHTML(f,mem){
   if(_ordFocus)return '';   /* v970: adding a person / piece — the rate is set on the bill */
-  const qk=(()=>{ try{ return qkItems(); }catch(e){ return []; } })();
+  const qk=(()=>{ try{ return qkItems().filter(m=>{ if(f.pickV!==2)return true; const g=obMasterGarments(m);   /* v1043: sets and pieces have their own tile above */
+    return !g.length||(g.length===1&&obNorm((G(g[0])||{}).n)!==obNorm(m.name)&&!setTiles().some(x=>x.mst===m.id)); }); }catch(e){ return []; } })();
   const lines=obLinesOf(f,mem.id);
   if(!qk.length && !lines.length) return '';
   const singles=lines.filter(l=>(l.okeys||[]).length===1).length;
@@ -23491,8 +23645,10 @@ function obBillHTML(f,mem){
     const parts=(ks.length>1&&!sameG)?`<div class="gtags" style="margin-top:6px">${ks.map(k=>`<span class="gtag sm on-tag ob-part" style="cursor:pointer" onclick="obPartOut('${jq(k)}')">✓ ${esc(obNameOf(f,k))}</span>`).join('')}</div>`:'';
     const join=(ks.length===1&&lines.length>1)?`<span class="gtag sm ob-join" style="cursor:pointer;border-style:dashed" onclick="obJoinAsk('${jq(ks[0])}')">🔗 ${t('ob_join')}</span>`:'';
     const x=(!ks.length&&l.blId)?`<button class="ln-x" aria-label="${esc(t('ln_del'))}" onclick="obBillDel('${jq(l.blId)}')">✕</button>`:'';
+    const lo=(f.pickV===2&&l.blId&&ks.length>1&&ks.some(k=>['kurta','sherwani','indo'].includes(garmentOf(k))))?ks.map(garmentOf).find(g=>g==='pyjama'||g==='pant'):''; const to=lo==='pyjama'?'pant':'pyjama';
+    const swap=lo&&G(to)?`<span class="gtag sm ob-swap" style="cursor:pointer;border-style:dashed" onclick="obSwapLow('${jq(l.blId)}','${to}')">\u21C4 ${esc(G(to).n)}</span>`:'';
     return `<div class="card ob-line" style="padding:9px 12px;margin-bottom:6px">
-      <div style="display:flex;gap:8px;align-items:center"><b style="flex:1;min-width:0">🧾 ${esc(l.base||l.label)}${(+l.qty||1)>1?' × '+l.qty:''}</b>${join}${x}</div>${parts}</div>`; };
+      <div style="display:flex;gap:8px;align-items:center"><b style="flex:1;min-width:0">🧾 ${esc(l.base||l.label)}${(+l.qty||1)>1?' × '+l.qty:''}</b>${swap}${join}${x}</div>${parts}</div>`; };
   return `<div class="section-h" style="margin-top:4px">🧾 ${t('ob_bill_items')}</div>
     ${lines.length?`<p class="hint" style="margin:0 0 6px;font-size:12px">${t('ob_how')}</p>`:''}
     ${lines.map(row).join('')}
@@ -23502,10 +23658,19 @@ function obBillHTML(f,mem){
 function obFreeze(mid){
   const L=obLinesOf(form,mid); const keep=(form.billLines||[]).filter(b=>b.mid!==mid);
   const mine=L.filter(l=>(l.okeys||[]).length||l.blId).map(l=>{ const old=(form.billLines||[]).find(b=>b.id&&b.id===l.blId);
-    return {id:(old&&old.id)||uid(), mid, masterId:l.masterId||'', label:l.base||l.label, keys:(l.okeys||[]).slice()}; });
+    return {id:(old&&old.id)||uid(), mid, masterId:l.masterId||'', label:l.base||l.label, keys:(l.okeys||[]).slice(), ...((old&&old.set)?{set:old.set}:{})}; });
   form.billLines=keep.concat(mine); return form.billLines.filter(b=>b.mid===mid); }
+/* v1045 — HIS 29 Dec: "kurta bandi pant ya pant pajama": the same set with the other lower. What was typed for the lower moves with it. */
+function obSwapLow(id,to){ captureForm(); const b=(form.billLines||[]).find(x=>x.id===id); if(!b)return; const k=(b.keys||[]).find(x=>['pyjama','pant'].includes(garmentOf(x))); if(!k)return;
+  const mid=memberOf(k); let n=1; while(form.items.includes(itemKey(mid,to,n)))n++; const nk=itemKey(mid,to,n);
+  form.items[form.items.indexOf(k)]=nk; b.keys[b.keys.indexOf(k)]=nk;
+  Object.values(form).forEach(o=>{ if(o&&typeof o==='object'&&!Array.isArray(o)&&Object.prototype.hasOwnProperty.call(o,k)){ o[nk]=o[k]; delete o[k]; } });
+  if(!(form.m||{})[nk]||!Object.keys(form.m[nk]).length)prefillGarment(nk);
+  renderForm(); try{ saveDraft(); }catch(e){} }
 function obRelabel(b){ const names=b.keys.map(k=>{ const g=G(k); return g?g.n:''; }).filter(Boolean);
   const same=b.keys.length>1&&b.keys.every(k=>garmentOf(k)===garmentOf(b.keys[0]));
+  if(form&&form.pickV===2){ const sid=setIdOf(b.keys); if(sid)b.set=sid; else delete b.set;
+    if(sid){ const x=setTiles().find(z=>z.id===sid); b.masterId=x.mst; b.label=x.n; return; } b.masterId=''; }
   const sm=(!same&&names.length>1)?setMasterFor(names):null;
   if(sm){ b.masterId=sm.id; b.label=sm.name; return; }
   if(b.keys.length===1){ b.masterId=''; b.label=obNameOf(form,b.keys[0]); return; }
@@ -23901,7 +24066,8 @@ function memberBlockHTML(f,mem,idx,multi){
   const _fav=favItems(), _favIds=_fav.map(g=>g.id);
   /* a piece already ON this order must always show, even if he later un-starred or
      hid it — otherwise there would be no way to take it off the order */
-  const _onOrder=g=>(f.items||[]).some(k=>memberOf(k)===mem.id&&garmentOf(k)===g.id);
+  const _sk=setKeys(f);
+  const _onOrder=g=>(f.items||[]).some(k=>memberOf(k)===mem.id&&garmentOf(k)===g.id&&!_sk.has(k));
   const _extraOn=allItems().filter(g=>_onOrder(g)&&!_all.some(x=>x.id===g.id));
   const _rest=_all.filter(g=>!_favIds.includes(g.id)).concat(_extraOn);
   const _exp=!!_gcMore[mem.id];
@@ -23910,7 +24076,7 @@ function memberBlockHTML(f,mem,idx,multi){
   const _folds=_hid>0;
   const chips=_vis.map(g=>{
     const key=itemKey(mem.id,g.id);
-    const n=(f.items||[]).filter(k=>memberOf(k)===mem.id&&garmentOf(k)===g.id).length;
+    const n=(f.items||[]).filter(k=>memberOf(k)===mem.id&&garmentOf(k)===g.id&&!_sk.has(k)).length;
     const on=n>0;
     /* v701 — HIS 15 Sept: "kurta ka do piece pasand kiya papa ke liye... quantity badhane ka
        scope hi nahi hai." Another piece of the same garment existed only as "One more" on the
@@ -23953,8 +24119,9 @@ function memberBlockHTML(f,mem,idx,multi){
       </div>
       <button class="btn sm ghost" onclick="manageRels()" title="${t('ml_manage')}">⚙️</button>
       <button class="btn sm danger" onclick="delMember('${mem.id}')">✕</button>
+      <label style="flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;min-width:0"><span style="font-size:12px;font-weight:800;color:var(--txt2);white-space:nowrap">🚚 ${t('mem_dd')}</span><input type="date" data-mdd="${mem.id}" value="${esc(mem.dd||'')}" style="margin:0;flex:1 1 130px;min-width:0;width:auto"></label>
     </div>`:''}
-    <div class="chip-grid">${chips}</div>
+    <div class="chip-grid">${setTilesHTML(f,mem)}${chips}</div>
     ${obBillHTML(f,mem)}
 
     ${/* HIS #1: "start measuring se pehle length wale section ka koi matlab hai kya?" On a
@@ -24102,7 +24269,7 @@ function renderForm(){
           ${(navigator.contacts&&navigator.contacts.select)?`<button class="btn sm ghost" style="margin-top:8px" onclick="pickContact()">📇 ${t('from_contacts')}</button>`:''}</div></div>
       <div class="gtags" style="margin-top:12px"><span class="gtag${f.free?' on':''}" id="f_free" role="button" style="cursor:pointer;${f.free?'border-color:var(--saffron);color:var(--saffron2);font-weight:800':''}" onclick="ordFreeToggle()">🏠 ${t('ord_free')}${f.free?' ✓':''}</span></div>
       ${f.free?`<p class="hint" style="margin:4px 2px 0">${t('ord_free_hint')}</p>`:''}
-      <div class="field dd-field" id="ddWrap" style="margin-top:14px"><label>🚚 ${t('delivery')} *</label>
+      <div class="field dd-field${f.deliveryDate?'':' dd-need'}" id="ddWrap" style="margin-top:14px"><label>🚚 ${t('delivery')} *</label>
         ${dateField("f_ddate",f.deliveryDate,'',true)}
         <div class="gtags" style="margin-top:8px">${[3,7,10,14].map(n=>`<span class="gtag" style="cursor:pointer" onclick="ddQuick(${n})">${t('dd_in'+n)}</span>`).join('')}</div></div>
       <div class="field" style="margin-top:8px"><label>👗 ${t('trial_date')}</label>
@@ -24189,7 +24356,7 @@ function renderForm(){
   const rc = f.customerId
     ? `<div class="cust-result" style="margin-bottom:10px"><div style="flex:1;min-width:0"><b>${esc(f.customerName)}</b>
          <div class="hint">${esc(f.phone||'')}${rcHas?' · ✅ '+t('rc_has_meas',{n:rcHas}):''}</div></div>
-         <button class="btn sm ghost" onclick="clearCustomer()">${t('change')}</button></div>
+         <span style="display:flex;gap:6px"><button class="btn sm ghost" onclick="ordFormCustEdit()">✏️</button><button class="btn sm ghost" onclick="clearCustomer()">${t('change')}</button></span></div>
        ${_ordFocus?'':savedMeasCard(f)}`
     : (!f.editId ? `<div class="field" style="margin-bottom:10px">
          <input id="f_cname" placeholder="🔍 ${t('ob_cust_opt')}" autocomplete="off"
@@ -24225,7 +24392,7 @@ function renderForm(){
          and Save is here, so: customer → pieces → (tap a piece to measure, it comes back here) → date → Save. The old last
          step only opens when something it needs is missing. */''}
     ${(!f.editId&&!f.naapOnly&&walk.length)?`<div class="card" id="ordFinish" style="padding:12px;margin-top:14px">
-      <div class="field dd-field" id="ddWrap" style="margin:0"><label>🚚 ${t('delivery')} *</label>
+      <div class="field dd-field${f.deliveryDate?'':' dd-need'}" id="ddWrap" style="margin:0"><label>🚚 ${t('delivery')} *</label>
         ${dateField("f_ddate",f.deliveryDate,'',true)}
         <div class="gtags" style="margin-top:8px">${[3,7,10,14].map(n=>`<span class="gtag" style="cursor:pointer" onclick="ddQuick(${n})">${t('dd_in'+n)}</span>`).join('')}</div></div>
       <div class="field" style="margin-top:10px"><label>👗 ${t('trial_date')}</label>${dateField("f_tdate",f.trialDate||'','',true)}
@@ -24791,7 +24958,7 @@ async function vqFill(gid,after){ const cid=cssId(gid); let q=document.getElemen
   /* v957 — HIS 26 Nov: "recording ke bagal mein bhejne ka option chahiye" — 📤 beside each one, same share as the order page */
   q.innerHTML='<div class="hint">\u{1F399}\uFE0F '+list.length+'</div>'+list.map(v=>'<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><audio controls preload="none" data-aud="'+esc(v.voiceId)+'" style="flex:1;min-width:0;height:38px"></audio><button class="btn sm ghost" style="min-width:44px;min-height:40px" onclick="shareVoice(\''+esc(v.voiceId)+'\')">\u{1F4E4}</button></div>').join('');
   for(const a of q.querySelectorAll('audio[data-aud]')){ const u=await mURL(a.dataset.aud); if(u)a.src=u; } }
-function customerPickedHTML(){const f=form;return `<div class="cust-result"><div style="flex:1;min-width:0"><b>${esc(f.customerName)}</b><div class="hint">${esc(f.phone||'')}</div></div><button class="btn sm ghost" onclick="clearCustomer()">${t('change')}</button></div>`;}
+function customerPickedHTML(){const f=form;return `<div class="cust-result"><div style="flex:1;min-width:0"><b>${esc(f.customerName)}</b><div class="hint">${esc(f.phone||'')}</div></div><span style="display:flex;gap:6px">${f.customerId?'<button class="btn sm ghost" onclick="ordFormCustEdit()">✏️</button>':''}<button class="btn sm ghost" onclick="clearCustomer()">${t('change')}</button></span></div>`;}
 /* ══════════════ v486 — ONE MAN'S BODY ON ANOTHER MAN'S ORDER ══════════════
    HIS 4 Sept: "customer ka naam save kiya, dekha ki naam pehle se saved hai measurement
    ke saath. Kuch galti thi to naya naam kar ke change kiya. Lekin pichhle naam ka jo
@@ -24845,7 +25012,7 @@ function clearCustomer(){
   captureForm();
   const f=form;
   const wiped=wipeAutoNaap();
-  f.customerId=null; f.customerName=''; f.phone='';
+  f.customerId=null; f.customerName=''; f.phone=''; f._chg=true;
   renderForm();
   setTimeout(()=>{ const n=$('#f_cname'); if(n)n.focus(); },80);   /* v861: list opens at once */
   if(wiped.length)setTimeout(()=>{try{
@@ -24862,6 +25029,7 @@ function ordPhoneIn(el){
   if(_ordPhAsked===d)return;                 // asked once for this number, never nag
   const c=(DB.customers||[]).find(x=>ph10(x.phone||'')===d);
   if(!c)return;
+  if(form._chg && !form.customerId){ const typed=String(($('#f_cname')||{}).value||'').trim(); if(typed && nameNorm(typed)!==nameNorm(c.name))return; }   /* v1042: after Change, a different name is a different man */
   _ordPhAsked=d;
   const n=Object.keys(c.m||{}).length;
   if(!n){ ordUseCustomer(c.id,false,true); return; }   // known man, no naap on file
@@ -24918,6 +25086,7 @@ function captureForm(){const f=form; if(!f)return;   /* v981: the form was alrea
   });
   _fr.querySelectorAll('[data-mname]').forEach(inp=>{const m=(f.members||[]).find(x=>x.id===inp.dataset.mname);if(m)m.name=inp.value.trim();});
   _fr.querySelectorAll('[data-mono]').forEach(inp=>{const m=(f.members||[]).find(x=>x.id===inp.dataset.mono);if(m)m.ono=inp.value.trim();});
+  _fr.querySelectorAll('[data-mdd]').forEach(inp=>{const m=(f.members||[]).find(x=>x.id===inp.dataset.mdd);if(m){ if(inp.value)m.dd=inp.value; else delete m.dd; }});
   _fr.querySelectorAll('[data-mrel]').forEach(inp=>{const m=(f.members||[]).find(x=>x.id===inp.dataset.mrel);if(m){m.rel=inp.value.trim();
     if(m.rel&&!(DB.relLib||[]).includes(m.rel)){DB.relLib=DB.relLib||[];DB.relLib.push(m.rel);}}});
   /* v258 AUDIT — P3: a 5,000-character customer name saved without a murmur. Typed by
@@ -25183,7 +25352,8 @@ function removeItem(key){
   const kill=()=>{
     const i=form.items.indexOf(key); if(i>=0)form.items.splice(i,1);
     const _bl=(form.billLines||[]).find(b=>(b.keys||[]).includes(key));   /* v908 */
-    if(_bl){ _bl.keys=_bl.keys.filter(k=>k!==key); if(!_bl.keys.length)form.billLines=form.billLines.filter(b=>b!==_bl); }
+    const _blWas=_bl?JSON.stringify(_bl):'';
+    if(_bl){ _bl.keys=_bl.keys.filter(k=>k!==key); if(!_bl.keys.length)form.billLines=form.billLines.filter(b=>b!==_bl); else if(form.pickV===2)obRelabel(_bl); }
     /* keep everything this piece owned, so taking it back is exact and not "the piece
        is here again but the naap is gone" */
     const snap={ i, m:(form.m||{})[key], design:(form.design||{})[key],
@@ -25238,7 +25408,7 @@ function removeItem(key){
     undoOffer(t('t_removed'), ()=>{
       if(!form)return;
       form.items.splice(Math.min(snap.i,form.items.length),0,key);
-      if(_bl){ if(!form.billLines.includes(_bl))form.billLines.push(_bl); if(!_bl.keys.includes(key))_bl.keys.push(key); }
+      if(_bl){ if(!form.billLines.includes(_bl))form.billLines.push(_bl); if(form.pickV===2)Object.assign(_bl,JSON.parse(_blWas)); else if(!_bl.keys.includes(key))_bl.keys.push(key); }
       if(snap.m){form.m=form.m||{};form.m[key]=snap.m;}
       if(snap.design){form.design=form.design||{};form.design[key]=snap.design;}
       if(snap.photos){form.itemPhotos=form.itemPhotos||{};form.itemPhotos[key]=snap.photos;}
@@ -25278,10 +25448,11 @@ function removeItem(key){
    With two of the same garment on the order, a tap takes off the LAST one. */
 function toggleItem(key){_sheetScroll=$('#sheet')?$('#sheet').scrollTop:0;captureForm();
   const mid=memberOf(key), gid=garmentOf(key);
-  const mine=(form.items||[]).filter(k=>memberOf(k)===mid&&garmentOf(k)===gid);
+  const _sk=setKeys(form); const mine=(form.items||[]).filter(k=>memberOf(k)===mid&&garmentOf(k)===gid&&!_sk.has(k));   /* v1043: a piece inside a set belongs to the set's own tile */
   if(mine.length){ removeItem(mine[mine.length-1]); return; }
   // picking is picking. He selects everything the customer wants FIRST and only then
   // starts measuring, so no card is allowed to open and take the screen while he picks.
+  { let n=1; while(form.items.includes(key)){ n++; key=itemKey(mid,gid,n); } }
   form.items.push(key); prefillGarment(key);
   renderForm();}
 
@@ -25825,7 +25996,7 @@ function saveOrder(){
      fresh name against an old number quietly attached the order to the old customer and
      nobody was told. Now it asks once, by name, before anything is written. It stays
      quiet when the name matches too — that is plainly the same person, not a question. */
-  if(!f.customerId && !_dupPhOK){
+  if(!f.customerId && !_dupPhOK && !f._chg){
     const dq=ph10(f.phone);
     const ex=dq?DB.customers.find(x=>ph10(x.phone)===dq):null;
     if(ex && String(ex.name||'').trim().toLowerCase()!==String(f.customerName||'').trim().toLowerCase()){
@@ -25848,7 +26019,7 @@ function saveOrder(){
      the name-only match below linked the second order to the first man's record, and his
      naap was written over the first man's file. A number is identity; a name alone is not.
      So a name-only match is asked, once, exactly like the same-number question above. */
-  if(!f.customerId && !_dupPhOK && !ph10(f.phone)){
+  if(!f.customerId && !_dupPhOK && !f._chg && !ph10(f.phone)){
     const _nm=String(f.customerName||'').trim().toLowerCase();
     const _ex=_nm?DB.customers.find(x=>!ph10(x.phone)&&String(x.name||'').trim().toLowerCase()===_nm):null;
     if(_ex){
@@ -25865,7 +26036,8 @@ function saveOrder(){
     // record would split his measurements across two customers.
     const dq=ph10(f.phone);
     /* v218: unless he has just told us this is somebody else on the same number */
-    if(dq && !_newPersonOK)c=DB.customers.find(x=>ph10(x.phone)===dq);
+    if(f._chg)c=custByTyped(f.customerName,f.phone);
+    if(!c && dq && !_newPersonOK && !f._chg)c=DB.customers.find(x=>ph10(x.phone)===dq);
     if(!c && !_newPersonOK)c=DB.customers.find(x=>String(x.name||'').toLowerCase()===String(f.customerName||'').toLowerCase()&&(x.phone||'')===(f.phone||''));
     if(!c){c={id:uid(),name:f.customerName,phone:f.phone,m:{}};DB.customers.push(c);}
   }
@@ -25916,7 +26088,8 @@ function saveOrder(){
     numHWCommitOrder(f);                       /* v257: an edit may raise it too */
     srcKeepOnCustomer(c.id,f.source); try{ shapeKeepOnCustomer(c,f); }catch(e){}
     const _noWas=o.orderNo;
-    Object.assign(o,{measuredBy:f.measuredBy||o.measuredBy||'',orderNo:f.orderNo,customerId:c.id,customerName:c.name,phone:c.phone,salesmanId:f.salesmanId||'',orderDate:f.orderDate,deliveryDate:f.deliveryDate,trialDate:f.trialDate||'',free:!!f.free,items:f.items,m:f.m,design:f.design,variant:f.variant||{},notes:f.notes,total:f.total,advance:f.advance,photos:f.photos,voiceNotes:f.voiceNotes,itemPhotos:f.itemPhotos,itemVoice:f.itemVoice,bodyType:shapeLegacy(f),shape:f.shape||{},clothPlan:f.clothPlan||{},dispatch:f.dispatch||null,source:f.source||'',sourceRef:f.sourceRef||'',sampleId:f.sampleId||'',custSample:f.custSample||{},billLines:(f.billLines||[]).filter(b=>b&&(b.keys||[]).every(k=>(f.items||[]).includes(k))),members:(f.members||[]).filter(m=>m.id!=='' )});
+    delete o.dueBase; delete o.billDue;
+     Object.assign(o,{measuredBy:f.measuredBy||o.measuredBy||'',orderNo:f.orderNo,customerId:c.id,customerName:c.name,phone:c.phone,salesmanId:f.salesmanId||'',orderDate:f.orderDate,deliveryDate:f.deliveryDate,trialDate:f.trialDate||'',free:!!f.free,items:f.items,m:f.m,design:f.design,variant:f.variant||{},notes:f.notes,total:f.total,advance:f.advance,photos:f.photos,voiceNotes:f.voiceNotes,itemPhotos:f.itemPhotos,itemVoice:f.itemVoice,bodyType:shapeLegacy(f),shape:f.shape||{},clothPlan:f.clothPlan||{},dispatch:f.dispatch||null,source:f.source||'',sourceRef:f.sourceRef||'',sampleId:f.sampleId||'',custSample:f.custSample||{},billLines:(f.billLines||[]).filter(b=>b&&(b.keys||[]).every(k=>(f.items||[]).includes(k))),...(f.pickV?{pickV:f.pickV}:{}),members:(f.members||[]).filter(m=>m.id!=='' )});
     if(Object.keys(_ia).length)o.itemAdded=_ia; else delete o.itemAdded;
     try{ const m0=activeMembers(o)[0]; if(m0&&_noWas&&String(m0.ono||'')===String(_noWas)&&String(o.orderNo)!==String(_noWas))m0.ono=o.orderNo; }catch(e){}   /* v964: the first person's number moves with the order's */
     clearDraft();save(o.id);orderMediaAfterSave(o.id);sheetSaved();closeSheet();toast('✅ '+t('ord_saved_n',{n:esc(o.orderNo||'')}),'ok');savedPill();try{ openDetail(o.id); }catch(e){}   /* v960: back on the order you were editing */
@@ -25925,12 +26098,12 @@ function saveOrder(){
     srcKeepOnCustomer(c.id,f.source); try{ shapeKeepOnCustomer(c,f); }catch(e){}
     const o={id:uid(),created:new Date().toISOString(),measuredBy:f.measuredBy||'',orderNo:f.orderNo,customerId:c.id,customerName:c.name,phone:c.phone,salesmanId:f.salesmanId||'',
       members:(f.members||[]).filter(m=>m.id!==''),
-      orderDate:f.orderDate,deliveryDate:f.deliveryDate,trialDate:f.trialDate||'',free:!!f.free,items:f.items,m:f.m,design:f.design,variant:f.variant||{},notes:f.notes,total:f.total,advance:f.advance,payments:(+f.advance>0?[{id:'pay_'+uid(),amt:+f.advance,date:f.orderDate||todayISO()}]:[]),photos:f.photos,voiceNotes:f.voiceNotes,itemPhotos:f.itemPhotos,itemVoice:f.itemVoice,bodyType:shapeLegacy(f),shape:f.shape||{},clothPlan:f.clothPlan||{},dispatch:f.dispatch||null,source:f.source||'',sourceRef:f.sourceRef||'',sampleId:f.sampleId||'',custSample:f.custSample||{},billLines:(f.billLines||[]).filter(b=>b&&(b.keys||[]).every(k=>(f.items||[]).includes(k))),
+      orderDate:f.orderDate,deliveryDate:f.deliveryDate,trialDate:f.trialDate||'',free:!!f.free,items:f.items,m:f.m,design:f.design,variant:f.variant||{},notes:f.notes,total:f.total,advance:f.advance,payments:(+f.advance>0?[{id:'pay_'+uid(),amt:+f.advance,date:f.orderDate||todayISO()}]:[]),photos:f.photos,voiceNotes:f.voiceNotes,itemPhotos:f.itemPhotos,itemVoice:f.itemVoice,bodyType:shapeLegacy(f),shape:f.shape||{},clothPlan:f.clothPlan||{},dispatch:f.dispatch||null,source:f.source||'',sourceRef:f.sourceRef||'',sampleId:f.sampleId||'',custSample:f.custSample||{},billLines:(f.billLines||[]).filter(b=>b&&(b.keys||[]).every(k=>(f.items||[]).includes(k))),...(f.pickV?{pickV:f.pickV}:{}),
       status:'new',itemStatus:(function(){const o={};f.items.forEach(g=>o[g]='new');return o;})(),log:[{id:uid(),ts:new Date().toISOString(),text:t('t_status',{s:sLabel('new')}),voiceId:null}]};
     _pastDelivOK=false;                        /* v258: the question is asked per order */
     const _maxBefore=ordMaxNow(null);          /* v1032 */
     numHWCommitOrder(f);                       /* v257: burned here, and only here */
-    DB.orders.push(o);clearDraft();
+    dueSync(o); DB.orders.push(o);clearDraft();
     try{ orderNosOf(o).forEach((v,i)=>numLog('ord',v,o.id,(i===0&&f._onoManual)?'typed':'auto'));
       numSkipWarn('ord',Math.min(...orderNosOf(o).map(numDigits).filter(Boolean)),_maxBefore,!!f._onoManual); }catch(e){}
     try{ f._savedId=o.id; }catch(e){}       /* v973: this form IS that order now — a later Save on it never makes a second one */
@@ -26590,7 +26763,7 @@ function vmHandle(txt){
   /* v946 — HIS 21 Nov: said "37", nothing heard; "37" again, nothing; then "chest 37" — and 37 landed in Chest, Belly, Hip, all together. The phone had
      held the earlier words and handed them over in one go, and every bare number fills the live box and steps on. The same number with no field name, twice
      inside 8 seconds, is that spill (or a stutter): the second is dropped and he is told to name the field. */
-  if(!p.k){ if(_vmBare.v===String(val)&&(now2-_vmBare.at)<1200&&!(_vmLast&&_vmLast.k!==k&&(now2-_vmBare.at)>600)){   /* v983: was 2.5 s — "Chest 38, Belly 38" had to be said twice */   /* v966: was 8 s — Chest 38 then Belly 38 said normally was refused and he was stuck */ _vmBare.at=now2; vmRefuse(t('vm_same')); return; } _vmBare={v:String(val),at:now2}; } else _vmBare={v:null,at:0};
+  if(!p.k&&!p.rel){ if(vmBareRepeat(key,k,val)){ vmRefuse(t('vm_same')); return; } _vmBare={v:String(val),at:now2,g:key,k}; } else _vmBare={v:null,at:0};   /* v946 · v966 · v983 · v1043 */
   _vmEcho={k, v:String(val), at:now2};
 
   _vmLast={key,k,prev:f.m[key][k]||''}; _vmLastAt=Date.now();
@@ -26658,6 +26831,14 @@ function vmLfEnd(){
   if(_ordFlow==='len'){ vmSpeak(t('lf_body')); _vmField=null; lfGo('body'); setTimeout(()=>{ if(_vmOn&&_ordFlow==='body')vmLfFocus(null); },120); return; }
   vmSpeak(t('vm_done')); vmStop(true); try{ captureForm(); }catch(e){} _ordFlow=''; ordGoFinish();
 }
+/* v1043 — HIS 28 Dec: "2 baar bolte hi 2 consecutive field me same naap chala jata hai"; 29 Dec he chose: the same number said
+   again inside 3 seconds, with no name, is not written into the next box. After 3 s it is a new measurement; "Belly 38"
+   (with its name) is never held back. */
+function vmBareRepeat(g,k,val){
+  const b=_vmBare; if(!b||b.v!==String(val)||(Date.now()-b.at)>=3000)return false;
+  if(b.g===g&&b.k===k)return false;
+  return String(((form&&form.m&&form.m[b.g])||{})[b.k]||'')===String(val);
+}
 function vmHandleLf(p){
   if(vmFracOrField(p))return;
   const L=vmLfInputs();
@@ -26689,6 +26870,7 @@ function vmHandleLf(p){
   const now2=Date.now(), ek=key+'|'+k;
   if(_vmEcho.k===ek && _vmEcho.v===String(val) && (now2-_vmEcho.at)<2500){ _vmEcho.at=now2;
     if(vmConfirmHeld(f,key,k,val))setTimeout(()=>{ if(_vmOn)vmLfFocus({g:key,k}); },90); return; }   /* v983 */
+  if(!p.k&&!p.rel){ if(vmBareRepeat(key,k,val)){ vmRefuse(t('vm_same')); return; } _vmBare={v:String(val),at:now2,g:key,k}; } else _vmBare={v:null,at:0};
   _vmEcho={k:ek, v:String(val), at:now2};
   _vmLast={key,k,prev:f.m[key][k]||''}; _vmLastAt=Date.now();
   f.m[key][k]=String(val); (f.mAuto=f.mAuto||{})[key]=f.mAuto[key]||{}; delete f.mAuto[key][k];
@@ -26839,7 +27021,7 @@ function vmNote(key,k,val,oor){
   const alts=(_vmAlts||[]).filter(a=>a!==val).slice(0,3);
   vmBeep(!oor);
   vmStrip('<div>'+(oor?'⚠️ ':'✓ ')+esc(nm)+' <span style="font-size:26px">'+val+'</span></div>'
-    +(_vmHeardTxt?'<div style="font-size:12px;opacity:.75;font-weight:400">suna: “'+esc(_vmHeardTxt)+'”</div>':'')
+    +(_vmHeardTxt?'<div style="font-size:12px;opacity:.75;font-weight:400">'+t('vm_heard')+': “'+esc(_vmHeardTxt)+'”</div>':'')
     +(alts.length?'<div style="margin-top:4px;font-size:13px">galat? tap karo ➜ '+alts.map(a=>'<button type="button" onclick="vmFix('+a+')" style="pointer-events:auto;font-size:18px;font-weight:800;margin:0 4px;padding:4px 14px;border-radius:10px;border:2px solid #f5a623;background:#2a1d06;color:#ffd27a">'+a+'</button>').join('')+'</div>':''),
     oor?'bad':'ok'); }
 /* one tap on the other guess rewrites the box just written — the same box, never a second one */
@@ -26850,7 +27032,7 @@ function vmFix(v){ const L=_vmLast; if(!L||!form||!form.m||!form.m[L.key])return
   renderForm(); try{ if(form.editId)save(); }catch(e){} saveDraft(); try{ vmLight(_vmField); }catch(e){}
   let nm=''; try{ nm=vmFieldName(G(L.key),L.k); }catch(e){} vmBeep(true);
   vmStrip('<div>✓ '+esc(nm)+' <span style="font-size:26px">'+v+'</span> <span style="font-size:12px;font-weight:400">(sudhara)</span></div>','ok'); }
-function vmRefuse(msg){ _vmRefusedAt=Date.now(); toast('🎙️ '+msg,'bad'); try{ vmBeep(false); vmStrip('<div>✗ '+msg+'</div>'+(_vmHeardTxt?'<div style="font-size:12px;opacity:.75;font-weight:400">suna: “'+esc(_vmHeardTxt)+'”</div>':''),'bad'); }catch(e){} }
+function vmRefuse(msg){ _vmRefusedAt=Date.now(); toast('🎙️ '+msg,'bad'); try{ vmBeep(false); vmStrip('<div>✗ '+msg+'</div>'+(_vmHeardTxt?'<div style="font-size:12px;opacity:.75;font-weight:400">'+t('vm_heard')+': “'+esc(_vmHeardTxt)+'”</div>':''),'bad'); }catch(e){} }
 function vmUndo(){
   if(!_vmLast){ vmSpeak(t('vm_noundo')); return; }
   const {key,k,prev}=_vmLast;
@@ -27372,10 +27554,16 @@ async function openDetail__inner(id,focusGid){
       <div style="flex:1;min-width:0;text-align:center"><h2 class="od-name" onclick="odCustSheet('${o.id}')" style="cursor:pointer;margin:0;font-size:20px;line-height:1.25">${esc(o.customerName||'—')}</h2>${o.free?`<span class="gtag" style="margin-top:4px;display:inline-block">🏠 ${t('ord_free')}</span>`:''}</div>
       <button class="btn sm ghost" onclick="orderMenu('${o.id}')">⋯</button>
       <button class="btn sm ghost dx-close" aria-label="Close" onclick="recClose('orders')">✕</button></div>
-    <div class="row od-top" style="align-items:center;gap:8px;margin:0 0 8px">
-      <div class="od-no" style="flex:1;color:var(--saffron);font-size:24px;font-weight:900;cursor:pointer" title="${t('od_edit_no')}" onclick="odNoInline(this,'${o.id}')"><span style="border-bottom:2px dashed var(--saffron)">#${esc(o.orderNo||onoLabel(o))}</span>${(()=>{ const ns=(o.members||[]).slice(1).map(m=>String(m.ono||'')).filter(Boolean); return ns.length?`<div class="hint od-famnos" style="font-size:13px;font-weight:700;color:var(--txt2)">\u{1F465} ${t('od_fam_nos')}: ${ns.map(n=>'#'+esc(n)).join(', ')}</div>`:''; })()}</div>
-      <div style="flex:0 0 auto;text-align:right"><div class="hint" style="font-size:11px">📅 ${t('order_date')}</div>
-        <button class="btn sm ghost od-odate-b" style="min-height:40px;font-weight:700" onclick="odOrderDateEdit(this)">${o.orderDate?fmtDate(o.orderDate):'—'} \u270F\uFE0F</button><input type="date" hidden class="od-odate" value="${esc(o.orderDate||'')}" max="${todayISO()}" onchange="odOrderDateSet('${o.id}',this.value)" onblur="setTimeout(()=>{ if(this.isConnected&&!this.hidden){ this.hidden=true; const b=this.previousElementSibling; if(b)b.hidden=false; } },200)" style="margin:0;padding:6px 8px;width:auto"></div></div>
+    ${/* v1042 — HIS 29 Dec, on this screen: "delivery date hi nahi dikhai deta dhang se. Delivery date aur order number, ye do sabse zyada
+         highlight hone chahiye." Two blocks on top, the order date small under them. */''}
+    <div class="od-top od-hero">
+      <div class="od-hb"><div class="od-hl">${t('order_no')}</div>
+        <div class="od-no${String(o.orderNo||onoLabel(o)).length>6?' lg':''}" title="${t('od_edit_no')}" onclick="odNoInline(this,'${o.id}')"><span>#${esc(o.orderNo||onoLabel(o))}</span></div></div>
+      ${odDueBox(o,dl,st)}</div>
+    ${(()=>{ const ns=(o.members||[]).slice(1).map(m=>String(m.ono||'')).filter(Boolean); return ns.length?`<div class="hint od-famnos" style="font-size:13px;font-weight:700;color:var(--txt2)">\u{1F465} ${t('od_fam_nos')}: ${ns.map(n=>'#'+esc(n)).join(', ')}</div>`:''; })()}
+    ${dueLines(o).map(x=>`<div class="od-mdd"><span>\u{1F69A} ${esc(x.n)}</span><b>${fmtDate(x.d)} \u270F\uFE0F</b><input type="date" value="${esc(x.d)}" onclick="try{this.showPicker&&this.showPicker()}catch(e){}" onchange="odMemDateSet('${o.id}','${x.id}',this.value)"></div>`).join('')}
+    <div class="od-odrow"><span class="hint">\u{1F4C5} ${t('order_date')}</span>
+        <button class="btn sm ghost od-odate-b" style="min-height:40px;font-weight:700" onclick="odOrderDateEdit(this)">${o.orderDate?fmtDate(o.orderDate):'—'} \u270F\uFE0F</button><input type="date" hidden class="od-odate" value="${esc(o.orderDate||'')}" max="${todayISO()}" onchange="odOrderDateSet('${o.id}',this.value)" onblur="setTimeout(()=>{ if(this.isConnected&&!this.hidden){ this.hidden=true; const b=this.previousElementSibling; if(b)b.hidden=false; } },200)" style="margin:0;padding:6px 8px;width:auto"></div>
     ${odReadyHTML(o)}
     ${(!o.invoice&&!o.free&&modOn('billing')&&!staffOn())?`<button class="btn primary block od-bill-top" style="min-height:56px;margin:0 0 10px;font-size:17px" onclick="openOrderInvoice('${o.id}')">🧾 ${t('make_bill')}</button>`:''}
 
@@ -27392,10 +27580,6 @@ async function openDetail__inner(id,focusGid){
         <p class="hint" style="margin:6px 0 0">${t('smp_back_msg')}</p>
         <input value="${esc(o.sampleAt||'')}" placeholder="📍 ${t('ax_kept')} — ${t('ax_kept_ph')}" onclick="event.stopPropagation()" onchange="odSampleKept('${o.id}',this.value)" style="margin-top:8px"></div>`; })()}
 
-    ${/* v829 — HIS 3 Oct: "edit ka part easy hona chahiye". The two dates people change most were one fold down (delivery) or not editable at all (order date). Both are now on the face of the order: tap, pick, saved. */''}
-    <div class="row" style="margin-bottom:10px;gap:8px">
-      <div class="field" style="margin:0;flex:1"><label>🚚 ${t('delivery')}${dl!==null&&st!=='delivered'&&dl>=0&&dl<=4?` <span class="deliv soon" style="margin-left:4px">${dl===0?t('f_today'):(dl===0?t('f_today'):dl+'d')}</span>`:''}</label>
-        <input type="date" value="${esc(o.deliveryDate||'')}" onchange="odDateSet('${o.id}',this.value)" style="margin:0;${dl!==null&&dl<0&&st!=='delivered'?'color:var(--bad);border-color:var(--bad);font-weight:800':''}"></div></div>
     <div class="od-x${_odInfo?' on':''}"><div class="card">
       <div class="kv"><span>${t('phone')}</span><b><a class="tapx" onclick="callNum('${jq(o.phone)}')" style="cursor:pointer;text-decoration:underline">${esc(o.phone||'—')}</a>
         <span onclick="odEditCust('${o.id}')" style="cursor:pointer;opacity:.6;margin-left:8px">✏️</span></b></div>
@@ -27636,10 +27820,21 @@ function odOrderDateSet(oid,val){
   o.log=o.log||[]; o.log.push({id:uid(),ts:new Date().toISOString(),text:t('order_date')+': '+fmtDate(val),voiceId:null});
   refreshDetail(oid); toast(t('t_saved'),'ok');
 }
+function odDueBox(o,dl,st){
+  const done=st==='delivered', late=!done&&dl!==null&&dl<0, fam=famDated(o);
+  const sub=done||dl===null?'':(dl===0?t('f_today'):(late?t('od_dlate',{n:-dl}):t('od_dleft',{n:dl})));
+  return `<div class="od-hb od-due${done?' done':(late?' late':'')}"><div class="od-hl">\u{1F69A} ${t('delivery')}${fam?'':' \u270F\uFE0F'}</div>
+    <div class="od-dd">${o.deliveryDate?fmtDate(o.deliveryDate):'\u2014'}</div>${sub?`<div class="od-ds">${sub}</div>`:''}
+    ${fam?'':`<input type="date" aria-label="${t('delivery')}" value="${esc(o.deliveryDate||'')}" onclick="try{this.showPicker&&this.showPicker()}catch(e){}" onchange="odDateSet('${o.id}',this.value)">`}</div>`; }
+function odMemDateSet(oid,mid,val){
+  const o=(DB.orders||[]).find(x=>x.id===oid), m=o&&(o.members||[]).find(x=>x.id===mid); if(!m)return;
+  if(!val){ toast(t('t_no_deliv'),'bad'); refreshDetail(oid); return; }
+  m.dd=val; delete o.billDue; o.log=o.log||[]; o.log.push({id:uid(),ts:new Date().toISOString(),text:t('delivery')+' '+(m.name||o.customerName||'')+': '+fmtDate(val),voiceId:null});
+  touchOrder(oid); save(oid); refreshDetail(oid); toast(t('t_saved'),'ok'); }
 function odDateSet(oid,val){
   const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
   if(!val){toast(t('t_no_deliv'),'bad'); refreshDetail(oid); return;}   // never leave an order dateless
-  o.deliveryDate=val; touchOrder(o.id); save(o.id);
+  if(o.dueBase!==undefined){ o.dueBase=val; delete o.billDue; } else o.deliveryDate=val; touchOrder(o.id); save(o.id);
   o.log=o.log||[]; o.log.push({id:uid(),ts:new Date().toISOString(),text:t('delivery')+': '+fmtDate(val),voiceId:null});
   refreshDetail(oid); toast(t('t_saved'),'ok');
 }
@@ -28858,7 +29053,7 @@ function openInvoiceForm(kind,id){
   const rec=invRecOf(kind,id); if(!rec)return;
   if(rec.invoice){ invForm=JSON.parse(JSON.stringify(rec.invoice)); invForm.kind=kind; invForm.id=id;
     invNormItems(invForm.items);
-    invForm.deliveryDate=rec.deliveryDate||invForm.deliveryDate||'';
+    invForm.deliveryDate=billDate(rec)||invForm.deliveryDate||'';
     invForm.salesmanId=rec.salesmanId||invForm.salesmanId||'';
     /* v628: read them back off the bill, whatever kind it is */
     try{ const _iv=rec.invoice||{};
@@ -28892,7 +29087,7 @@ function openInvoiceForm(kind,id){
        chips are right there for the bill where it is UPI. */
     invForm={kind,id,no:nextInvoiceNo(),date:todayISO(),interstate:false,paymentMode:'Cash',discType:'amount',discValue:0,courier:0,
       saleType:kind==='sale'?'rdy':null, orderNo:'',
-      deliveryDate:rec.deliveryDate||'', salesmanId:rec.salesmanId||'',
+      deliveryDate:billDate(rec), salesmanId:rec.salesmanId||'',
       customerId:kind==='sale'?(rec.customerId||null):undefined,
       customerName:kind==='sale'?(rec.customerName||''):undefined,phone:kind==='sale'?(rec.phone||''):undefined,
       notes:kind==='sale'?(rec.notes||''):'', photos:[], voiceNotes:[], items};
@@ -28954,7 +29149,7 @@ function invMoreSummary(f){
 /* v912 — HIS 31 Oct: "order se jab bill me jate hain, order number aur delivery date kahan likha hai dikhta hi nahi." */
 function invOrdHL(rec,f){ try{
   const nos=rec.orderNo?orderNosOf(rec):[]; const no=nos.length?nos.join(', '):String(rec.altNo||'');
-  const dd=(f&&f.deliveryDate)||rec.deliveryDate||''; if(!no&&!dd)return '';
+  const dd=(f&&f.deliveryDate)||billDate(rec); if(!no&&!dd)return '';
   return `<div class="vy-sec" style="margin-bottom:10px;border:2px solid var(--saffron)">
     <div class="vl"><span>📋 ${rec.orderNo?t('order_no'):t('inv_alt_no')}</span><b style="font-size:18px">${esc(no||'—')}</b></div>
     <div class="vl"><span>🚚 ${t('inv_delivery')}</span><b style="font-size:18px">${dd?fmtDateFull(dd):'—'}</b></div></div>`;
@@ -29012,12 +29207,13 @@ function renderInvoiceForm(){
     </div>`;
   /* v875 — Vyapar's order: Invoice No + Date, then the customer. The order number and delivery date go down to
      the details (his: "order ko sale invoice me ghused diya") — shown there, still editable there. */
-  const custBlock = f.kind!=='sale' ? (()=>{
+  const custBlock = (f.kind!=='sale' && !f._chg) ? (()=>{   /* v1042: after Change the order's bill gets the same name box as a sale */
     const rec=invRecOf(f.kind,f.id)||{};
     const nm=rec.customerName||'', ph=rec.phone||'';
     let pb=''; try{ if(rec.customerId){ const b=custNetBal(rec.customerId); if(b)pb=`${t('vy_party_bal')}: <b style="color:${b>0?'var(--bad)':'var(--ok)'}">${money(Math.abs(b))}</b>`; } }catch(e){}
     const info=`<div class="kv" style="margin:0 2px 4px"><span class="hint">${t('customer')}</span><span class="hint">${pb}</span></div>
-      <div class="vy-sec" style="margin-bottom:10px"><div class="vl"><b style="text-align:left">${esc(nm||'\u2014')}</b><span>${esc(ph)}</span></div></div>`;
+      <div class="vy-sec" style="margin-bottom:10px"><div class="vl"><b style="text-align:left">${esc(nm||'\u2014')}</b><span>${esc(ph)}</span></div>
+        <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px">${rec.customerId&&custById(rec.customerId)?'<button class="btn sm ghost" onclick="invOrdCustEdit()">✏️</button>':''}<button class="btn sm ghost" onclick="invClearCustomer()">${t('change')}</button></div></div>`;
     return invNoDateHTML + info + invOrdHL(rec,f);   /* v912 */
   })() : invNoDateHTML+`
     <div id="invCustPicked" style="margin-bottom:10px">${(f.customerId||f.customerName)?invCustomerPickedHTML():''}</div>
@@ -31214,7 +31410,7 @@ function invPullOrder(oid){
   if(!items.length){renderInvoiceForm();return;}
   const existing=(invForm.items||[]).filter(it=>it.label||+it.rate);
   invForm.items=existing.concat(items);
-  if(!invForm.deliveryDate&&o.deliveryDate)invForm.deliveryDate=o.deliveryDate;
+  if(!invForm.deliveryDate&&o.deliveryDate)invForm.deliveryDate=billDate(o);
   if(!invForm.salesmanId&&o.salesmanId)invForm.salesmanId=o.salesmanId;
   if(!invForm.customerId&&o.customerId){invForm.customerId=o.customerId;invForm.customerName=o.customerName||'';invForm.phone=o.phone||'';}
   closeSheet(); renderInvoiceForm(); toast(t('inv_loaded',{n:items.length}),'ok');
@@ -31242,6 +31438,9 @@ function invOpenOrderCardHTML(f){ try{ if(!f||f.kind!=='sale'||f.orderNo)return 
    underneath is never disturbed. Renaming relinks every order, bill and alteration that
    names him — custRelink, the same path the customer screen uses — and a number already
    on someone else is refused, because two men on one number is how a khata splits in two. */
+/* v1042 — ✏️ on an ORDER's bill: same box as on a sale bill */
+function invOrdCustEdit(){ const rec=invForm&&invRecOf(invForm.kind,invForm.id); if(!rec||!rec.customerId)return;
+  captureInvoiceForm(); invForm.customerId=rec.customerId; invForm.customerName=rec.customerName||''; invForm.phone=rec.phone||''; invEditCustomer(); }
 function invEditCustomer(){
   captureInvoiceForm();
   const c=custById(invForm.customerId); if(!c){toast(t('nothing'),'bad');return;}
@@ -31288,7 +31487,7 @@ function invEditCustHits(q,cid){ const box=$('#ivc_hits'); if(!box)return;
    khul jaani chahiye — ja daala to Jagannath." Tapping the name on a picked customer now does
    what Change did, and the search box takes the cursor at once, so the saved list is open
    before he types a letter. Same on the order, estimate and bill forms. */
-function invClearCustomer(){captureInvoiceForm();invForm.customerId=null;invForm.customerName='';invForm.phone='';renderInvoiceForm();
+function invClearCustomer(){captureInvoiceForm();invForm.customerId=null;invForm.customerName='';invForm.phone='';invForm._chg=true;renderInvoiceForm();
   setTimeout(()=>{ const n=$('#inv_cname'); if(n)n.focus(); },80);}
 /* ══════════════ v461 — SIX SEARCHES THAT DIED ON THE LAST LINE ══════════════
    HIS 3 Sep: "customer ka naam/number search kiya to kuch result hi nahi aaya."
@@ -31361,6 +31560,7 @@ function altPickCustomer(id){
 function invPickCustomer(id){
   captureInvoiceForm();const c=custById(id);if(!c)return;
   invForm.customerId=id;invForm.customerName=c.name;invForm.phone=c.phone;
+  if(invForm.kind!=='sale')invForm._chg=true;
   renderInvoiceForm();
   const s=custSummary(id);
   if(s.due>0)toast(t('cust_had_due',{n:money(s.due)}),'bad');
@@ -31848,7 +32048,7 @@ function saveInvoice(){
       DB.orders.push(o);
     }else{
       if(cust){o.customerId=cust.id;o.customerName=f.customerName||o.customerName;o.phone=f.phone||o.phone;}
-      if(f.deliveryDate)o.deliveryDate=f.deliveryDate;
+      if(f.deliveryDate){ if(famDated(o)){ if(f.deliveryDate!==billDate(o))o.billDue=f.deliveryDate; } else o.deliveryDate=f.deliveryDate; }
     }
     // remove the temporary sale stub this form was sitting on
     DB.sales=(DB.sales||[]).filter(x=>x.id!==f.id);
@@ -31894,7 +32094,7 @@ function saveInvoice(){
      was not. */
   if(f.kind==='sale' && f.orderNo)rec.orderNo=f.orderNo;
   // delivery date & salesman live on the record so they print on the invoice
-  if(f.deliveryDate)rec.deliveryDate=f.deliveryDate;
+  if(f.deliveryDate){ if(famDated(rec)){ if(f.deliveryDate!==billDate(rec))rec.billDue=f.deliveryDate; } else rec.deliveryDate=f.deliveryDate; }
   rec.salesmanId=f.salesmanId||'';
 
   // the bill is now the final word on the amount — write it back onto the record
@@ -31905,6 +32105,12 @@ function saveInvoice(){
     if((rec.payments||[]).length===0 && f.receivedNow!=null){
       rec.payments=billPayKeep(rec.payments, +f.receivedNow||0, f.date||todayISO(), f.paymentMode, payAccFor(f.paymentMode,f.acc));
     }
+  }
+  /* v1042 — Change on an ORDER's or ALTERATION's bill moved nothing: the record kept the old man */
+  if((f.kind==='order'||f.kind==='alt') && f._chg && String(f.customerName||'').trim()){
+    let c=f.customerId?custById(f.customerId):custByTyped(f.customerName,f.phone);
+    if(!c){ c={id:uid(),name:String(f.customerName).trim(),phone:f.phone||'',m:{}}; DB.customers.push(c); }
+    if(rec.customerId!==c.id){ rec.customerId=c.id; rec.customerName=c.name; rec.phone=c.phone||f.phone||''; if(f.kind==='order')touchOrder(rec.id); }
   }
   // an order created from the billing screen has no payment of its own — take it from the bill
   if(f.kind==='order' && rec.fromBill){
@@ -31919,7 +32125,7 @@ function saveInvoice(){
     const comp=invCompute(rec.invoice);
     rec.customerName=f.customerName||'';rec.phone=f.phone||'';rec.total=comp.total;rec.notes=f.notes||'';
     if(f.customerId)rec.customerId=f.customerId;
-    else{ let c=(DB.customers||[]).find(x=>(x.name||'').toLowerCase()===(f.customerName||'').toLowerCase()&&(x.phone||'')===(f.phone||''));
+    else{ let c=(f._chg?custByTyped(f.customerName,f.phone):null)||(DB.customers||[]).find(x=>(x.name||'').toLowerCase()===(f.customerName||'').toLowerCase()&&(x.phone||'')===(f.phone||''));
       if(!c&&f.customerName){c={id:uid(),name:f.customerName,phone:f.phone||'',m:{}};DB.customers.push(c);}
       if(c)rec.customerId=c.id; }
     // money follows what the SCREEN showed: blank Received box = nothing received (full due),
@@ -32439,7 +32645,7 @@ function openInvoicePreview(kind,id){
       </div>
       ${showOrd?`<div class="vb-rows">
         <div class="vl"><span>${t('vy_order_no')}</span><b>${ono?'#'+esc(ono):'—'}</b></div>
-        <div class="vl"><span>${t('inv_delivery')}</span><b>${rec.deliveryDate?fmtDate(rec.deliveryDate):'—'}</b></div></div>`:''}
+        <div class="vl"><span>${t('inv_delivery')}</span><b>${billDate(rec)?fmtDate(billDate(rec)):'—'}</b></div></div>`:''}
       <div class="vb-rows">
         ${lastPay?`<div class="vl"><span>${t('vy_pay_type')}</span><b>${[lastPay.mode||'',lastPay.acc?accName(lastPay.acc):''].filter(Boolean).map(x=>esc(x)).join(' · ')}${(rec.payments||[]).filter(p=>+p.amt).length>1?' · +'+((rec.payments||[]).filter(p=>+p.amt).length-1):''}</b></div>`:''}
         ${sm?`<div class="vl"><span>${t('salesman')}</span><b>${esc(sm.name)}</b></div>`:''}
@@ -33488,7 +33694,7 @@ function buildInvoiceText(rec,inv){
   { const bits=[];
     if(rec.orderNo)bits.push(`👔 Order #${rec.orderNo}`);
     else if(rec.altNo)bits.push(`🔧 Alteration #${rec.altNo}`);
-    if(rec.deliveryDate)bits.push(`🚚 Delivery: ${fmtDate(rec.deliveryDate)}`);
+    if(billDate(rec))bits.push(`🚚 Delivery: ${fmtDate(billDate(rec))}`);
     const _due=orderBaaki(rec);
     if(_due>0)bits.push(`💰 Balance: ${money(_due)}`);
     if(bits.length) s+='\n'+'━'.repeat(22)+'\n'+bits.join('\n')+'\n'+'━'.repeat(22)+'\n';
@@ -33665,7 +33871,7 @@ function buildInvoiceHTMLv941(rec,inv){   /* v945: kept for rollback only — no
         ${/* v463: the one date the customer actually comes back on. It carries its year now
              and it is the boldest thing in this block, because every argument at the counter
              is about this line. */''}
-        ${rec.deliveryDate?`<div class="kvr"><span class="muted"><b>Delivery Date</b></span><span class="dd">${fmtDateFull(rec.deliveryDate)}</span></div>`:''}
+        ${billDate(rec)?`<div class="kvr"><span class="muted"><b>Delivery Date</b></span><span class="dd">${fmtDateFull(billDate(rec))}</span></div>`:''}
       </div>
     </div>
     <table class="items">
@@ -33776,7 +33982,7 @@ function invSheetCanvases(rec,inv){
     const mid=[{mix:[['No: ',0],[inv._est?'Estimate':(inv.no||''),1]],h:40},{mix:[['Date: ',0],[dmy(inv.date,'-'),1]],h:40}];
     /* v965: a family order is one bill — every person's number is on it */
     const ordLbl=rec.orderNo?['ORDER NO.: ',(()=>{ try{ return orderNosOf(rec).join(' / ')||String(rec.orderNo); }catch(e){ return String(rec.orderNo); } })()]:(rec.altNo?['ALTERATION NO.: ',String(rec.altNo)]:null);
-    const rt=[]; if(ordLbl)rt.push({mix:[[ordLbl[0],0],[ordLbl[1],1]],h:40,hl:1}); if(rec.deliveryDate)rt.push({mix:[['DELIVERY DATE: ',0],[dmy(rec.deliveryDate,'/'),1]],h:40,hl:1});
+    const rt=[]; if(ordLbl)rt.push({mix:[[ordLbl[0],0],[ordLbl[1],1]],h:40,hl:1}); if(billDate(rec))rt.push({mix:[['DELIVERY DATE: ',0],[dmy(billDate(rec),'/'),1]],h:40,hl:1});
     const rh=Math.max(112,L1.reduce((a,l)=>a+l.h,0)+22,mid.reduce((a,l)=>a+l.h,0)+22,rt.reduce((a,l)=>a+l.h,0)+22);
     BX(X0,y,cL,rh); BX(X0+cL,y,cM,rh); BX(X0+cL+cM,y,cR,rh);
     let a=y+12; L1.forEach(l=>{ T(l.t,X0+14,a+l.h/2,{s:l.s,b:l.b,c:l.c}); a+=l.h; });
@@ -33933,7 +34139,7 @@ function buildInvoiceCanvas(rec,inv,noQR){
      he checks read as a pair. The balance below joins them for the same reason. */
   if(rec.orderNo)L.push({t:'Order No: '+rec.orderNo,s:20,b:1,c:'#7a4f01',hl:'#fff3cd'});
   else if(rec.altNo)L.push({t:'Alteration No: '+rec.altNo,s:20,b:1,c:'#7a4f01',hl:'#fff3cd'});
-  if(rec.deliveryDate)L.push({t:'Delivery Date: '+fmtDateFull(rec.deliveryDate),s:20,b:1,c:'#7a4f01',hl:'#fff3cd'});
+  if(billDate(rec))L.push({t:'Delivery Date: '+fmtDateFull(billDate(rec)),s:20,b:1,c:'#7a4f01',hl:'#fff3cd'});
   L.push({gap:10});
   L.push({t:(rec.customerName||'').toUpperCase(),s:22,b:1,c:'#111'});
   L.push({t:'Contact: '+(rec.phone||''),s:16,c:'#444'});
@@ -35204,7 +35410,7 @@ function invCardHTML(x){
     <div class="r1"><span class="nm">${esc(x.rec.customerName||'\u2014')}</span><span class="vy-tag ${tag[0]}">${tag[1]}</span>
       <span class="no">#${esc(invShortNo(x.inv.no))}</span></div>
     ${(()=>{ try{ const on=(x.kind==='order'&&x.rec.orderNo)?(orderNosOf(x.rec).join(', ')||x.rec.orderNo):String(x.inv.orderNo||x.rec.orderNo||'');
-      const dd=x.rec.deliveryDate||x.inv.deliveryDate||''; if(!on&&!dd&&!_dt)return '';
+      const dd=billDate(x.rec)||x.inv.deliveryDate||''; if(!on&&!dd&&!_dt)return '';
       /* v1035 — audit: the delivery tag sat beside the name and cut it to "SAILESH KR. J…"; it lives on this line now */
       return `<div class="hint" style="margin:0 0 2px;font-size:12.5px">${[on?'\u{1F4CB} #'+esc(on):'', dd?'\u{1F69A} '+esc(fmtDate(dd)):''].filter(Boolean).join(' \u00B7 ')}${_dt}</div>`; }catch(e){ return ''; } })()}
     <div class="r2"><b>${money(_cx?((c.orig||{}).total||c.total):c.total)}</b><span class="dt">${fmtDate(x.inv.date)}</span></div>
@@ -43111,14 +43317,14 @@ function payDetailsText(){
 }
 function waOrder(id){const o=DB.orders.find(x=>x.id===id);const baaki=orderBaaki(o);
   const items=(o.items||[]).map(gid=>{const g=G(gid);return '• '+(g?g.n:'Item');}).join('\n');
-  const txt=`Namaste ${o.customerName} ji 🙏\n\nPARAMPARA — Order #${o.orderNo}\n${items}\n\n${sLabel(orderSummaryStatus(o))}\nDelivery: ${fmtDate(o.deliveryDate)}\nTotal: ${money(o.total)} | ${t('received')}: ${money(orderReceived(o))} | ${t('baaki')}: ${money(baaki)}`;
+  const txt=`Namaste ${o.customerName} ji 🙏\n\nPARAMPARA — Order #${o.orderNo}\n${items}\n\n${sLabel(orderSummaryStatus(o))}\nDelivery: ${famDated(o)?dueLines(o).map(x=>x.n+' '+fmtDate(x.d)).join(', '):fmtDate(o.deliveryDate)}\nTotal: ${money(o.total)} | ${t('received')}: ${money(orderReceived(o))} | ${t('baaki')}: ${money(baaki)}`;
   waSend(o.phone,txt);closeSheet();}
 
 /* ---- Measurement slip for the master (karigar): WhatsApp image-share + Print/PDF ---- */
 /* master slip — each garment shown fully & clearly with full labels. No consolidation (avoids karigar length mistakes). Send only the relevant items via the item picker. */
 function buildMasterText(o,gids){
   gids=(gids&&gids.length)?gids:sortItems(o.items);
-  let s='PARAMPARA\nOrder #'+o.orderNo+'  ·  '+(o.customerName||'')+'\nDelivery: '+fmtDate(masterDate(o.deliveryDate))+'\n';
+  let s='PARAMPARA\nOrder #'+o.orderNo+'  ·  '+(o.customerName||'')+'\nDelivery: '+(famDated(o)?dueLines(o).map(x=>x.n+' '+fmtDate(masterDate(x.d))).join(', '):fmtDate(masterDate(o.deliveryDate)))+'\n';
   /* v928: body shape is per person and per side — written under each piece below */
     const _multi=activeMembers(o).length>1;
   sortItems(gids).forEach(gid=>{const g=G(gid);if(!g)return;const cols=mcols(g),v=o.m[gid]||{};
@@ -43551,7 +43757,7 @@ function karIssuePool(){
       const _stg=((o.assign&&o.assign[gid])&&karRecvDate(o,gid))?(((o.karKind||{})[gid])||''):'';   /* v1027: what it came back from */
       out.push({key:o.id+'|'+gid, oid:o.id, gid, stage:(_stg==='marka'||_stg==='emb')?_stg:'',
         ono:memberOno(o,memberOf(gid))||o.orderNo||'—',
-        label:(g&&g.n)||gid, who:pieceWho(o,gid), dd:o.deliveryDate||'',
+        label:(g&&g.n)||gid, who:pieceWho(o,gid), dd:pieceDue(o,gid),
         rate:karRateFor(Object.assign({},o,{assign:Object.assign({},o.assign,{[gid]:_ki.kid})}),gid)||''});
     });
   });
@@ -43634,7 +43840,7 @@ function karHoldingPool(kid){
       const g=G(gid);
       out.push({key:o.id+'|'+gid, oid:o.id, gid,
         ono:memberOno(o,memberOf(gid))||o.orderNo||'—',
-        label:(g&&g.n)||gid, who:pieceWho(o,gid), dd:o.deliveryDate||'',
+        label:(g&&g.n)||gid, who:pieceWho(o,gid), dd:pieceDue(o,gid),
         /* v681: the box holds the AGREED rate and the extra sits in its own box beside it.
            karRateFor() is rate+extra added together - putting that in the rate box would
            fold the extra back into the rate the moment he saved, which is the one thing
@@ -43857,7 +44063,7 @@ function kiAssignedRows(){
     const kid=(o.assign&&o.assign[gid])||''; if(!kid||karRecvDate(o,gid))return;
     const g=G(gid), nm=(g&&g.n)||gid;
     const lg=(o.log||[]).slice().reverse().find(x=>String(x.text||'').indexOf(nm+' → ')===0);
-    out.push({oid:o.id, gid, ono:memberOno(o,memberOf(gid))||o.orderNo||'—', label:nm, who:pieceWho(o,gid), kid, kn:karigarName(kid), dd:o.deliveryDate||'',
+    out.push({oid:o.id, gid, ono:memberOno(o,memberOf(gid))||o.orderNo||'—', label:nm, who:pieceWho(o,gid), kid, kn:karigarName(kid), dd:pieceDue(o,gid),
       since:lg?String(lg.ts||'').slice(0,10):''});
   }));
   if(_q&&!only){ for(let i=out.length-1;i>=0;i--){ const r=out[i]; if(!String(r.label+' '+r.who+' '+r.ono+' '+r.kn).toLowerCase().includes(_q))out.splice(i,1); } }
@@ -44740,10 +44946,10 @@ function toCutPool(incOld){ const out=[]; let old=0;
     (o.items||[]).forEach(gid=>{
       /* v977: issued with no cloth cut — still owed a cut, now with the karigar */
       const _kid=(o.assign||{})[gid]; const _cl=(o.cloth||{})[gid];
-      if(_kid&&!karRecvDate(o,gid)&&_cl&&_cl.nocut&&!karClothCut(o,gid)){ const g=G(gid), cp=clothPlanOf(o,gid);
-        out.push({o,gid,cp,kind:'kar',kar:karigarName(_kid),ono:memberOno(o,memberOf(gid))||o.orderNo||'—',label:(g&&g.n)||gid,ico:(g&&g.ico)||'',who:pieceWho(o,gid),dd:o.deliveryDate||''}); return; } if(itemStatusOf(o,gid)!=='new')return; if((o.assign||{})[gid]&&!karRecvDate(o,gid))return; if(karClothCut(o,gid))return;
+      if(_kid&&!karRecvDate(o,gid)&&_cl&&_cl.nocut&&!karClothCut(o,gid)&&itemStatusOf(o,gid)!=='delivered'){ const g=G(gid), cp=clothPlanOf(o,gid);
+        out.push({o,gid,cp,kind:'kar',kar:karigarName(_kid),ono:memberOno(o,memberOf(gid))||o.orderNo||'—',label:(g&&g.n)||gid,ico:(g&&g.ico)||'',who:pieceWho(o,gid),dd:pieceDue(o,gid)}); return; } if(itemStatusOf(o,gid)!=='new')return; if((o.assign||{})[gid]&&!karRecvDate(o,gid))return; if(karClothCut(o,gid))return;
       const cp=clothPlanOf(o,gid), g=G(gid);
-      out.push({o,gid,cp,kind:cp?(cp.cust?'cust':(cp.party?'party':'shop')):'none',ono:memberOno(o,memberOf(gid))||o.orderNo||'—',label:(g&&g.n)||gid,ico:(g&&g.ico)||'',who:pieceWho(o,gid),dd:o.deliveryDate||''}); }); });
+      out.push({o,gid,cp,kind:cp?(cp.cust?'cust':(cp.party?'party':'shop')):'none',ono:memberOno(o,memberOf(gid))||o.orderNo||'—',label:(g&&g.n)||gid,ico:(g&&g.ico)||'',who:pieceWho(o,gid),dd:pieceDue(o,gid)}); }); });
   out.sort((a,b)=>String(a.dd||'9999').localeCompare(String(b.dd||'9999'))); out.old=old; return out; }
 function toCutList(){ sheetAt(toCutList);
   const q=String(_tcQ||'').trim().toLowerCase(); const all=toCutPool(!!q);
@@ -44777,7 +44983,7 @@ function toCutList(){ sheetAt(toCutList);
    bill by bill. One list of every bill (search, chips), tap a bill → ONE form: Date · Received · Discount · Account, and two buttons:
    Save · Delivered   /   Save · Pending. A bill that has been through the form is "checked" and leaves the To-check list.
    The money goes through vchPostParty (the same writer as Receive payment, discount included), onto THAT bill only. */
-let _bcQ='', _bcF='todo', _bcOpen=null;
+let _bcQ='', _bcF='todo', _bcOpen=null, _bcBack='';
 function bcDate(r){ return String((r.invoice&&r.invoice.date)||r.orderDate||r.date||r.created||'').slice(0,10); }
 function bcDocs(){
   const out=[];
@@ -44807,6 +45013,7 @@ function bcListHTML(){
   return (shown.map(bcRowHTML).join('')||`<p class="hint" style="padding:20px 0;text-align:center">${_bcF==='todo'&&!_bcQ?t('bc_all_done'):t('bc_none')}</p>`)+pageMoreBtn('bc',L.length); }
 function bcCounts(){ const all=bcDocs().filter(bcNeeds); return {todo:all.filter(d=>!d.rec.billChk).length,all:all.length}; }
 function billCheck(){
+  _bcBack='';
   sheetAt(billCheck);
   const c=bcCounts(), chip=(k,l)=>`<button class="chip ${_bcF===k?'on':''}" style="min-height:44px" onclick="_bcF='${k}';pageReset('bc');billCheck()">${l}</button>`;
   $('#sheet').innerHTML=`<div class="grip"></div>
@@ -44858,8 +45065,9 @@ function bsSave(deliver){
     r.log=r.log||[]; r.log.push({id:uid(),ts:new Date().toISOString(),text:t('bc_log'),voiceId:null}); }
   r.billChk={at:new Date().toISOString(),dl:deliver===true?1:0};
   try{ if(o.kind==='order')touchOrder(r.id); }catch(e){}
+  if(deliver===true)delete r.osuPend; else if(o.kind==='order'&&deliver===false&&!orderDelivered(r))r.osuPend=new Date().toISOString();
   save(); _bcOpen=null;
-  billCheck(); try{ renderHome(); }catch(e){} toast(t('bc_saved',{n:r.customerName||''}),'ok'); }
+  if(_bcBack==='osu'){ _bcBack=''; _osu.done++; osuRender(); } else billCheck(); try{ renderHome(); }catch(e){} toast(t('bc_saved',{n:r.customerName||''}),'ok'); }
 
 /* ══════════ v991 — HIS 8 Dec: "haan karne hain" — the orders run by hand before 10 Nov (HOME_FROM) went out of the
    shop long ago but were never marked. One tap closes them, after a question that names what it does and does not do.
@@ -44927,7 +45135,7 @@ function slipCanvas(o,itemId){
   L.push({t:'Order #'+(_pw?_pw.no:o.orderNo),s:30,b:1,c:'#111'});
   L.push({t:(_pw?_pw.who:(o.customerName||'')),s:26,c:'#111'});
   if(_pw)L.push({t:'In order of '+(o.customerName||'')+' #'+o.orderNo,s:22,c:'#666'});
-  L.push({t:'Delivery: '+fmtDate(masterDate(o.deliveryDate)),s:24,c:'#444'});
+  L.push({t:'Delivery: '+fmtDate(masterDate(itemId?pieceDue(o,itemId):o.deliveryDate)),s:24,c:'#444'});
   L.push({gap:14});
   items.forEach(gid=>{const g=G(gid);if(!g)return;const cols=mcols(g),v=o.m[gid]||{};
     const _w=itemId?null:pvWho(o,gid);
@@ -44996,7 +45204,7 @@ function buildPrintHTML(o,itemId){
   </style></head><body>
     <div class="hd"><div class="b">PARAMPARA</div><div class="o">Order #${esc(onoLabel(o))}</div></div>
     <div class="meta"><b>Customer:</b> ${esc(o.customerName)} &nbsp;&nbsp; <b>Phone:</b> ${esc(o.phone||'-')}<br>
-      <b>Delivery:</b> ${fmtDate(masterDate(o.deliveryDate))} &nbsp;&nbsp; <b>Order date:</b> ${fmtDate(o.orderDate)}</div>
+      <b>Delivery:</b> ${fmtDate(masterDate(itemId?pieceDue(o,itemId):o.deliveryDate))} &nbsp;&nbsp; <b>Order date:</b> ${fmtDate(o.orderDate)}</div>
     ${blocks}
     ${o.notes?`<div class="item"><h3>Note</h3><div style="font-size:15px">${esc(o.notes)}</div></div>`:''}
   </body></html>`;
@@ -45328,7 +45536,7 @@ function karPaid(kid,asOf){
 function karBalance(kid,asOf){ return r2(karEarned(kid,asOf)-karPaid(kid,asOf)); }
 /* how many pieces are still lying with him right now */
 function karOutCount(kid){ return (DB.orders||[]).reduce((n,o)=>n+(o.items||[])
-  .filter(gid=>((o.assign&&o.assign[gid])||'')===kid && !karRecvDate(o,gid)).length,0); }
+  .filter(gid=>((o.assign&&o.assign[gid])||'')===kid && !karRecvDate(o,gid) && itemStatusOf(o,gid)!=='delivered').length,0); }   /* v1045 — HIS 29 Dec: "karigar ka pending bhi sirf wahi dikhaye jo nahi gaya": the list already left out delivered pieces, the number did not */
 
 /* ---- reporting period, shared by the ledger and the all-master report ---- */
 let _krRange={key:'month',from:'',to:''};
@@ -45480,7 +45688,7 @@ function kiDetailHTML(x,kid,mode){
         onchange="setItemKarAmt('${o.id}','${jq(gid)}',this.value)" style="width:110px;text-align:right;margin:0"></div>
     <div class="row" style="margin-top:8px;gap:8px;align-items:center">
       <span class="hint" style="flex:1">📅 ${t('inv_delivery')}</span>
-      <input type="date" value="${esc(o.deliveryDate||'')}"
+      <input type="date" value="${esc(o.dueBase||o.deliveryDate||'')}"
         onchange="kiDateSet('${o.id}',this.value,'${kid}','${mode}')" style="width:170px;margin:0"></div>
     ${(nPh||nV)?`<div class="row" style="margin-top:10px;gap:6px">
       ${nPh?`<button class="btn sm ghost" onclick="kiShowPhotos('${o.id}')">📷 ${nPh}</button>`:''}
@@ -45496,7 +45704,7 @@ function kiMeasSet(oid,gid,k,val){
 }
 function kiDateSet(oid,val,kid,mode){
   const o=(DB.orders||[]).find(x=>x.id===oid); if(!o)return;
-  o.deliveryDate=val||''; touchOrder(o.id); save(o.id);
+  if(o.dueBase!==undefined){ o.dueBase=val||''; delete o.billDue; } else o.deliveryDate=val||''; touchOrder(o.id); save(o.id);
   karigarIssue(kid,mode); toast(t('t_saved'),'ok');
 }
 async function kiShowPhotos(oid){
@@ -46293,7 +46501,7 @@ function karigarLedger(kid,tab){
   const outRows=[];
   (DB.orders||[]).forEach(o=>(o.items||[]).forEach(gid=>{
     if(((o.assign&&o.assign[gid])||'')!==kid)return;
-    if(karRecvDate(o,gid))return;
+    if(karRecvDate(o,gid)||itemStatusOf(o,gid)==='delivered')return;
     const g=G(gid), iss=(o.issued&&o.issued[gid])||'';
     const dl=o.deliveryDate?daysLeft(o.deliveryDate):null;
     const late=dl!==null&&dl<0;
@@ -51991,8 +52199,8 @@ function partyEdit(id,onDone,preName){
      ...(ex?[{label:'🗑️',cls:'danger',fn:()=>partyDel(ex.id)}]:[]),
      {label:t('save'),cls:'primary',fn:()=>ptSaveGo()}]);
   modalTopX();
-  function ptSaveGo(skipNear){
-        const g=i=>(($('#'+i)||{}).value||'').trim();
+  function ptSaveGo(skipNear,kept){
+        const g=i=>kept?(kept[i]||''):(($('#'+i)||{}).value||'').trim();
         const nm=g('ptName'); if(!nm){toast(t('pt_name'),'bad');return;}
         const rec={name:nm, phone:g('ptPhone'), gstin:g('ptGstin'), address:g('ptAddr')};
         /* v373 — HIS 28 Aug: "teen jagah hone se galtiyan hone ka, ek doosre jagah se actual
@@ -52052,11 +52260,12 @@ function partyEdit(id,onDone,preName){
           if(hits.total){
             const clash=partyAll().find(x=>x.id!==ex.id && nameNorm(x.name)===nameNorm(nm));
             if(clash){ toast(t('pt_rename_clash'),'bad'); return; }
+            const vals={}; ['ptName','ptPhone','ptGstin','ptAddr','ptKind','ptOpen','ptOpenDate'].forEach(i=>vals[i]=g(i));   /* v1042: the question replaces the form, so take the boxes first */
             return confirmModal('\u270F\uFE0F '+t('pt_rename_title'),
               t('pt_rename_msg',{o:esc(oldNm), n:esc(nm), c:hits.total}),
               ()=>{ partyRenameApply(oldNm,nm); Object.assign(ex,rec);
-                    save(); closeModal(); toast(t('pt_renamed',{c:hits.total}),'ok');
-                    if(onDone)onDone(nm); },
+                    save(); toast(t('pt_renamed',{c:hits.total}),'ok');
+                    ptSaveGo(true,vals); },
               ()=>closeModal(), {yes:t('save'), no:t('cancel')});
           }
         }
@@ -54835,6 +55044,15 @@ function sheetHome(){   /* v844: the ✕ in every screen's corner (name kept for
   setTimeout(()=>{ try{ if(!sheetIsOpen() && !modalIsOpen() && _curTab!=='home') go('home'); }catch(e){} },160);
 }
 let _sheetFull=false;
+/* v1044: see .sheet-t. Left out where the screen keeps a bar of its own at the top (measuring). */
+function sheetTopBar(sh,x){ try{
+  let b=sh.querySelector(':scope > .sheet-t'); const own=sh.querySelector('.wk-bar,.rs-head');
+  const on=!!x&&!own&&sh.scrollTop>24; if(!b){ if(!on)return; b=document.createElement('div'); b.className='sheet-t'; b.setAttribute('aria-hidden','true'); sh.insertBefore(b,sh.firstChild); }
+  b.classList.toggle('on',on); if(!on)return; b.style.top=sh.scrollTop+'px';
+  let n=''; if(form&&formIsOpen()&&sh.querySelector('#ordFormMark')){ const c=$('#f_cname'); n=[form.orderNo?'#'+form.orderNo:'',(c&&c.value.trim())||form.customerName||''].filter(Boolean).join(' · '); }
+  if(!n){ const h=sh.querySelector('h2'); n=h?h.textContent.trim().slice(0,60):''; }
+  if(b.dataset.t!==n)b.dataset.t=n; }catch(e){} }
+
 function showSheet(){
   /* v209 — MY v205 blunder, and it cost him a working day. I appended a one-line comment
      to the end of this line, and everything that followed it — bindSheetSwipe, closeModal,
@@ -54967,7 +55185,7 @@ function showSheet(){
         if(x)x.style.top=(sh2.scrollTop+10)+'px';
         const bk=sh2.querySelector(':scope > .sheet-b');            /* v429: twin follows too */
         if(bk)bk.style.top=(sh2.scrollTop+10)+'px';
-        const mm=sh2.querySelector(':scope > .sheet-m'); if(mm)mm.style.top=(sh2.scrollTop+10)+'px'; };
+        const mm=sh2.querySelector(':scope > .sheet-m'); if(mm)mm.style.top=(sh2.scrollTop+10)+'px'; sheetTopBar(sh2,x); };
       if(!sh2._xBound){ sh2._xBound=1; sh2.addEventListener('scroll',syncX,{passive:true}); }
       syncX();
     }
