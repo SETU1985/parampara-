@@ -1265,7 +1265,7 @@ body.staff-mode nav button.add,body.staff-mode #nav-invoices,body.staff-mode #na
 
 <header>
   <div class="hrow">
-    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1064</span></small></div></div>
+    <div class="brand"><div class="logo" id="hdrLogo">प</div><div><h1>PARAMPARA</h1><small><span class="hb-ob">ORDERBOOK · </span><span class="hb-ver" style="font-weight:800">v1065</span></small></div></div>
     
     <div class="htools">
       
@@ -6336,6 +6336,9 @@ Object.assign(T.hi,{rx_allexp:'सभी खर्च', cbk_naam:'गया (न
  
 Object.assign(T.en,{mm_mst:'Garments & measurements', mm_mst_h:'Tap a garment to choose what is measured.', gm_add:'Add', gm_new_u:'New upper garment', gm_new_l:'New lower garment', gm_new_a:'New accessory', gm_auto_u:'Length, Chest, Belly, Shoulder and the rest are asked by themselves.', gm_auto_l:'Waist, Length, Hip and the rest are asked by themselves.', gm_have:'{n} is already in the list', gm_back:'{n} is back in the list', gm_off:'{n} taken off the list. Old orders keep it.'});
 Object.assign(T.hi,{mm_mst:'कपड़े और नाप', mm_mst_h:'नाप चुनने के लिए कपड़ा दबाएँ।', gm_add:'जोड़ें', gm_new_u:'ऊपर का नया कपड़ा', gm_new_l:'नीचे का नया कपड़ा', gm_new_a:'नया सहायक सामान', gm_auto_u:'लंबाई, छाती, पेट, कंधा वगैरह अपने आप पूछे जाएँगे।', gm_auto_l:'कमर, लंबाई, हिप वगैरह अपने आप पूछे जाएँगे।', gm_have:'{n} पहले से लिस्ट में है', gm_back:'{n} लिस्ट में वापस आ गया', gm_off:'{n} लिस्ट से हटा। पुराने ऑर्डर में रहेगा।'});
+ 
+Object.assign(T.en,{sy_rs:'Other devices do not change. This device stops sharing until you choose which book to keep.', sy_hold_t:'This device is not sharing now', sy_hold_h:'A backup was restored here. The other devices still have their own, newer entries. Choose which book to keep.', sy_hold_no:'This device is not sharing now. First choose which book to keep: All devices (cloud).', sy_hold_go:'Choose now', sy_take:'Use the other devices\' book', sy_take_m:'This device gets the same book as the others. What is here now is kept in Auto-backups.', sy_send:'Put this backup on all devices', sy_send_m:'Every device changes to this backup. Entries made after it are removed from all devices:', sy_send_0:'Nothing is missing in this backup.', sy_took:'Same book as the other devices', st_comm_from:'Commission counts from', st_comm_h:'Counted when the order is delivered, on the invoice amount without GST.', rx_comm:'Commission', rx_dlvd:'Delivered', rx_sm:'Salesman', rx_cpct:'Rate', rx_cm:'Commission', cm_one:'{n} delivered · {k} late', cm_noinv:'No invoice yet', cm_ret:'Return', cm_set:'Write the commission % in Staff first.', cm_all:'All'});
+Object.assign(T.hi,{sy_rs:'दूसरे डिवाइस नहीं बदलेंगे। आप चुनेंगे नहीं तब तक यह डिवाइस उनसे अलग रहेगा।', sy_hold_t:'यह डिवाइस अभी साझा नहीं है', sy_hold_h:'यहाँ बैकअप वापस लाया गया है। दूसरे डिवाइस की नई एंट्री वहीं सुरक्षित हैं। कौन सी किताब रखनी है, चुनें।', sy_hold_no:'यह डिवाइस अभी साझा नहीं है। पहले चुनें कौन सी किताब रखनी है: All devices (cloud)।', sy_hold_go:'अभी चुनें', sy_take:'दूसरे डिवाइस की किताब लें', sy_take_m:'इस डिवाइस पर वही किताब आएगी जो बाकी पर है। अभी जो यहाँ है वह Auto-backups में रहेगा।', sy_send:'यह बैकअप सब डिवाइस पर डालें', sy_send_m:'हर डिवाइस इसी बैकअप पर आ जाएगा। इसके बाद की एंट्री सब डिवाइस से हट जाएँगी:', sy_send_0:'इस बैकअप में कुछ कम नहीं है।', sy_took:'अब वही किताब है जो बाकी डिवाइस पर है', st_comm_from:'कमीशन इस तारीख से', st_comm_h:'ऑर्डर डिलीवर होने पर, GST हटाकर इनवॉइस की रकम पर।', rx_comm:'कमीशन', rx_dlvd:'डिलीवर हुआ', rx_sm:'सेल्समैन', rx_cpct:'दर', rx_cm:'कमीशन', cm_one:'{n} डिलीवर · {k} लेट', cm_noinv:'इनवॉइस नहीं बना', cm_ret:'वापसी', cm_set:'पहले Staff में कमीशन % लिखें।', cm_all:'सब'});
 
 let lang = localStorage.getItem('pb_ob_lang') || 'en';
 
@@ -7109,6 +7112,7 @@ async function writeRestoredBook(d){
   try{ if(DB&&DB.pinCfg&&DB.pinCfg.hash)d.pinCfg=JSON.parse(JSON.stringify(DB.pinCfg)); }catch(e){}    
   
 
+  const _sj=syJoined(), _hd=!!sySt().hold; if(_sj&&!_hd)syHold(1);    
   _audOff=true;                                
   clearTimeout(_dbTimer);
   for(let i=0;i<200&&_dbWriting;i++)await new Promise(r=>setTimeout(r,50));
@@ -7148,6 +7152,7 @@ async function writeRestoredBook(d){
   }finally{
     _dbWriting=false; _audOff=false; try{ audInit(); }catch(e){}
   }
+  if(_sj){ if(idb&&!ok){ if(!_hd){ syHold(0); if(syOn())syStart(); } } else setTimeout(syHoldAsk,2500); }
   return {ok:(idb?ok:true), bad, rolledBack:(idb&&!ok)};
 }
 function restoreFailedModal(bad){
@@ -17695,7 +17700,7 @@ function bkGuard(d,title,msg,yes,x){ x=x&&typeof x==='object'?x:{};
   const less=bkIsEmptyBook()?[]:bkLess(d), row=(a,b)=>'<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>';
   const oth=bkOtherCo(d);
   if(!less.length&&!x.gap&&!x.dmg&&!oth){ bkNoAsk(title,msg,yes); return; }
-  modal('\u26A0\uFE0F '+t(oth?'rs_co_t':less.length?'rs_less_t':'rs_gap_t'),'<div style="font-size:15px;line-height:1.9;max-height:52vh;overflow:auto">'+(oth?'<p class="rs-co" style="margin:0 0 8px">'+t('rs_co_m',{a:'<b>'+esc(oth)+'</b>',b:'<b>'+esc(coName(coCur())||t('co_main'))+'</b>'})+'</p>':'')+less.map(z=>row(z.n,t('rs_vs',{a:z.here,b:z.file}))).join('')
+  modal('\u26A0\uFE0F '+t(oth?'rs_co_t':less.length?'rs_less_t':'rs_gap_t'),'<div style="font-size:15px;line-height:1.9;max-height:52vh;overflow:auto">'+(syJoined()?'<p class="rs-sy" style="margin:0 0 8px">⏸️ '+t('sy_rs')+'</p>':'')+(oth?'<p class="rs-co" style="margin:0 0 8px">'+t('rs_co_m',{a:'<b>'+esc(oth)+'</b>',b:'<b>'+esc(coName(coCur())||t('co_main'))+'</b>'})+'</p>':'')+less.map(z=>row(z.n,t('rs_vs',{a:z.here,b:z.file}))).join('')
       +(x.gap?row(t('rs_gap'),x.gap):'')+(x.dmg?row(t('rs_dmg'),x.dmg):'')+'</div>',
     [{label:t('cancel'),cls:'ghost',fn:closeModal},{label:t('rs_go'),cls:'danger',fn:()=>{ closeModal(); yes(); }}]);
 }
@@ -35200,6 +35205,26 @@ function smChartHTML(from,to){
   </div>`;
 }
 
+
+
+function cmRates(st){ const L=((st||{}).commRates||[]).slice().sort((a,b)=>String(a.f).localeCompare(String(b.f))); return L.length?L:(+((st||{}).commPct)||0)>0?[{f:'',p:+st.commPct}]:[]; }
+function cmRate(sid,d){ let p=0; cmRates(staffById(sid)).forEach(r=>{ if(String(r.f||'')<=d)p=+r.p||0; }); return p; }
+function cmDay(o){ return String(o.deliveredOn||'').slice(0,10)||Object.values(o.delivOn||{}).map(x=>String(x||'').slice(0,10)).sort().pop()||String(o.deliveryDate||'').slice(0,10); }
+function cmLines(from,to,sid){ const out=[], inn=d=>d&&d>=from&&d<=to, got={};
+  const put=(kind,r,day,due)=>{ const s=r.salesmanId; if(!s||(sid&&s!==sid))return; const p=cmRate(s,day), inv=r.invoice, c=inv?invCompute(inv):null, base=c?r2(c.taxable):0; if(inv&&inv.cancelled)return;
+    got[r.id]={s,p,base,net:c?r2(c.gross-c.discount):0,r,kind}; if(p&&inn(day))out.push({sid:s,kind,rec:r,day,due,p,base,noinv:!inv,cm:r2(base*p/100),n:1,late:!!(due&&day>due)}); };
+  (DB.orders||[]).forEach(o=>{ if(!o.salesmanId||o.cancelled||o.draft||!orderDelivered(o))return; put('order',o,cmDay(o),String(o.deliveryDate||'').slice(0,10)); });
+  (DB.sales||[]).forEach(x=>{ if(x.invoice)put('sale',x,String(x.invoice.date||x.date||'').slice(0,10),''); });    
+  (DB.salesReturns||[]).forEach(r=>{ const g=got[r.saleId], d=String(r.date||'').slice(0,10); if(!g||!g.p||!g.net||!inn(d))return; const b=-r2(g.base*Math.min(1,(+r.total||0)/g.net)); out.push({sid:g.s,kind:g.kind,rec:g.r,day:d,due:'',p:g.p,base:b,ret:1,cm:r2(b*g.p/100),n:0}); });
+  return out.sort((a,b)=>b.day.localeCompare(a.day)); }
+function cmSum(L){ return L.reduce((a,x)=>({n:a.n+x.n,k:a.k+(x.n&&x.late?1:0),base:r2(a.base+x.base),cm:r2(a.cm+x.cm)}),{n:0,k:0,base:0,cm:0}); }
+let _cmSel='';
+function cmMonth(m){ rpPeriod='custom'; rpFrom=m+'-01'; rpTo=new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7),0)).toISOString().slice(0,10); rpx('rx_comm'); }
+function cmSel(id){ _cmSel=id||''; rpx('rx_comm'); }
+function cmName(id){ return (staffById(id)||{}).name||salesmanName(id)||'—'; }
+function cmTop(f,to){ const L=cmLines(f,to), ids=[...new Set(L.map(x=>x.sid))].filter(id=>cmRates(staffById(id)).length); if(!staffAll().some(x=>cmRates(x).length))return `<p class="hint" style="white-space:normal;margin:0 0 10px">${t('cm_set')}</p>`;
+  return (ids.length>1?`<div class="gtags" style="margin-bottom:8px">${[''].concat(ids).map(i=>`<span class="gtag cm-p ${_cmSel===i?'on-tag':''}" style="cursor:pointer;padding:9px 14px" onclick="cmSel('${jq(i)}')">${i?esc(cmName(i)):t('cm_all')}</span>`).join('')}</div>`:'')
+    +ids.filter(i=>!_cmSel||i===_cmSel).map(i=>{ const S=cmSum(L.filter(x=>x.sid===i)); return `<div class="card cm-c" style="padding:12px 14px;margin-bottom:8px"><div class="kv"><b>${esc(cmName(i))}</b><b style="font-size:18px">${money(S.cm)}</b></div><div class="hint">${t('cm_one',{n:S.n,k:S.k})} · ${money(S.base)}</div></div>`; }).join(''); }
 function salesmanReport(){
   sheetAt(salesmanReport);
   const {from,to}=rpRange(), f=smFigures(from,to);
@@ -35224,6 +35249,7 @@ function salesmanReport(){
         <div class="hint">${t('sm_bills',{n:r.bills})} · ${t('sm_avg')} ${money(r.bills?r2(r.sales/r.bills):0)}</div>
         <div class="hint">${t('sm_collected')} ${money(r.collected)}${r.sales?` · ${Math.round(r.collected/r.sales*100)}%`:''}</div>
         ${r.orders?`<div class="hint">${t('sm_unbilled',{n:r.orders})} ${money(r.orderVal)}</div>`:''}
+        ${r.id&&cmRates(staffById(r.id)).length?`<div class="hint sm-cm">${t('rx_comm')} ${money(cmSum(cmLines(from,to,r.id)).cm)}</div>`:''}
       </div>`).join('')
       :`<div class="empty" style="padding:30px 10px"><div class="big">🧑‍💼</div><p>${t('sm_none_period')}</p></div>`}
     ${f.rows.length?exportBarHTML('rp_sm',()=>({title:t('rp_salesman'), sub:fmtDate(from)+' – '+fmtDate(to),
@@ -35928,6 +35954,7 @@ function payrollHub(mon){
       ${
 ''}
       <div class="kv" style="margin-top:7px"><span class="hint">${t('pay_this_month')}</span><b>${money(e)}</b></div>
+      ${cmRates(st).length?(()=>{ const S=cmSum(cmLines(m+'-01',m+'-31',st.id)); return `<div class="kv pay-cm" style="margin-top:5px;cursor:pointer" onclick="_cmSel='${jq(st.id)}';cmMonth('${m}')"><span class="hint">⭐ ${t('rx_comm')} · ${t('cm_one',{n:S.n,k:S.k})}</span><b>${money(S.cm)} ›</b></div>`; })():''}
       ${
 ''}
       ${(()=>{ const adv=staffAdvBal(st.id); return `<div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:6px">
@@ -36317,7 +36344,8 @@ const RPT_HUBS={
     ['\u{1F4C4}','rc_attsal','staffReport()'],
     ['\u{1F4CB}','rx_attmon','attSheet()'],
     ['\u{1F4B0}','pay_title','payrollHub()'],
-    ['\u{1F3C6}','rp_salesman','salesmanReport()']]]
+    ['\u{1F3C6}','rp_salesman','salesmanReport()'],
+    ['⭐','rx_comm',"rpx('rx_comm')"]]]
 };
 let _rvF=null;
 function rvBSF(){ if(_rvF)return _rvF; let f={A:{},L:{}}; try{ f=bsFigures((openBS().date||fyStartISO()),todayISO()); }catch(e){} return (_rvF=f); }
@@ -36340,6 +36368,8 @@ let _rpStTill=false;
 const rxO=o=>(o.items||[]).map(g=>(G(g)||{}).n||g).join(', '), rxSt=o=>{ try{ return sLabel(orderSummaryStatus(o)); }catch(e){ return ''; } };
 const rxIn=(d,f,to)=>{ d=String(d||'').slice(0,10); return d>=f&&d<=to; }, rxLate=d=>d?Math.max(0,-daysLeft(d)):0, rxLive=()=>(DB.orders||[]).filter(o=>!o.cancelled&&!o.draft), rxOD=o=>String(o.orderDate||o.created||'').slice(0,10);
 const RPX={
+ rx_comm:{b:[0,2],ic:'⭐',h:['rx_no','rx_dlvd','customer','rx_sm','rx_taxable','rx_cpct','rx_cm'],s:[4,6],sum:[4,6],top:cmTop,
+   get:(f,to)=>cmLines(f,to,_cmSel).filter(x=>cmRates(staffById(x.sid)).length).map(x=>({go:x.kind==='order'?`openDetail('${jq(x.rec.id)}')`:`openInvoicePreview('sale','${jq(x.rec.id)}')`,v:[x.kind==='order'?'#'+(x.rec.orderNo||'—'):(x.rec.invoice||{}).no||'—',fmtDate(x.day)+(x.ret?' · '+t('cm_ret'):x.noinv?' · '+t('cm_noinv'):''),x.rec.customerName||'—',cmName(x.sid),x.base,x.p+'%',x.cm]}))},
  rx_ordlist:{b:[0,2],ic:'📋',h:['rx_no','rx_date','customer','rx_phone','rx_items','rx_deliv','rx_status','rx_total','rx_recv','rx_bal'],s:[7,9],sum:[7,8,9],
    get:(f,to)=>rxLive().filter(o=>rxIn(rxOD(o),f,to)).sort((a,b)=>rxOD(b).localeCompare(rxOD(a))||(+b.orderNo||0)-(+a.orderNo||0)).map(o=>({go:`openDetail('${jq(o.id)}')`,v:['#'+(o.orderNo||'—'),fmtDate(rxOD(o)),o.customerName||'—',o.phone||'',rxO(o),o.deliveryDate?fmtDate(o.deliveryDate):'',rxSt(o),orderTotal(o),orderReceived(o),orderBaaki(o)]}))},
  rx_ordpend:{b:[0,1],ic:'🚚',now:1,h:['rx_no','customer','rx_phone','rx_items','rx_deliv','rx_late','rx_status','rx_bal'],s:[5,7],sum:[7],
@@ -36378,7 +36408,7 @@ function rpx(k){ const D=RPX[k]; if(!D)return; sheetAt(rpx,'rpx',[k]); const {fr
   const all=D.get(from,to).map(r=>Object.assign(r,{_q:r.v.join(' ')})), rows=rsFilter(k,all,['_q']), sum=i=>r2(rows.reduce((a,r)=>a+(+r.v[i]||0),0)), show=(r,i)=>isM(i)&&r.v[i]!==''?money(r.v[i]):esc(String(r.v[i]));
   const S=D.s, B=D.b||[0], tag=i=>isM(i)||plain.indexOf(i)>=0||D.h[i]==='rx_given'||D.h[i]==='rx_deliv'?H[i]+' ':'', main=r=>{ const ok=i=>String(r.v[i])!==''&&!(isM(i)&&!+r.v[i]), L=r.v.map((x,i)=>i).filter(i=>S.indexOf(i)<0&&B.indexOf(i)<0&&ok(i)); return `<b>${B.filter(ok).map(i=>show(r,i)).join(' ')}</b>${L.length?`<div class="hint">${L.map(i=>tag(i)+show(r,i)).join(' · ')}</div>`:''}`; };
   const LIM=window['_rx_'+k]||150, cut=rows.slice(0,LIM);
-  $('#sheet').innerHTML=reportShell({key:k,icon:D.ic,title:t(k),dated:!D.now,top:`<p class="hint" style="margin:0 0 8px">${t('rx_n',{n:rows.length})}</p>`+(D.bars?rcBars(rows.slice(0,8).map(r=>({l:r.v[0],v:r.v[D.bars],txt:plain.indexOf(D.bars)>=0?String(r.v[D.bars]):''}))):''),
+  $('#sheet').innerHTML=reportShell({key:k,icon:D.ic,title:t(k),dated:!D.now,top:(D.top?D.top(from,to):'')+`<p class="hint" style="margin:0 0 8px">${t('rx_n',{n:rows.length})}</p>`+(D.bars?rcBars(rows.slice(0,8).map(r=>({l:r.v[0],v:r.v[D.bars],txt:plain.indexOf(D.bars)>=0?String(r.v[D.bars]):''}))):''),
     cols:[{n:H[0]}].concat(S.map(i=>({n:H[i],w:S.length>1?'27%':'34%',num:1}))), rows:cut.map(r=>({onclick:r.go||'',cells:[main(r)].concat(S.map(i=>show(r,i)))})),
     total:D.sum&&rows.length?[t('total')].concat(S.map(i=>D.sum.indexOf(i)<0?'':isM(i)?money(sum(i)):String(sum(i)))):null,
     exportBuilder:()=>({title:t(k),sub:D.now?fmtDate(todayISO()):fmtDate(from)+' – '+fmtDate(to),head:H,rows:rows.map(r=>r.v.map((x,i)=>isM(i)&&x!==''?money(x):x)).concat(D.sum?[H.map((h,i)=>i===0?t('total'):D.sum.indexOf(i)<0?'':isM(i)?money(sum(i)):String(sum(i)))]:[])})})
@@ -36478,6 +36508,7 @@ const GOTO_ALIAS={
   gr_title:'growth badhat',
   op_title:'order profit munafa',
   rp_salesman:'salesman staff performance kisne kitna becha bikri',
+  rx_comm:'commission salesman staff delivery incentive कमीशन',
   rc_mix:'customer new repeat walk-in walkin flying bni referral source kahan se naya purana',
   lgp_cust:'customer ledger khata account',
   ontime_title:'delivery time late',
@@ -43768,7 +43799,7 @@ function syDiff(){
   cur.forEach((o,id)=>{ o.hash=syHash(o.d); const h=st.h[id]; if(!h||h[0]!==o.hash||h[2])up.push([id,o]); });
   const kn={}, dn={}; Object.keys(st.h).forEach(id=>{ if(!st.h[id][2]){ const k=id.split('~')[1]; if(SY_SKIP[k])return; kn[k]=(kn[k]||0)+1; if(!cur.has(id)){ del.push(id); dn[k]=(dn[k]||0)+1; } } });
    
-  for(const k in dn){ if(dn[k]>Math.max(20,Math.floor(kn[k]*0.25)))return {paused:true,n:dn[k]}; }
+  if(!sySt().force)for(const k in dn){ if(dn[k]>Math.max(20,Math.floor(kn[k]*0.25)))return {paused:true,n:dn[k]}; }
   return {up,del}; }
  
 function syNumsOf(k,d){ if(!d||(k!=='orders'&&k!=='sales'&&k!=='alterations'))return []; let r; try{ r=JSON.parse(d); }catch(e){ return []; }
@@ -43776,7 +43807,7 @@ function syNumsOf(k,d){ if(!d||(k!=='orders'&&k!=='sales'&&k!=='alterations'))re
 function syErr(e){ const c=String((e&&e.code)||''); return /permission/.test(c)?'rules':/exhausted/.test(c)?'quota':'error'; }
 async function syPush(){
   if(_clUser&&sySt().acc&&sySt().acc!==_clUser.uid){ _syStat='acct'; syRedraw(); return; }
-  if(_syBusy||!_syReady||!syOn()||!_syTr)return;
+  if(_syBusy||!_syReady||!syOn()||!_syTr||sySt().hold)return;
   if(_dbReadFailed||_schemaNewer||navigator.onLine===false)return;
   _syBusy=true;
   try{
@@ -43792,6 +43823,7 @@ async function syPush(){
     for(let a=0;a<docs.length;a+=150){ const ch=docs.slice(a,a+150); ch.forEach(x=>{ _syOut[x.id]=x.u; }); const back=await _syTr.push(ch), bad=Array.isArray(back)?back:[], no=new Set(bad.map(r=>r.id));
       if(bad.length){ bad.forEach(r=>{ delete _syOut[r.id]; }); syApply(bad); again=1; }
       ch.forEach(x=>{ if(no.has(x.id))return; st.h[x.id]=[x.x?'':syHash(x.d),x.u,x.x?1:0]; syBase(x.id,x.x?null:x.d); }); }
+    if(st.force&&!again){ delete st.force; sySaveSt(); }
     if(again)sySoon(300); if(docs.length){ sySaveSt(); _syMedAt=0; try{ localStorage.setItem('pb_sy_at',String(now)); }catch(e){} }
     if(_syStat!=='live'){ _syStat='live'; } syRedraw();
   }catch(e){ _syStat=syErr(e); syRedraw(); }
@@ -43808,8 +43840,9 @@ function syDot(){ try{ const s=document.querySelector('header .brand small'); if
 let _syGot='', _syClaiming=false; window._syTaken=new Set();
 function syOwner(kind){ return String((DB.syCfg||{})[kind]||''); }
 function syGate(kind,nos,tok,go,taken,wait){
-  if(!syOn())return true; const own=syOwner(kind); if(own===syDev())return true;
+  if(!syOn())return true; const own=syOwner(kind); if(own===syDev()&&!sySt().hold)return true;
   const later=(ttl,msg)=>{ try{ wait&&wait(); }catch(e){} modal(ttl,`<p style="font-size:15px;line-height:1.6">${msg}</p>`,[{label:'OK',cls:'primary',fn:closeModal}]); };
+  if(sySt().hold){ later('⏸️ '+t('sy_hold_t'),t('sy_hold_no')); return false; }
   if(own){ later('🔒 '+t(kind==='inv'?'sy_n_inv':'sy_n_ord'),t('sy_own_only',{d:esc(syDevName(own))})); return false; }
   const key=kind+'|'+nos.join('|')+'|'+tok; if(_syGot===key)return true; if(_syClaiming)return false;
   const pre=kind==='inv'?'i~':kind==='alt'?'a~':'o~', keys=nos.map(n=>pre+n);
@@ -43862,6 +43895,7 @@ async function syRealT(){
 async function syTr(){ if(_syTr)return _syTr; _syTr=window.SY_T||await syRealT(); return _syTr; }
 async function syStart(){
   if(!syOn()||_syListening)return;
+  if(sySt().hold){ if(_syStat!=='hold'){ _syStat='hold'; syRedraw(); } return; }
   _syListening=true; _syStat='connecting'; _syReady=false; syRedraw();
   try{
     if(!_clUser)await clReady(); if(!_clUser||_dbReadFailed||_schemaNewer){ _syListening=false; _syStat=(_clKnown&&!_clUser)?'signin':'error'; syRedraw(); return; }
@@ -43875,7 +43909,7 @@ async function syStart(){
   }catch(e){ _syStat=syErr(e); _syListening=false; syRedraw(); } }
 function syStop(){ try{ if(_syUnsub)_syUnsub(); }catch(e){} _syUnsub=null; _syListening=false; _syReady=false; _syStat='off'; _syTr=window.SY_T||null; syRedraw(); }
  
-function syBoot(){ syDot(); if(syOn())syStart(); clearInterval(_syTick); _syTick=setInterval(()=>{ if(!syOn())return; syDot(); if(!_syListening)syStart(); else if(_syReady){ sySoon(0); syMedia(); } },30000); }
+function syBoot(){ syDot(); if(syOn())syStart(); if(syOn()&&sySt().hold)setTimeout(syHoldAsk,2500); clearInterval(_syTick); _syTick=setInterval(()=>{ if(!syOn())return; syDot(); if(!_syListening)syStart(); else if(_syReady){ sySoon(0); syMedia(); } },30000); }
 try{ window.addEventListener('online',()=>{ if(syOn()){ if(!_syListening)syStart(); else sySoon(500); syRedraw(); } }); window.addEventListener('offline',()=>syRedraw()); }catch(e){}
 function syDevAdd(){ DB.syDevs=DB.syDevs||{}; if(!DB.syDevs[syDev()]){ DB.syDevs[syDev()]={n:syDevGuess(),on:todayISO()}; save(); } }
 function syToggle(){
@@ -43886,13 +43920,48 @@ function syToggle(){
       await T.reg({id,name:coName(coCur())||t('co_main'),prefix:(DB.numCfg||{}).invPrefix||''}); }catch(e){ toast(t('sy_st_'+(syErr(e)==='error'?'err':syErr(e))),'bad'); return; }
     sySt().on=1; sySaveSt(); syStart(); cloudScreen(); }, closeModal, {yes:t('sy_join_yes'), cls:'primary'}); }
  
+
+
+const SY_ONCE=['measDupV833','engHeads','expParentSeeded','_ono852','purRelink858','_kar930','_shape928','salesmenMerged','suitSeed912','_rm773','measOnce1046'];
+ 
+function syBuild(docs,dev){ const D={orders:[]}; Object.keys(DB).forEach(k=>{ if(Array.isArray(DB[k]))D[k]=[]; });
+  SY_ONCE.forEach(k=>{ D[k]=DB[k]||1; });
+  const st={on:1,dev,cur:0,h:{},kinds:{},acc:(_clUser||{}).uid||'',em:(_clUser||{}).email||''}, base=[];
+  docs.forEach(d=>{ if(d.s>st.cur)st.cur=d.s; if(SY_SKIP[d.k])return; if(d.t==='r')st.kinds[d.k]='r'; st.h[d.id]=[d.x?'':syHash(String(d.d)),d.u,d.x?1:0]; if(!d.x){ syWrite(d,D); base.push([d.id,String(d.d)]); } });
+  return {D,st,base}; }
+
+
+function syJoined(){ const st=sySt(); return !!(st.on||Object.keys(st.h||{}).length); }
+function syHold(v){ const st=sySt(); if(v)st.hold=1; else delete st.hold; sySaveSt(); if(v&&st.on){ clearTimeout(_syT); syStop(); _syStat='hold'; syRedraw(); } }
+function syHoldAsk(n){ if(!syOn()||!sySt().hold)return; if(document.querySelector('#mscrim.show')){ if((n||0)<40)setTimeout(()=>syHoldAsk((n||0)+1),3000); return; }
+  modal('⏸️ '+t('sy_hold_t'),`<p style="font-size:15px;line-height:1.6">${t('sy_hold_h')}</p>`,[{label:t('obs_no'),cls:'ghost',fn:closeModal},{label:t('sy_hold_go'),cls:'primary',fn:()=>{ closeModal(); cloudScreen(); }}]); }
+async function syCloudAll(){ if(navigator.onLine===false){ toast(t('sy_st_net'),'bad'); return null; } if(!_clUser)await clReady(); if(!_clUser){ toast(t('sy_st_signin'),'bad'); return null; }
+  if(sySt().acc&&sySt().acc!==_clUser.uid){ toast(t('sy_acct_fix',{e:sySt().em||'—'}),'bad'); return null; }
+  toast('⬇️ '+t('sy_bring')); let L; try{ L=await (await syTr()).all(syCo()||'main'); }catch(e){ toast(t('sy_st_err'),'bad'); return null; }
+  if(!L.some(d=>!d.x&&!SY_SKIP[d.k])){ toast(t('sy_empty'),'bad'); return null; } return L; }
+async function syAdopt(st,base,x){ await syBLoad(); if(!_syBdb)throw new Error('base');
+  await new Promise((res,rej)=>{ const tx=_syBdb.transaction('b','readwrite'), b=tx.objectStore('b'); b.clear(); base.forEach(([k,v])=>b.put(v,k)); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); });
+  _syB=new Map(base); _syBq=new Map(); _syOut={}; _sySt=Object.assign(st,x||{}); sySaveSt(); }
+let _syHBusy=false;
+function syTake(){ confirmModal('⬇️ '+t('sy_take'),t('sy_take_m'),async()=>{ closeModal(); if(_syHBusy)return; _syHBusy=true;
+  try{ const L=await syCloudAll(); if(!L)return; const B=syBuild(L,syDev()); ['meta','lastVer','bkSent','pinCfg','expPin'].forEach(k=>{ if(DB[k]!==undefined)B.D[k]=JSON.parse(JSON.stringify(DB[k])); });
+    if(!(await preRestorePoint())){ toast(t('bk_point_fail'),'bad'); return; }
+    const r=await writeRestoredBook(B.D); if(!r.ok){ restoreFailedModal(r.bad); return; }
+    await syAdopt(B.st,B.base); closeSheet(); sheetReset(); toast('✅ '+t('sy_took'),'ok'); setTimeout(()=>location.reload(),900);
+  }catch(e){ toast(t('sy_st_err'),'bad'); } finally{ _syHBusy=false; } },closeModal,{yes:t('sy_take'),cls:'primary'}); }
+async function sySend(){ if(_syHBusy)return; _syHBusy=true;
+  try{ const L=await syCloudAll(); if(!L)return; const cur=syCollect(), gone={}; L.forEach(d=>{ if(!d.x&&d.t==='r'&&!SY_SKIP[d.k]&&!cur.has(d.id))gone[d.k]=(gone[d.k]||0)+1; });
+    const N={orders:'rs_o',sales:'rs_s',purchases:'rs_p',ledger:'rs_m',customers:'nav_customers',alterations:'alterations'}, rows=Object.keys(N).filter(k=>gone[k]).map(k=>'<div class="kv"><span>'+t(N[k])+'</span><b>'+gone[k]+'</b></div>').join(''), rest=Object.keys(gone).filter(k=>!N[k]).reduce((a,k)=>a+gone[k],0);
+    modal('⚠️ '+t('sy_send'),`<div style="font-size:15px;line-height:1.8"><p style="margin:0 0 8px">${t(rows||rest?'sy_send_m':'sy_send_0')}</p>${rows}${rest?'<div class="kv"><span>…</span><b>'+rest+'</b></div>':''}</div>`,
+      [{label:t('cancel'),cls:'ghost',fn:closeModal},{label:t('sy_send'),cls:'danger',fn:async()=>{ closeModal(); try{ const M=await syCloudAll(); if(!M)return; const B=syBuild(M,syDev()); await syAdopt(B.st,B.base,{force:1}); syStop(); syStart(); cloudScreen(); }catch(e){ toast(t('sy_st_err'),'bad'); } }}]);
+  } finally{ _syHBusy=false; } }
 async function coFromCloud(cid){ const b=(_clBooks||[]).find(x=>x.id===cid); if(!b)return; const id=cid==='main'?'cloudmain':cid; if(!/^[a-z0-9]{4,24}$/.test(id))return;
+   
+  if((syCo()||'main')===cid&&(syJoined()||window.PB_CO===id)){ const st=sySt(); if(!Object.keys(st.h||{}).length)st.hold=1; st.on=1; sySaveSt(); syStart(); cloudScreen(); return; }
   if(coList().some(c=>c.id===id)){ coSwitch(id); return; }
   toast('⬇️ '+t('sy_bring')); let docs; try{ docs=await (await syTr()).all(cid); }catch(e){ toast(t('sy_st_err'),'bad'); return; }
   const live=docs.filter(d=>!d.x&&!SY_SKIP[d.k]); if(!live.length){ toast(t('sy_empty'),'bad'); return; }
-  const D={orders:[]}; Object.keys(DB).forEach(k=>{ if(Array.isArray(DB[k]))D[k]=[]; });
-  const st={on:1,dev:syNewDev(),cur:0,h:{},kinds:{},acc:(_clUser||{}).uid||'',em:(_clUser||{}).email||''}, base=[];
-  docs.forEach(d=>{ if(d.s>st.cur)st.cur=d.s; if(SY_SKIP[d.k])return; if(d.t==='r')st.kinds[d.k]='r'; st.h[d.id]=[d.x?'':syHash(String(d.d)),d.u,d.x?1:0]; if(!d.x){ syWrite(d,D); base.push([d.id,String(d.d)]); } });
+  const {D,st,base}=syBuild(docs,syNewDev());
   D.meta={schemaV:((DB.meta||{}).schemaV)||1,shopId:'shop_'+uid()+uid(),created:todayISO(),coName:b.name};
   try{ await new Promise((res,rej)=>{ const r=indexedDB.open('pb_ob_media@'+id,1); r.onupgradeneeded=()=>{ try{ r.result.createObjectStore('m'); }catch(e){} }; r.onerror=()=>rej(r.error); r.onblocked=()=>rej(new Error('blocked'));
       r.onsuccess=()=>{ const db=r.result, tx=db.transaction('m','readwrite'), s=tx.objectStore('m'), O=D.orders, core=Object.assign({},D); delete core.orders; s.put(JSON.stringify(core),'__core'); O.forEach(o=>s.put(JSON.stringify(o),ORD_KEY(o.id))); s.put(JSON.stringify({v:2,ids:O.map(o=>o.id),ts:Date.now()}),'__meta'); tx.oncomplete=()=>{ db.close(); res(); }; tx.onerror=()=>{ db.close(); rej(tx.error); }; }; });
@@ -43902,6 +43971,7 @@ async function coFromCloud(cid){ const b=(_clBooks||[]).find(x=>x.id===cid); if(
   const l=coList(); l.push({id,name:b.name||t('co_main'),prefix:b.prefix||'',created:todayISO()}); coSaveList(l); coSwitch(id); }
 function syStatusText(){
   if(!syOn())return t('sy_st_off');
+  if(sySt().hold)return t('sy_hold_t');
   if(navigator.onLine===false)return t('sy_st_net');
   if(_syStat==='paused')return t('sy_st_paused',{n:_syPausedN});
   if(_syStat==='acct')return t('sy_st_acct',{e:sySt().em||'—'});
@@ -43918,6 +43988,9 @@ function cloudJoinHTML(){
       <button class="chip ${o?'':'on'}" style="flex:1;min-height:48px" onclick="syNumSet('${k}',0)">${t('sy_any')}</button><button class="chip ${on?'on':''}" style="flex:1;min-height:48px" onclick="syNumSet('${k}',1)">${o&&!on?t('sy_only_x',{d:esc(syDevName(o))}):t('sy_only')}</button></div>
       <p class="hint" style="margin:8px 0 0">${o?t('sy_only_h'):t('sy_any_h')}</p></div>`; };
   if(syOn()&&_syStat==='acct')return `<div class="card" style="padding:14px;margin-bottom:12px;border:2px solid var(--bad)"><b style="font-size:17px">⛔ ${esc(syStatusText())}</b><p class="hint" style="margin:8px 0 0">${esc(t('sy_acct_fix',{e:sySt().em||'—'}))}</p></div>`;
+  if(syOn()&&sySt().hold)return `<div class="card" style="padding:14px;margin-bottom:12px;border:2px solid var(--bad)"><b style="font-size:17px">⏸️ ${t('sy_hold_t')}</b><p class="hint" style="margin:8px 0 0;white-space:normal">${t('sy_hold_h')}</p></div>
+    <button class="btn primary block sy-take" style="min-height:52px;margin-bottom:10px" onclick="syTake()">⬇️ ${t('sy_take')}</button>
+    <button class="btn ghost block sy-send" style="min-height:48px;margin-bottom:12px;color:var(--bad)" onclick="sySend()">⬆️ ${t('sy_send')}</button>`;
   if(syOn())return `<div class="card" style="padding:14px;margin-bottom:12px;border:2px solid ${_syStat==='live'&&navigator.onLine!==false?'var(--ok)':'var(--bad)'}"><b style="font-size:17px">${esc(syStatusText())}</b><div class="hint">🏢 ${esc(coName(coCur())||t('co_main'))}</div></div>
     <div class="field"><label>${t('sy_devname')}</label><input id="syNm" value="${esc(syDevName())}" maxlength="20" onchange="syNameSet(this.value)"></div>
     ${own('ord')}${own('inv')}
@@ -46713,7 +46786,8 @@ function staffEdit(id){
       <div class="field"><label>${t('st_salary')}</label>
         <input id="stSal" type="number" inputmode="numeric" value="${esc(V('salary', ex&&ex.salary?ex.salary:''))}" placeholder=""></div>
       <div class="field"><label>${t('st_comm')}</label>
-        <input id="stComm" type="number" inputmode="decimal" value="${esc(V('commPct', ex&&ex.commPct?ex.commPct:''))}" placeholder="0"></div></div>
+        <input id="stComm" type="number" inputmode="decimal" min="0" max="100" value="${esc(V('commPct', ex&&ex.commPct?ex.commPct:''))}" placeholder="0" oninput="cmFromHint('${ex?jq(ex.id):''}')"></div></div>
+    <div id="stCommBox" class="field" style="margin-top:8px;${(+V('commPct',ex?ex.commPct:0)||0)>0?'':'display:none'}"><label>${t('st_comm_from')}</label>${dateField('stCommF',(cmRates(ex).slice(-1)[0]||{f:todayISO()}).f,'',true)}<p class="hint" style="margin:6px 0 0;white-space:normal">${t('st_comm_h')}</p></div>
     <div class="row" style="gap:8px;margin-top:8px">
       <div class="field"><label>${t('st_in')}</label>
         <input id="stIn" type="time" value="${esc(V('startTime', ex?(ex.startTime||c.openTime):c.openTime))}"></div>
@@ -46750,6 +46824,10 @@ function staffEdit(id){
       <button class="btn primary" onclick="staffSave('${id||''}')">${t('save')}</button></div>`;
   showSheet();
 }
+ 
+function cmFromHint(id){ const p=+(($('#stComm')||{}).value)||0, last=cmRates(staffById(id)).slice(-1)[0], b=$('#stCommBox'), i=$('#stCommF'); if(!b||!i)return; b.style.display=p>0?'':'none'; i.value=last&&+last.p===p?last.f:todayISO(); i.dispatchEvent(new Event('change')); }
+function cmPut(k,p,f){ const L=cmRates(k), last=L[L.length-1]; if(last?(+last.p===p&&(p===0||String(last.f||'')===f)):!p)return; if(!p)f=todayISO();
+  const keep=(last&&+last.p===p)?L.slice(0,-1):L; k.commRates=keep.filter(r=>String(r.f||'')<f).concat([{f,p}]); }
 function staffSave(id){
   const name=(($('#stName')||{}).value||'').trim();
   if(!name){ toast(t('st_name'),'bad'); return; }
@@ -46760,11 +46838,12 @@ function staffSave(id){
     owner:!!(($('#stOwner')||{}).checked),         
     startTime:g('stIn')||staffCfg().openTime, endTime:g('stOut')||staffCfg().closeTime,
     joined:g('stJoin') };
+  if(rec.commPct<0||rec.commPct>100){ toast(t('st_comm'),'bad'); return; } const _cf=g('stCommF');
   const openAmt=r2(+((($('#stAdvOpen')||{}).value)||0)||0);
   DB.staff=DB.staff||[];
   let sid=id;
-  if(id){ const k=staffById(id); if(k)Object.assign(k,rec); }
-  else { sid=uid(); DB.staff.push(Object.assign({id:sid,left:false},rec)); }
+  if(id){ const k=staffById(id); if(k){ cmPut(k,rec.commPct,_cf); Object.assign(k,rec); } }
+  else { sid=uid(); const k={id:sid,left:false}; cmPut(k,rec.commPct,_cf||todayISO()); DB.staff.push(Object.assign(k,rec)); }
   save();
    
   const op=staffAdvOpen(sid), cur=op?r2(+op.amt||0):0;
@@ -47656,7 +47735,7 @@ async function zipRestore(file){
     : '';
   bkGuard(d,'🗜️ '+t('restore_title'),
     t('bk_found',{o:(d.orders||[]).length,c:(d.customers||[]).length,r:(d.thaans||[]).length,p:media.length})
-      +_zlostMsg+'\n\n'+t('restore_msg'),
+      +_zlostMsg+'\n\n'+(t('restore_msg')+(syJoined()?'\n\n'+t('sy_rs'):'')),
     async ()=>{
       closeModal();
       
@@ -48289,7 +48368,7 @@ function doImport(){const inp=document.createElement('input');inp.type='file';in
           +(_lost.length>8?'\n\u2026':'')
         : '';
       const _wantMan=bkManifest(d);
-      bkGuard(d,t('restore_title'), found+_lostMsg+'\n\n'+t('restore_msg'),async ()=>{
+      bkGuard(d,t('restore_title'), found+_lostMsg+'\n\n'+(t('restore_msg')+(syJoined()?'\n\n'+t('sy_rs'):'')),async ()=>{
         
 
         if(!(await preRestorePoint())){ closeModal(); toast(t('bk_point_fail'),'bad'); return; }    
@@ -48423,7 +48502,7 @@ async function restoreSnapshotMenu(){
 async function restoreSnapshot(key){
   let data=await mGet(key); if(!data){toast(t('t_wrong'),'bad');return;}
   if(data instanceof Blob)data=await data.text();
-  confirmModal(t('restore_title'),t('restore_msg'),async()=>{try{const d=JSON.parse(data);if(!d.orders)throw 0;
+  confirmModal(t('restore_title'),(t('restore_msg')+(syJoined()?'\n\n'+t('sy_rs'):'')),async()=>{try{const d=JSON.parse(data);if(!d.orders)throw 0;
     if(!(await preRestorePoint())){ toast(t('bk_point_fail'),'bad'); return; }    
     
 
